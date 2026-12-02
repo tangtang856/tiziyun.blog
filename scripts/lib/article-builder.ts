@@ -42,6 +42,7 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
     canonicalPath: cfg.canonicalPath,
     title: cfg.title,
     description: cfg.description,
+    keywords: cfg.searchKeywords.replace(/\s+/g, ","),
     h1: cfg.h1,
     activeNav: cfg.sectionNav,
     searchMeta: {

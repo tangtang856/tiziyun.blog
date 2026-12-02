@@ -57,6 +57,16 @@ function main(): void {
       issues.push({ file: rel, level: "FAIL", message: "Missing or empty meta description" });
     }
 
+    // 2b. Meta keywords check on brand profile & review pages (TDK completeness)
+    if (rel.startsWith("airport/") || rel.startsWith("review/")) {
+      const kwMatch = content.match(
+        /<meta\s+name=["']keywords["']\s+content=["']([\s\S]*?)["']/i
+      );
+      if (!kwMatch || !kwMatch[1].trim()) {
+        issues.push({ file: rel, level: "FAIL", message: "Brand page missing meta keywords (TDK)" });
+      }
+    }
+
     // 3. Unique H1 check
     const h1Matches = [...content.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
     if (h1Matches.length === 0) {

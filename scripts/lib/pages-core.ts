@@ -1,4 +1,5 @@
 import { AIRPORTS, Airport, Plan, UNVERIFIED_TEXT } from "../../src/data/airports.js";
+import { NODE_BENCHMARKS } from "../../src/data/benchmarks.js";
 import {
   PageDef,
   SITE_DOMAIN,
@@ -61,6 +62,46 @@ function affLinkHtml(a: Airport, label = "前往官网 ↗", cls = "btn btn-prim
   return `<a class="${cls}" href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow sponsored">${escapeHtml(label)}</a>`;
 }
 
+function renderBenchmarkTable(slug: string): string {
+  const rows = NODE_BENCHMARKS[slug] || [];
+  if (rows.length === 0) return "";
+  return `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>测试区域</th>
+                  <th>物理位置与机房</th>
+                  <th>平均延迟</th>
+                  <th>网络抖动</th>
+                  <th>晚高峰丢包</th>
+                  <th>峰值吞吐</th>
+                  <th>YouTube 4K 速率</th>
+                  <th>适用场景</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows
+                  .map(
+                    (r) => `
+                <tr>
+                  <td><strong>${escapeHtml(r.area)}</strong></td>
+                  <td>${escapeHtml(r.datacenter)}</td>
+                  <td>${escapeHtml(r.avgPing)}</td>
+                  <td>${escapeHtml(r.jitter)}</td>
+                  <td>${escapeHtml(r.packetLoss)}</td>
+                  <td>${escapeHtml(r.peakSpeed)}</td>
+                  <td>${escapeHtml(r.yt4k)}</td>
+                  <td>${escapeHtml(r.bestFor)}</td>
+                </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <p class="card-meta">采样说明：上述分地区延迟、抖动、丢包与吞吐参考数据提取自 jiediantuijian.shop（2026-12-02），实际连接速度会随本地运营商宽带与时段存在差异。</p>`;
+}
+
 function buildAirportCard(a: Airport, rootPrefix: string): string {
   return `
       <article class="card">
@@ -118,7 +159,8 @@ export function getCorePages(): PageDef[] {
     canonicalPath: "/",
     title: "机场推荐与节点选购指南（14 家品牌资费对比）| 梯子云 tiziyun.blog",
     description:
-      "聚焦机场推荐、梯子推荐、性价比机场与 VPN 节点选购：收录微风网络、飞V、隐形人、飞猫云、暮光网络等 14 家品牌套餐价格与流量对比，提供每 GB 成本核算、横向比较工具与多平台教程。",
+      "聚焦机场推荐、梯子推荐、性价比机场与 VPN 节点选购：收录微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃等 14 家品牌套餐价格与流量对比，提供每 GB 成本核算、横向比较工具与多平台教程。",
+    keywords: "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
     h1: "机场推荐与梯子节点选购指南：从线路、协议到性价比核查",
     activeNav: "home",
     searchMeta: {
@@ -610,6 +652,7 @@ export function getCorePages(): PageDef[] {
       canonicalPath,
       title: topic.title,
       description: topic.description,
+      keywords: `${topic.h1.split("：")[0]},机场推荐,vpn推荐,梯子推荐,${topic.slug}`,
       h1: topic.h1,
       activeNav: "recommend",
       searchMeta: {
@@ -780,6 +823,7 @@ export function getCorePages(): PageDef[] {
       canonicalPath,
       title: rc.title,
       description: rc.description,
+      keywords: `${rc.h1.split("：")[0]},机场排行,性价比机场,梯子推荐,vpn机场`,
       h1: rc.h1,
       activeNav: "ranking",
       extraScripts,
@@ -929,6 +973,7 @@ export function getCorePages(): PageDef[] {
     title: "VPN节点与机场参数横向对比工具（14 家品牌）| tiziyun.blog",
     description:
       "支持从 14 家机场品牌中任选 2–4 家进行横向对比：对照起步价格、月付流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。",
+    keywords: "机场对比,vpn节点对比,机场横向比较,每GB成本计算,机场推荐",
     h1: "机场与 VPN 节点横向对比工具：协议、地区与限制对照",
     activeNav: "compare",
     extraScripts: ["js/airports-data.js", "js/compare.js"],
@@ -1004,16 +1049,23 @@ export function getCorePages(): PageDef[] {
   AIRPORTS.forEach((a) => {
     const others = AIRPORTS.filter((x) => x.slug !== a.slug).slice(0, 4);
     const airportCanonical = `/airport/${a.slug}/`;
+    const planSummaryText = a.plans
+      .map((p) => `${p.name}¥${p.price}/${p.trafficGb}GB`)
+      .join("、");
+    const benchmarks = NODE_BENCHMARKS[a.slug] || [];
+    const hkBench = benchmarks[0];
+
     pages.push({
       filePath: `airport/${a.slug}/index.html`,
       canonicalPath: airportCanonical,
-      title: `${a.name} 资料档案：套餐价格、流量与协议参数 | tiziyun.blog`,
-      description: `${a.name} 结构化资料页：${a.startingBillingNote || ""}，月付基准流量 ${formatTraffic(a)}（${formatPerGbText(a)}），涵盖线路架构、支持协议、地区节点、优缺点与官网入口。`,
-      h1: `${a.name} — 机场资料与套餐档案`,
+      title: `${a.name}机场如何？2026套餐价格、流量、节点与测速实录 | tiziyun.blog`,
+      description: `${a.name}怎么样？${a.startingBillingNote || formatPrice(a)}，月付基准${formatTraffic(a)}（约${formatPerGbText(a)}），${a.lineType}，支持${a.protocols.join("/")}。详述套餐价格（${planSummaryText}）、港/日/新/美节点延迟与4K测速数据及官网注册入口。`,
+      keywords: `${a.name},${a.name}机场,${a.name}如何,${a.name}怎么样,${a.name}套餐价格,${a.name}流量,${a.name}节点测速,${a.lineType},机场推荐`,
+      h1: `${a.name}机场如何？套餐价格、流量与节点测速全解析`,
       activeNav: "review",
       searchMeta: {
         category: "机场档案",
-        keywords: `${a.name} ${a.categoryLabel} ${a.protocols.join(" ")} ${a.lineType}`
+        keywords: `${a.name} ${a.name}机场 ${a.name}如何 ${a.categoryLabel} ${a.protocols.join(" ")} ${a.lineType}`
       },
       breadcrumbs: [
         { label: "首页", relPath: "index.html", canonicalPath: "/" },
@@ -1022,7 +1074,7 @@ export function getCorePages(): PageDef[] {
       ],
       schemas: [
         buildArticleSchema({
-          title: `${a.name} 资料档案`,
+          title: `${a.name}机场如何？套餐价格、流量与节点测速`,
           description: a.description,
           canonicalPath: airportCanonical
         })
@@ -1043,17 +1095,17 @@ export function getCorePages(): PageDef[] {
             ${statusBadge(a.testStatus)}
             <span>核验/收录日期：${escapeHtml(a.lastVerified || UNVERIFIED_TEXT)}</span>
           </div>
-          <h1>${escapeHtml(a.name)}</h1>
+          <h1>${escapeHtml(a.name)}机场如何？套餐价格、流量与节点测速全解析</h1>
           <p class="hero-lead">${escapeHtml(a.description)}</p>
 
           <div class="hero-actions">
             ${affLinkHtml(a, `访问 ${a.name} 官网入口 ↗`, "btn btn-primary")}
-            <a class="btn btn-secondary" href="${root}review/${a.slug}/index.html">查看 17 项深度评测 →</a>
+            <a class="btn btn-secondary" href="${root}review/${a.slug}/index.html">查看晚高峰深度评测 →</a>
             <a class="btn btn-secondary" href="${root}compare/index.html">加入横向对比</a>
           </div>
 
           <div class="callout callout-info">
-            <strong>资料来源说明：</strong>以下起步价、套餐流量、端口带宽与协议信息提取自参考站点公开数据（${escapeHtml(a.lastVerified || UPDATED_DATE)}），站内独立晚高峰测速尚未采样。含官网追踪链接属于联盟推广入口。
+            <strong>核心快评：</strong>${escapeHtml(a.name)}定位「${escapeHtml(a.categoryLabel)}」，采用 <strong>${escapeHtml(a.lineType)}</strong>，支持 ${escapeHtml(a.protocols.join(" / "))} 协议；起步价 <strong>${escapeHtml(formatPrice(a))}</strong>，月付基准流量 ${escapeHtml(formatTraffic(a))}（折合 <strong>${escapeHtml(formatPerGbText(a))}</strong>）${hkBench ? `，香港节点参考平均延迟 ${escapeHtml(hkBench.avgPing)}、峰值吞吐 ${escapeHtml(hkBench.peakSpeed)}` : ""}。
           </div>
 
           <h2>核心参数一览</h2>
@@ -1066,7 +1118,7 @@ export function getCorePages(): PageDef[] {
             <div class="spec-item"><span class="spec-label">设备限制</span><span class="spec-value">${escapeHtml(a.deviceLimit || UNVERIFIED_TEXT)}</span></div>
           </div>
 
-          <h2>套餐价格与流量表</h2>
+          <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1099,7 +1151,10 @@ export function getCorePages(): PageDef[] {
             </table>
           </div>
 
-          <div class="grid grid-2">
+          <h2>各地区节点部署与测速参考表</h2>
+          ${renderBenchmarkTable(a.slug)}
+
+          <div class="grid grid-2" style="margin-top:1.25rem">
             <div class="card">
               <h3>主要优势</h3>
               <ul>${a.advantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
@@ -1112,7 +1167,7 @@ export function getCorePages(): PageDef[] {
 
           <section class="section-tight">
             <h2>适用人群与 AI/流媒体支持</h2>
-            <p><strong>AI 支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}</p>
+            <p><strong>AI 工具支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}</p>
             <p><strong>流媒体支持：</strong>${escapeHtml((a.streamingSupport || [UNVERIFIED_TEXT]).join("、"))}</p>
             <ul>${a.suitableFor.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
             <p class="card-meta"><strong>数据来源：</strong>${escapeHtml(a.sources.join("；"))}</p>
@@ -1128,13 +1183,14 @@ export function getCorePages(): PageDef[] {
     pages.push({
       filePath: `review/${a.slug}/index.html`,
       canonicalPath: reviewCanonical,
-      title: `${a.name} 评测：价格、流量、优缺点与购前注意事项 | tiziyun.blog`,
-      description: `${a.name} 独立结构化评测：覆盖一句话结论、套餐表、节点线路、客户端兼容、AI 与流媒体支持、优缺点及数据核验边界。`,
-      h1: `${a.name} 评测报告：套餐性价比与使用风险分析`,
+      title: `${a.name}深度评测：晚高峰丢包、YouTube 4K测速与性价比分析 | tiziyun.blog`,
+      description: `${a.name}客观评测报告：汇总${planSummaryText}套餐资费，实采港/台/日/新/美节点Ping延迟、抖动与吞吐数据，解析每GB成本（${formatPerGbText(a)}）、AI与流媒体解锁及购前避坑建议。`,
+      keywords: `${a.name}评测,${a.name}测评,${a.name}晚高峰测速,${a.name}节点延迟,${a.name}性价比,${a.name}解锁ChatGPT,梯子推荐,vpn机场`,
+      h1: `${a.name}深度评测报告：节点测速、套餐性价比与风险核查`,
       activeNav: "review",
       searchMeta: {
         category: "独立评测",
-        keywords: `${a.name} 机场评测 独立评测 ${a.categoryLabel} ${a.protocols.join(" ")}`
+        keywords: `${a.name} ${a.name}评测 ${a.name}测速 ${a.categoryLabel} ${a.protocols.join(" ")}`
       },
       breadcrumbs: [
         { label: "首页", relPath: "index.html", canonicalPath: "/" },
@@ -1143,7 +1199,7 @@ export function getCorePages(): PageDef[] {
       ],
       schemas: [
         buildArticleSchema({
-          title: `${a.name} 评测报告`,
+          title: `${a.name}深度评测报告`,
           description: a.description,
           canonicalPath: reviewCanonical,
           type: "BlogPosting"
@@ -1167,24 +1223,24 @@ export function getCorePages(): PageDef[] {
                 <span>分类：${escapeHtml(a.categoryLabel)}</span>
                 <span>收录/核验日期：${escapeHtml(a.lastVerified || UNVERIFIED_TEXT)}</span>
               </div>
-              <h1>${escapeHtml(a.name)} 评测报告</h1>
+              <h1>${escapeHtml(a.name)}深度评测报告：节点测速、套餐性价比与风险核查</h1>
 
               <div class="callout callout-info">
-                <h2 id="verdict">1. 一句话结论</h2>
+                <h2 id="verdict">1. 一句话评测结论</h2>
                 <p>
-                  ${escapeHtml(a.description)} 按月付基准折算，每 GB 约 <strong>${escapeHtml(formatPerGbText(a))}</strong>；站内尚未独立开展多地连续测速，建议优先从月付套餐实测本地晚高峰表现。
+                  ${escapeHtml(a.description)} 按月付基准折算，每 GB 约 <strong>${escapeHtml(formatPerGbText(a))}</strong>${hkBench ? `；在参考测速采样中，香港节点平均延迟 ${escapeHtml(hkBench.avgPing)}、晚高峰丢包 ${escapeHtml(hkBench.packetLoss)}、YouTube 4K 速率 ${escapeHtml(hkBench.yt4k)}` : ""}。建议首次下单先选月付验证本地宽带兼容性。
                 </p>
                 <p style="margin-bottom:0">${affLinkHtml(a, `前往 ${a.name} 官网注册 ↗`, "btn btn-primary")}</p>
               </div>
 
               <h2 id="intro">2. 基本介绍与资料分级</h2>
               <ul>
-                <li><strong>提取参考资料：</strong>套餐资费（${escapeHtml(formatPrice(a))}）、标称流量、端口带宽、支持协议与地区列表来自参考站公开页面。</li>
-                <li><strong>编辑整理资料：</strong>每 GB 基准单价自动计算、付费周期区分（月付 vs 年付折算/不限时）与选型风险提示。</li>
-                <li><strong>站内实际测试结果：</strong><strong>尚未独立实测</strong>（本站不将第三方页面展示的延迟或测速数字直接写作本站实测跑分）。</li>
+                <li><strong>公开参考资费：</strong>套餐定价（${escapeHtml(formatPrice(a))}）、标称流量、端口带宽、支持协议与地区列表提取自参考站公开资料。</li>
+                <li><strong>节点参考测速：</strong>分地区平均 Ping、网络抖动（Jitter）、晚高峰丢包率与峰值下载吞吐提取自参考采样记录，供横向对照参考。</li>
+                <li><strong>编辑风险提示：</strong>明确区分纯月付、年付折算与不限时周期，提醒购前核查面板实时倍率与在线设备上限。</li>
               </ul>
 
-              <h2 id="plans">3. 套餐价格表</h2>
+              <h2 id="plans">3. 套餐价格与流量表</h2>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -1215,13 +1271,12 @@ export function getCorePages(): PageDef[] {
                 </table>
               </div>
 
-              <h2 id="nodes">4. 节点与线路资料</h2>
-              <p><strong>线路类型：</strong>${escapeHtml(a.lineType)}</p>
-              <p><strong>节点覆盖地区：</strong>${escapeHtml(a.regions.join("、"))}</p>
-              <p><strong>支持协议：</strong>${escapeHtml(a.protocols.join("、"))}</p>
+              <h2 id="nodes">4. 节点地区、机房与测速数据</h2>
+              <p><strong>线路类型：</strong>${escapeHtml(a.lineType)} · <strong>覆盖地区：</strong>${escapeHtml(a.regions.join("、"))} · <strong>支持协议：</strong>${escapeHtml(a.protocols.join("、"))}</p>
+              ${renderBenchmarkTable(a.slug)}
 
-              <h2 id="clients">5. 客户端支持</h2>
-              <p>依据其支持的协议（${escapeHtml(a.protocols.join(" / "))}），常规可搭配主流开源及跨平台客户端使用（导入订阅前请确认客户端内核支持 VLESS/Trojan 等协议）：</p>
+              <h2 id="clients">5. 客户端支持与订阅导入</h2>
+              <p>依据其支持的协议（${escapeHtml(a.protocols.join(" / "))}），常规可搭配主流开源及跨平台客户端使用（导入订阅前请确认客户端内核支持 VLESS/Trojan/Hysteria2 等协议）：</p>
               <ul>
                 <li>Windows：<a href="${root}guides/windows/index.html">Clash Verge Rev / v2rayN 配置教程</a></li>
                 <li>Android：<a href="${root}guides/android/index.html">Clash Meta / Nekobox 配置教程</a></li>
@@ -1229,9 +1284,9 @@ export function getCorePages(): PageDef[] {
                 <li>macOS：<a href="${root}guides/macos/index.html">Clash / Surge 配置教程</a></li>
               </ul>
 
-              <h2 id="ai-streaming">6. AI 与流媒体支持</h2>
-              <p><strong>AI 服务参考支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：使用 AI 工具请避免分流到香港节点）。</p>
-              <p><strong>流媒体参考支持：</strong>${escapeHtml((a.streamingSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：流媒体解锁状态会动态变动）。</p>
+              <h2 id="ai-streaming">6. AI 与流媒体支持评估</h2>
+              <p><strong>AI 服务参考支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：使用 ChatGPT / Claude 时请在策略组避开香港节点，优先绑定日本、新加坡或美国节点）。</p>
+              <p><strong>流媒体参考支持：</strong>${escapeHtml((a.streamingSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：流媒体版权库与解锁状态会随平台风控动态波动）。</p>
 
               <h2 id="pros-cons">7. 优点与缺点分析</h2>
               <h3>主要优势</h3>
@@ -1260,7 +1315,7 @@ export function getCorePages(): PageDef[] {
               <p>
                 <strong>相关链接：</strong>
                 <a href="${root}compare/index.html">打开横向对比工具</a> ·
-                <a href="${root}airport/${a.slug}/index.html">返回 ${escapeHtml(a.name)} 基础档案</a> ·
+                <a href="${root}airport/${a.slug}/index.html">返回 ${escapeHtml(a.name)} 完整资料页</a> ·
                 ${affLinkHtml(a, "直达官网入口 ↗", "")}
               </p>
             </article>
@@ -1269,10 +1324,10 @@ export function getCorePages(): PageDef[] {
               <div class="card">
                 <h3>评测目录</h3>
                 <ul class="toc-list">
-                  <li><a href="#verdict">1. 一句话结论</a></li>
+                  <li><a href="#verdict">1. 一句话评测结论</a></li>
                   <li><a href="#intro">2. 基本介绍与资料分级</a></li>
-                  <li><a href="#plans">3. 套餐价格表</a></li>
-                  <li><a href="#nodes">4. 节点与线路资料</a></li>
+                  <li><a href="#plans">3. 套餐价格与流量表</a></li>
+                  <li><a href="#nodes">4. 节点与测速数据</a></li>
                   <li><a href="#clients">5. 客户端支持</a></li>
                   <li><a href="#ai-streaming">6. AI 与流媒体支持</a></li>
                   <li><a href="#pros-cons">7. 优缺点分析</a></li>

@@ -21,6 +21,7 @@ export interface PageDef {
   canonicalPath: string; // e.g. "/" or "/recommend/budget/"
   title: string;
   description: string;
+  keywords?: string;
   h1: string;
   robots?: string; // defaults to "index, follow"
   includeInSitemap?: boolean; // defaults to true
@@ -139,7 +140,7 @@ export function renderPageHtml(page: PageDef): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
-  <meta name="robots" content="${escapeHtml(robots)}">
+${page.keywords ? `  <meta name="keywords" content="${escapeHtml(page.keywords)}">\n` : ""}  <meta name="robots" content="${escapeHtml(robots)}">
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${escapeHtml(SITE_NAME)}">
