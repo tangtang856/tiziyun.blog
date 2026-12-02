@@ -110,10 +110,7 @@ const HOME_FAQS = [
 
 export function getCorePages(): PageDef[] {
   const pages: PageDef[] = [];
-  const featuredSlugs = ["breezenet", "feiv", "yinxingren", "feimaoyun", "flashleap", "wuyou"];
-  const featuredAirports = featuredSlugs
-    .map((s) => AIRPORTS.find((a) => a.slug === s))
-    .filter((x): x is Airport => Boolean(x));
+  const featuredAirports = AIRPORTS.slice(0, 6);
 
   // 1. HOMEPAGE (13 Sections in exact order)
   pages.push({
@@ -711,16 +708,16 @@ export function getCorePages(): PageDef[] {
       slug: "overall",
       title: "梯子推荐综合排行榜（14 家收录品牌全对比）| tiziyun.blog",
       description:
-        "tiziyun.blog 综合机场排行榜：汇总微风网络、隐形人、闪跃、飞猫云、飞V等 14 家品牌月付价格、流量、协议与线路架构。",
+        "tiziyun.blog 综合机场排行榜：按微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃等 14 家顺序列出月付价格、流量、每 GB 成本与线路架构。",
       h1: "梯子推荐综合排行榜：14 家收录品牌参数与公开评价",
       conclusion:
-        "综合考量线路定位（IEPL/IPLC 专线 vs 优质中转）、月付试错门槛与每 GB 成本：追求极低试错可选飞V（¥4.9/月）或微风网络（¥8/月）；看重月付大流量低单价可关注飞猫云（月付 ¥16/350GB）与微风网络；偏好全内网纯专线则以隐形人、闪跃 FlashLeap、灵猫、跨界等为主。",
+        "综合榜严格按照本站主收录顺序列出全部 14 家品牌（#1 微风网络 Breezenet、#2 暮光网络、#3 飞猫云、#4 无忧、#5 灵猫、#6 闪跃 FlashLeap 至 #14 全球云），透明展示月付起步价、基准流量、每 GB 成本与线路类型，方便按需对比选择。",
       basis: [
+        "【主榜顺序说明】严格按照站方核定序列（#1 微风网络 Breezenet 至 #14 全球云）呈现全部 14 家机场；如需按每 GB 单价或纯月付低价自动重排，可切换「性价比排行榜」或「低预算排行榜」。",
         "【数据透明原则】价格、套餐流量、端口带宽与协议数据提取自参考站公开页面，站内尚未独立完成多地实测测速前，不使用虚构跑分参与排序。",
-        "【月付优先筛选】所有推荐均以月付可试错为优先参考，并将「年付折算价」与「不限时流量包」单独标注。",
-        "【多维度匹配】不存在唯一第一名：低预算、纯专线办公与大流量流媒体对应不同排序优先级。"
+        "【月付优先筛选】所有推荐均以月付可试错为优先参考，并将「年付折算价」与「不限时流量包」单独标注。"
       ],
-      list: byStable,
+      list: AIRPORTS,
       includeCalc: false
     },
     {
