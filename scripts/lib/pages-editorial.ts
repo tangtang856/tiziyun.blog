@@ -188,13 +188,11 @@ export function getEditorialBundles(): {
         <p>下载客户端时注意区分 <code>arm64</code>（M 系列芯片）与 <code>x64</code>（Intel 芯片），原生架构在内存占用和休眠唤醒稳定性上更优。首次打开开源应用若遇到「无法验证开发者」提示，可在「系统设置 → 隐私与安全性」中确认官方签名后手动允许运行。</p>
 
         <h2 id="mac-terminal">2. 终端命令行与开发工具适配</h2>
-        <p>与 Windows 类似，macOS 终端（Terminal / iTerm2）默认不走系统 HTTP 代理。开发者有两种常用解决方式：</p>
+        <p>与 Windows 类似，日常只用浏览器访问网页时只需开启客户端的「系统代理」开关即可；如果你偶尔需要在 macOS 终端（Terminal / iTerm2）里使用 Homebrew、Git 等工具，可以通过以下两种图形化操作轻松接管：</p>
         <ul>
-          <li><strong>方式一（推荐）：</strong>在客户端中授权安装 Helper 并开启 TUN 增强模式（详见 <a href="${root}glossary/tun-mode/index.html">TUN 模式解析</a>）。</li>
-          <li><strong>方式二（按需开关）：</strong>在 <code>~/.zshrc</code> 添加快捷命令，仅在需要时临时导出本地混合端口（例如默认 7897）：</li>
+          <li><strong>方式一（最省心，推荐）：</strong>在客户端设置中授权安装服务模式并打开 <strong>TUN 增强模式</strong>（详见 <a href="${root}glossary/tun-mode/index.html">TUN 模式解析</a>），开启后全机包括终端与桌面软件都会自动按分流规则联网。</li>
+          <li><strong>方式二（不改系统路由，按需使用）：</strong>打开客户端顶部状态栏菜单或「设置 → 代理端口」，直接点击客户端内置的「复制终端代理环境变量」按钮，粘贴到终端回车即可临时生效，关闭终端窗口即自动还原。</li>
         </ul>
-        <pre><code>alias proxy_on="export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897"
-alias proxy_off="unset https_proxy http_proxy all_proxy"</code></pre>
 
         <h2 id="mac-dns">3. macOS 常见 DNS 与睡眠断连处理</h2>
         <p>Mac 合盖休眠唤醒后若出现短暂无法解析域名，可在客户端内尝试开启 Fake-IP 模式或重新测速刷新连接；若开启了系统自带「iCloud 专用代理（Private Relay）」，建议避免与第三方代理同时叠加以免路由冲突。</p>`
