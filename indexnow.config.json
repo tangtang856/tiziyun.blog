@@ -1,0 +1,8 @@
+{
+  "host": "tiziyun.blog",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "key": "7f3c9a2e4b814d6fa912c0e5b7d83a14",
+  "keyLocation": "https://tiziyun.blog/7f3c9a2e4b814d6fa912c0e5b7d83a14.txt",
+  "maxRetries": 3,
+  "retryDelayMs": 1500
+}

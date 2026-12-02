@@ -1,0 +1,28 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial / Informational Overview,https://tiziyun.blog/,Homepage (Pillar),P0,机场推荐与节点选购指南（2026 核查框架）| 梯子云 tiziyun.blog,机场推荐与梯子节点选购指南：从线路、协议到性价比核查
+梯子推荐,Commercial Evaluation / Ranking,https://tiziyun.blog/ranking/overall/,Ranking Page,P0,梯子推荐综合排行榜与核查评分标准 | tiziyun.blog,梯子推荐综合排行榜：基于可核验维度的公开评分框架
+性价比机场,Transactional / Cost Calculation,https://tiziyun.blog/ranking/value/,Ranking Page,P0,性价比机场排行榜与每 GB 成本核算模型 | tiziyun.blog,性价比机场排行榜：每 GB 实际成本与倍率折算方法
+机场节点,Informational / Technical Guide,https://tiziyun.blog/blog/airport-nodes-explained/,Blog Pillar,P0,机场节点全解析：香港、新加坡、日本与美国线路差异 | tiziyun.blog,机场节点地区与线路类型全解析：如何匹配延迟与用途
+vpn,Informational / Comparison,https://tiziyun.blog/blog/vpn-vs-airport/,Blog Guide,P0,VPN 与分流机场有什么区别？协议原理与适用场景对比 | tiziyun.blog,VPN 与机场分流代理的核心差异与选择建议
+vpn机场,Informational / Selection Checklist,https://tiziyun.blog/blog/how-to-choose-airport/,Blog Guide,P0,VPN机场怎么选：线路、协议、客户端与防跑路核查清单 | tiziyun.blog,VPN 机场选择全指南：购买前必查的 7 项客观指标
+vpn节点,Interactive Comparison,https://tiziyun.blog/compare/,Comparison Tool,P0,VPN节点与机场参数横向对比工具 | tiziyun.blog,机场与 VPN 节点横向对比工具：协议、地区与限制对照
+vpn推荐,Editorial Framework / Category Hub,https://tiziyun.blog/recommend/stable/,Topic Landing Page,P1,稳定 VPN 机场推荐筛选标准与多线路冗余指南 | tiziyun.blog,稳定型 VPN 与机场筛选专题：晚高峰可用性评估标准
+低预算机场推荐,Budget Filtering,https://tiziyun.blog/recommend/budget/,Topic Landing Page,P1,低预算机场推荐筛选方法与入门门槛指南 | tiziyun.blog,低预算机场专题：控制月付成本与避免低价陷阱
+高端专线机场,Premium Line Evaluation,https://tiziyun.blog/recommend/premium/,Topic Landing Page,P1,高端专线机场（IEPL/IPLC）选购标准与适用场景 | tiziyun.blog,高端专线机场专题：跨境专线架构与低延迟办公需求
+新手梯子推荐,Beginner Onboarding,https://tiziyun.blog/recommend/beginner/,Topic Landing Page,P1,新手机场入门推荐：从零看懂订阅、客户端与套餐 | tiziyun.blog,新手入门专题：第一次使用机场与客户端配置指南
+AI服务机场节点,Use-case Filtering,https://tiziyun.blog/recommend/ai/,Topic Landing Page,P1,AI 服务（ChatGPT/Claude）机场节点地区与 IP 要求 | tiziyun.blog,AI 服务专用节点专题：地区合规、风控与 IP 纯净度说明
+流媒体解锁机场,Use-case Filtering,https://tiziyun.blog/recommend/streaming/,Topic Landing Page,P1,流媒体解锁机场节点选择标准：Netflix/YouTube 要求 | tiziyun.blog,流媒体节点专题：原生 IP、带宽要求与倍率说明
+低预算机场排行,Budget Ranking,https://tiziyun.blog/ranking/budget/,Ranking Page,P1,低预算机场排行榜模板与月付安全阈值说明 | tiziyun.blog,低预算机场排行榜：按月付门槛与流量结构分类
+稳定机场排行,Stability Ranking,https://tiziyun.blog/ranking/stable/,Ranking Page,P1,稳定性优先机场排行榜模板与冗余评估依据 | tiziyun.blog,稳定性优先机场排行榜：在线率与故障切换维度说明
+性价比机场计算,Cost Calculation Guide,https://tiziyun.blog/blog/value-per-gb-guide/,Blog Guide,P1,性价比机场怎么算：流量倍率、月付年付折算避坑指南 | tiziyun.blog,如何计算机场真实性价比：每 GB 单价与倍率折算公式
+机场跑路风险,Risk Avoidance,https://tiziyun.blog/blog/avoid-airport-scams/,Blog Guide,P1,购买机场节点前必查 8 件事：跑路信号与风险控制 | tiziyun.blog,机场避坑指南：购前核查清单与低风险付费策略
+Windows梯子教程,Tutorial,https://tiziyun.blog/guides/windows/,Tutorial Page,P1,Windows 机场节点配置教程：Clash Verge Rev 与 v2rayN | tiziyun.blog,Windows 机场客户端配置教程：订阅导入与分流模式
+Android梯子教程,Tutorial,https://tiziyun.blog/guides/android/,Tutorial Page,P1,Android 安卓手机机场配置教程：Clash Meta 与分流设置 | tiziyun.blog,Android 手机机场节点配置教程：从导入订阅到电池优化
+iOS梯子教程,Tutorial,https://tiziyun.blog/guides/ios/,Tutorial Page,P1,iOS iPhone 机场订阅教程：Shadowrocket 与 Stash 配置 | tiziyun.blog,iOS / iPhone 机场配置教程：客户端导入与规则管理
+macOS梯子教程,Tutorial,https://tiziyun.blog/guides/macos/,Tutorial Page,P1,macOS 苹果电脑机场教程：系统代理与 TUN 模式设置 | tiziyun.blog,macOS 机场客户端配置教程：M 系列芯片适配与 TUN 说明
+订阅与分流教程,Tutorial,https://tiziyun.blog/guides/subscription-rules/,Tutorial Page,P2,机场订阅链接使用与分流规则（Rule/Global）完整教程 | tiziyun.blog,机场订阅与分流规则教程：如何避免误走代理与 DNS 泄漏
+什么是IEPL专线,Glossary,https://tiziyun.blog/glossary/iepl-iplc/,Glossary Page,P2,什么是 IEPL 与 IPLC 专线？机场线路类型名词解释 | tiziyun.blog,IEPL 与 IPLC 专线词条解释：原理、延迟与成本差异
+什么是流量倍率,Glossary,https://tiziyun.blog/glossary/traffic-multiplier/,Glossary Page,P2,什么是机场流量倍率（0.5x/1x/2x）？词条与换算示例 | tiziyun.blog,机场流量倍率是什么意思：计费机制与实际消耗计算
+代理协议对比,Glossary,https://tiziyun.blog/glossary/proxy-protocols/,Glossary Page,P2,Shadowsocks/VMess/VLESS/Trojan/Hysteria2 协议区别 | tiziyun.blog,常见代理协议词条对比：加密、伪装与抗丢包特性
+什么是TUN模式,Glossary,https://tiziyun.blog/glossary/tun-mode/,Glossary Page,P2,系统代理与 TUN 虚拟网卡模式区别与使用场景 | tiziyun.blog,TUN 模式词条解释：全局接管、终端代理与适用场景
+什么是订阅链接,Glossary,https://tiziyun.blog/glossary/subscription-url/,Glossary Page,P2,什么是机场订阅链接（Subscription URL）与托管配置 | tiziyun.blog,机场订阅链接词条解释：工作机制与链接安全保管
