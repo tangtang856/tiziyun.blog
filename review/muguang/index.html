@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "暮光网络支持免费试用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "根据收录资料，暮光网络暂无免费试用通道，建议通过最低月付 ¥20 档位进行首月低风险实测。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "暮光网络有欧洲节点吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有的，节点地区包含德国（以及欧洲通用数据中心），参考延迟约 134ms、峰值吞吐 713Mbps，适合欧洲本地服务与学术查阅。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¥20 的 120GB 够看一个月 4K 视频吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4K 视频每小时约消耗 7–11GB，120GB 约支持 11–16 小时纯 4K 播放；重度 4K 观影建议选 ¥38/300GB 进阶档或改用 1080P。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,14 +182,16 @@
                 </div>
               </div>
 
-              <h2 id="intro">2. 资料分级与评测透明原则</h2>
+              <h2 id="intro">2. 品牌定位与核心竞争力评估</h2>
+              <p>暮光网络定位于「¥20 主力中端专线节点」，是中文机场市场中最经典的价格与配额平衡区间。基础档月付 ¥20 起提供 120GB 月度可用流量（折算约 ¥0.167/GB），高阶档月付 ¥38 提供 300GB 流量并开放至 6 台设备并发。</p>
+          <p>与主打极低价格引流的入门机场不同，暮光网络更侧重于日常使用的连接平稳度与较低抖动表现：120GB 月配额恰好覆盖绝大多数上班族、科研检索人员与全栈工程师一个月的文档浏览、AI 对话、代码同步及适量高清影音需求，既不容易月底见底，也不会为用不完的 500GB 冗余带宽多付溢价。</p>
+          <p>需要注意的是，暮光网络参考资料明确标出「暂无免费试用通道」，且设备并发限制在 4–6 台之间。因此对于追求零元白嫖测试或家里有七八台终端同时挂网的用户而言，下单前需结合个人设备数合理规划。</p>
               <ul>
-                <li><strong>公开参考资费：</strong>套餐定价（月付 ¥20 起）、标称流量、端口带宽与协议列表提取自参考站公开资料。</li>
-                <li><strong>节点参考测速：</strong>分地区平均 Ping、网络抖动（Jitter）、晚高峰丢包率与峰值下载吞吐提取自参考采样记录。</li>
+                <li><strong>公开参考资费：</strong>套餐定价（月付 ¥20 起）、标称流量、端口带宽与协议列表提取自公开核验记录。</li>
                 <li><strong>风险提醒：</strong>严格区分纯月付、年付折算与不限时周期，提醒购前核查面板实时倍率。</li>
               </ul>
 
-              <h2 id="plans">3. 套餐价格与流量表</h2>
+              <h2 id="plans">3. 套餐价格与分档性价比拆解</h2>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -191,9 +225,13 @@
                   </tbody>
                 </table>
               </div>
+              <p>暮光网络提供两档清晰的月付梯级：¥20/月「专线基础月付」（120GB / 500Mbps / 4台设备）与 ¥38/月「海量进阶月付」（300GB / 800Mbps / 6台设备）。</p>
+          <p>对于日常主要浏览海外技术文档、使用 ChatGPT/Claude 及偶尔观看 1080P 视频的个人用户，¥20 的 120GB 基础档完全够用；如果家中同时有双人追剧看 4K 流媒体，或者笔记本+平板+两台手机需要超过 4 台并发名额，选择 ¥38/300GB 进阶版不仅将设备上限扩到 6 台，单 GB 价格也从 ¥0.167 降至约 ¥0.127/GB。</p>
 
-              <h2 id="nodes">4. 节点地区、机房与测速数据</h2>
+              <h2 id="nodes">4. 节点地区、底层架构与测速解析</h2>
               <p><strong>线路类型：</strong>专线节点网络架构 · <strong>覆盖地区：</strong>香港、台湾、日本、新加坡、美国、德国</p>
+              <p>技术栈上，暮光网络采用专线节点网络架构配合 VLESS 与 Shadowsocks 双协议配置。VLESS 负责承担现代客户端的高效率 TLS 隧道传输，减少握手延时与特征识别风险；Shadowsocks 则作为极高兼容性、低设备功耗的备份协议，适配老旧系统或轻量路由器。</p>
+          <p>相比多达四五种协议混杂的服务，精简的双核心协议栈反而降低了节点维护复杂度，客户端规则分组更加清爽。Windows 端推荐使用 Clash Verge Rev，iOS 端推荐 Shadowrocket 或 Stash，Android 端推荐使用 Clash Meta。</p>
               
           <div class="card" style="margin-bottom:1.15rem">
             <h3>各区峰值吞吐与延迟直观概览</h3>
@@ -340,21 +378,26 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+              <p>在参考分地区节点采样中，暮光网络覆盖香港、台湾、日本、新加坡、美国与欧洲（德国/英国）6 大区域，亚太核心节点均保持了较低的延迟与抖动水平。香港 HK（Mega-i 落地）参考平均延迟 15 ms、抖动仅 1 ms、峰值吞吐 818 Mbps，YouTube 4K 速率达到 123110 Kbps。</p>
+          <p>日本东京（Equinix TY8）延迟 31 ms、抖动 1.4 ms、峰值 779 Mbps，非常适合日常高频交互的 AI 服务与日服联机；新加坡延迟 39 ms、峰值 761 Mbps（YouTube 4K 113929 Kbps）；台湾台北延迟 18 ms、峰值 783 Mbps。</p>
+          <p>欧美方向上，美国洛杉矶节点参考延迟 121 ms、抖动 2.5 ms、峰值 714 Mbps；欧洲（法兰克福/伦敦）延迟 134 ms、抖动 3.3 ms、峰值 713 Mbps，全区晚高峰参考丢包率控制在 0.1% ~ 0.2%。值得注意的是，暮光网络明确覆盖德国方向落地，适合有欧区本地化合规或德国高校文献访问需求的用户。</p>
 
               <h2 id="clients">5. 客户端支持与订阅导入</h2>
-              <p>依据其支持的协议（VLESS / Shadowsocks），推荐配合开源客户端使用：</p>
+              <p>依据其支持的协议（VLESS / Shadowsocks），推荐配合以下开源客户端使用：</p>
               <ul>
-                <li>Windows：<a href="../../guides/windows/index.html">Clash Verge Rev / v2rayN 配置教程</a></li>
+                <li>Windows：<a href="../../guides/windows/index.html">Clash Verge Rev / v2rayN 配置教程</a>（需要 CLI/全接管看 <a href="../../guides/clash-verge-rev-tun/index.html">TUN 模式教程</a>）</li>
                 <li>Android：<a href="../../guides/android/index.html">Clash Meta / Nekobox 配置教程</a></li>
                 <li>iOS：<a href="../../guides/ios/index.html">Shadowrocket / Stash 配置教程</a></li>
                 <li>macOS：<a href="../../guides/macos/index.html">Clash / Surge 配置教程</a></li>
               </ul>
 
-              <h2 id="ai-streaming">6. AI 与流媒体支持评估</h2>
-              <p><strong>AI 服务参考支持：</strong>ChatGPT、Claude、Gemini（提示：使用 ChatGPT / Claude 时请在策略组避开香港节点，优先绑定日本、新加坡或美国节点）。</p>
-              <p><strong>流媒体参考支持：</strong>Netflix、Disney+、YouTube Premium（提示：流媒体版权库与解锁状态会随平台风控动态波动）。</p>
+              <h2 id="ai-streaming">6. AI 与流媒体解锁评估及分流指南</h2>
+              <p><strong>AI 服务参考支持：</strong>ChatGPT、Claude、Gemini</p>
+              <p><strong>流媒体参考支持：</strong>Netflix、Disney+、YouTube Premium</p>
+              <p>在 AI 与流媒体兼容性方面，暮光网络参考支持 ChatGPT、Claude 与 Gemini 三大主流大模型平台，以及 Netflix、Disney+ 和 YouTube Premium 流媒体服务。</p>
+          <p>配置策略组时建议将谷歌 Gemini 与 OpenAI/Anthropic 规则从默认香港代理组拆分出来，固定指向日本东京（31ms）或美国洛杉矶（121ms）节点；台湾台北节点（18ms）则专门负责 Bilibili 港澳台与繁中区内容解锁。</p>
 
-              <h2 id="pros-cons">7. 优点与缺点分析</h2>
+              <h2 id="pros-cons">7. 优点与缺点深度剖析</h2>
               <div class="grid grid-2">
                 <div class="card">
                   <h3>主要优势</h3>
@@ -366,19 +409,25 @@
                 </div>
               </div>
 
-              <h2 id="audience" style="margin-top:1.15rem">8. 适合人群与购买前注意事项</h2>
+              <h2 id="audience" style="margin-top:1.15rem">8. 适合人群与购买前核查清单</h2>
               <ul><li>重视日常连接平稳度的办公与学习用户</li><li>需要月付 120GB–300GB 清晰额度的中度用户</li></ul>
-              <p><strong>购前核查提醒：</strong>建议先购月付档确认本地宽带晚高峰（20:00–23:00）丢包与可用率，核实设备限制（4–6台设备）与面板实时节点倍率规则后再考虑续费。</p>
+              <h3>下单前重点检查</h3>
+              <ul><li>因无免费试用通道，建议直接以 ¥20 基础月付作为第一月验证周期，实测本地宽带晚高峰表现。</li><li>核对自身同时在线设备是否超过 4 台（例如同时挂公司电脑、个人手机与家中软路由），超额需选 6 台档。</li><li>确认所用桌面/移动客户端内核支持 VLESS 协议，防止导入后部分新节点无法测速。</li></ul>
 
-              <h2 id="faq">9. 常见问题 FAQ</h2>
+              <h2 id="faq">9. 暮光网络 常见问题 FAQ</h2>
               <div class="faq-list">
+                
                 <details class="faq-item" open>
-                  <summary>暮光网络 值得买年付吗？</summary>
-                  <p>无论任何机场品牌，初次使用一律建议先从月付套餐入手，连续观察 2–4 周稳定性并确认工单响应后，再决定是否延长付费周期。</p>
+                  <summary>暮光网络支持免费试用吗？</summary>
+                  <p>根据收录资料，暮光网络暂无免费试用通道，建议通过最低月付 ¥20 档位进行首月低风险实测。</p>
                 </details>
                 <details class="faq-item">
-                  <summary>如何将 暮光网络 与其他品牌横向比较？</summary>
-                  <p>可打开 <a href="../../compare/index.html">机场横向对比工具</a>，将其与同价位或同专线品牌放在同一张表中直接对比。</p>
+                  <summary>暮光网络有欧洲节点吗？</summary>
+                  <p>有的，节点地区包含德国（以及欧洲通用数据中心），参考延迟约 134ms、峰值吞吐 713Mbps，适合欧洲本地服务与学术查阅。</p>
+                </details>
+                <details class="faq-item">
+                  <summary>¥20 的 120GB 够看一个月 4K 视频吗？</summary>
+                  <p>4K 视频每小时约消耗 7–11GB，120GB 约支持 11–16 小时纯 4K 播放；重度 4K 观影建议选 ¥38/300GB 进阶档或改用 1080P。</p>
                 </details>
               </div>
 

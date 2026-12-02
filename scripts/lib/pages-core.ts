@@ -1,5 +1,6 @@
 import { AIRPORTS, Airport, Plan, UNVERIFIED_TEXT } from "../../src/data/airports.js";
 import { NODE_BENCHMARKS } from "../../src/data/benchmarks.js";
+import { BRAND_NARRATIVES } from "../../src/data/brand-narratives.js";
 import { renderPagerHtml } from "./article-builder.js";
 import {
   PageDef,
@@ -1105,6 +1106,9 @@ export function getCorePages(): PageDef[] {
     const benchmarks = NODE_BENCHMARKS[a.slug] || [];
     const hkBench = benchmarks[0];
     const mp = getMonthlyPlan(a);
+    const nar = BRAND_NARRATIVES[a.slug];
+    const renderParas = (arr?: string[]) =>
+      (arr || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n          ");
 
     pages.push({
       filePath: `airport/${a.slug}/index.html`,
@@ -1128,7 +1132,20 @@ export function getCorePages(): PageDef[] {
           title: `${a.name}机场如何？套餐价格、流量与节点测速`,
           description: a.description,
           canonicalPath: airportCanonical
-        })
+        }),
+        ...(nar?.customFaqs?.length
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: nar.customFaqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a }
+                }))
+              }
+            ]
+          : [])
       ],
       bodyHtml: (root) => `
       <section class="section">
@@ -1166,6 +1183,11 @@ export function getCorePages(): PageDef[] {
             <strong>核心快评：</strong>${escapeHtml(a.name)}定位「${escapeHtml(a.categoryLabel)}」，采用 <strong>${escapeHtml(a.lineType)}</strong>，支持 ${escapeHtml(a.protocols.join(" / "))} 协议${hkBench ? `，香港节点参考平均延迟 ${escapeHtml(hkBench.avgPing)}、峰值吞吐 ${escapeHtml(hkBench.peakSpeed)}` : ""}。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            ${renderParas(nar?.positioningAnalysis)}
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -1199,9 +1221,35 @@ export function getCorePages(): PageDef[] {
             </table>
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            ${renderParas(nar?.planSelectionGuide)}
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            ${renderParas(nar?.architectureAndProtocols)}
+          </div>
+
           <h2>各地区节点部署与测速参考</h2>
           ${renderBenchmarkBars(a.slug)}
           ${renderBenchmarkTable(a.slug)}
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            ${renderParas(nar?.nodePerformanceReview)}
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              ${renderParas(nar?.aiStreamingGuidance)}
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul>${(nar?.buyingChecklist || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+              <p style="margin-bottom:0"><a href="${root}guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -1222,6 +1270,21 @@ export function getCorePages(): PageDef[] {
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>${escapeHtml(a.name)} 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              ${(nar?.customFaqs || [])
+                .map(
+                  (f, fIdx) => `
+              <details class="faq-item"${fIdx === 0 ? " open" : ""}>
+                <summary>${escapeHtml(f.q)}</summary>
+                <p>${escapeHtml(f.a)}</p>
+              </details>`
+                )
+                .join("")}
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>
@@ -1272,7 +1335,20 @@ export function getCorePages(): PageDef[] {
           description: a.description,
           canonicalPath: reviewCanonical,
           type: "BlogPosting"
-        })
+        }),
+        ...(nar?.customFaqs?.length
+          ? [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: nar.customFaqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a }
+                }))
+              }
+            ]
+          : [])
       ],
       bodyHtml: (root) => `
       <section class="section">
@@ -1310,14 +1386,14 @@ export function getCorePages(): PageDef[] {
                 </div>
               </div>
 
-              <h2 id="intro">2. 资料分级与评测透明原则</h2>
+              <h2 id="intro">2. 品牌定位与核心竞争力评估</h2>
+              ${renderParas(nar?.positioningAnalysis)}
               <ul>
-                <li><strong>公开参考资费：</strong>套餐定价（${escapeHtml(formatPrice(a))}）、标称流量、端口带宽与协议列表提取自参考站公开资料。</li>
-                <li><strong>节点参考测速：</strong>分地区平均 Ping、网络抖动（Jitter）、晚高峰丢包率与峰值下载吞吐提取自参考采样记录。</li>
+                <li><strong>公开参考资费：</strong>套餐定价（${escapeHtml(formatPrice(a))}）、标称流量、端口带宽与协议列表提取自公开核验记录。</li>
                 <li><strong>风险提醒：</strong>严格区分纯月付、年付折算与不限时周期，提醒购前核查面板实时倍率。</li>
               </ul>
 
-              <h2 id="plans">3. 套餐价格与流量表</h2>
+              <h2 id="plans">3. 套餐价格与分档性价比拆解</h2>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -1347,26 +1423,30 @@ export function getCorePages(): PageDef[] {
                   </tbody>
                 </table>
               </div>
+              ${renderParas(nar?.planSelectionGuide)}
 
-              <h2 id="nodes">4. 节点地区、机房与测速数据</h2>
+              <h2 id="nodes">4. 节点地区、底层架构与测速解析</h2>
               <p><strong>线路类型：</strong>${escapeHtml(a.lineType)} · <strong>覆盖地区：</strong>${escapeHtml(a.regions.join("、"))}</p>
+              ${renderParas(nar?.architectureAndProtocols)}
               ${renderBenchmarkBars(a.slug)}
               ${renderBenchmarkTable(a.slug)}
+              ${renderParas(nar?.nodePerformanceReview)}
 
               <h2 id="clients">5. 客户端支持与订阅导入</h2>
-              <p>依据其支持的协议（${escapeHtml(a.protocols.join(" / "))}），推荐配合开源客户端使用：</p>
+              <p>依据其支持的协议（${escapeHtml(a.protocols.join(" / "))}），推荐配合以下开源客户端使用：</p>
               <ul>
-                <li>Windows：<a href="${root}guides/windows/index.html">Clash Verge Rev / v2rayN 配置教程</a></li>
+                <li>Windows：<a href="${root}guides/windows/index.html">Clash Verge Rev / v2rayN 配置教程</a>（需要 CLI/全接管看 <a href="${root}guides/clash-verge-rev-tun/index.html">TUN 模式教程</a>）</li>
                 <li>Android：<a href="${root}guides/android/index.html">Clash Meta / Nekobox 配置教程</a></li>
                 <li>iOS：<a href="${root}guides/ios/index.html">Shadowrocket / Stash 配置教程</a></li>
                 <li>macOS：<a href="${root}guides/macos/index.html">Clash / Surge 配置教程</a></li>
               </ul>
 
-              <h2 id="ai-streaming">6. AI 与流媒体支持评估</h2>
-              <p><strong>AI 服务参考支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：使用 ChatGPT / Claude 时请在策略组避开香港节点，优先绑定日本、新加坡或美国节点）。</p>
-              <p><strong>流媒体参考支持：</strong>${escapeHtml((a.streamingSupport || [UNVERIFIED_TEXT]).join("、"))}（提示：流媒体版权库与解锁状态会随平台风控动态波动）。</p>
+              <h2 id="ai-streaming">6. AI 与流媒体解锁评估及分流指南</h2>
+              <p><strong>AI 服务参考支持：</strong>${escapeHtml((a.aiSupport || [UNVERIFIED_TEXT]).join("、"))}</p>
+              <p><strong>流媒体参考支持：</strong>${escapeHtml((a.streamingSupport || [UNVERIFIED_TEXT]).join("、"))}</p>
+              ${renderParas(nar?.aiStreamingGuidance)}
 
-              <h2 id="pros-cons">7. 优点与缺点分析</h2>
+              <h2 id="pros-cons">7. 优点与缺点深度剖析</h2>
               <div class="grid grid-2">
                 <div class="card">
                   <h3>主要优势</h3>
@@ -1378,20 +1458,22 @@ export function getCorePages(): PageDef[] {
                 </div>
               </div>
 
-              <h2 id="audience" style="margin-top:1.15rem">8. 适合人群与购买前注意事项</h2>
+              <h2 id="audience" style="margin-top:1.15rem">8. 适合人群与购买前核查清单</h2>
               <ul>${a.suitableFor.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-              <p><strong>购前核查提醒：</strong>建议先购月付档确认本地宽带晚高峰（20:00–23:00）丢包与可用率，核实设备限制（${escapeHtml(a.deviceLimit || UNVERIFIED_TEXT)}）与面板实时节点倍率规则后再考虑续费。</p>
+              <h3>下单前重点检查</h3>
+              <ul>${(nar?.buyingChecklist || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
 
-              <h2 id="faq">9. 常见问题 FAQ</h2>
+              <h2 id="faq">9. ${escapeHtml(a.name)} 常见问题 FAQ</h2>
               <div class="faq-list">
-                <details class="faq-item" open>
-                  <summary>${escapeHtml(a.name)} 值得买年付吗？</summary>
-                  <p>无论任何机场品牌，初次使用一律建议先从月付套餐入手，连续观察 2–4 周稳定性并确认工单响应后，再决定是否延长付费周期。</p>
-                </details>
-                <details class="faq-item">
-                  <summary>如何将 ${escapeHtml(a.name)} 与其他品牌横向比较？</summary>
-                  <p>可打开 <a href="${root}compare/index.html">机场横向对比工具</a>，将其与同价位或同专线品牌放在同一张表中直接对比。</p>
-                </details>
+                ${(nar?.customFaqs || [])
+                  .map(
+                    (f, fIdx) => `
+                <details class="faq-item"${fIdx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(f.q)}</summary>
+                  <p>${escapeHtml(f.a)}</p>
+                </details>`
+                  )
+                  .join("")}
               </div>
 
               <h2 id="sources" style="margin-top:1.15rem">10. 数据来源与相关比较</h2>

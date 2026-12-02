@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "隐形人 144GB 为什么是这个数字？和 150GB 差别大吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "144GB 属于商家特色套餐配额设定，与 150GB 实际仅差 6GB（约半小时 4K 视频），但隐形人入门档额外给到 5 台并发设备（同类多为 4 台）和韩国节点及 Hysteria2 协议。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "隐形人能同时上 8 台设备吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "是的，参考参数显示其支持 5–8 台设备并发：入门版为 5 台，主力版开放至 8 台设备同时在线。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "隐形人适合哪些高频工作场景？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "多设备远程开发、高强度 ChatGPT/Claude/Copilot 协作、跨国视频会议、韩国/欧美区流媒体以及需要全天候 0% 丢包参考定位的稳定性刚需场景。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,6 +182,12 @@
             <strong>核心快评：</strong>隐形人定位「全能 IEPL 纯专线」，采用 <strong>IEPL 纯专线架构</strong>，支持 Shadowsocks / Trojan / Hysteria2 协议，香港节点参考平均延迟 10 ms、峰值吞吐 991 Mbps。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            <p>隐形人定位为「全能 IEPL 纯专线高并发旗舰」，也是当前 14 个收录品牌中综合规格最均衡厚实的一家。起步「纯专线入门版」月付 ¥24 提供 144GB 流量（约 ¥0.167/GB）并直接开放 5 台设备并发；主力版月付 ¥48 提供 350GB 流量、千兆（1000Mbps）端口及高达 8 台设备同时在线。</p>
+          <p>在协议广度、地区覆盖（包含较少见的韩国首尔与英国伦敦）以及采样吞吐（香港峰值 991 Mbps、日本 980 Mbps、美国 911 Mbps，全区丢包 0.0%）上，隐形人均表现出明显的高规格定位。如果预算允许、且不希望在节点稳定度、AI 合规区、流媒体解锁或多设备上限之间做妥协，隐形人是典型的「一步到位型」选项。</p>
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -186,6 +224,17 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            <p>个人与常规多端用户直接选 ¥24/月「纯专线入门版」（144GB / 500Mbps / 5台设备），5 台并发已经比同价位常规 4 台方案宽裕不少；若是工作室、多设备重度开发者或家庭合用，¥48/月「纯专线主力版」（350GB / 1000Mbps / 8台设备，折算约 ¥0.137/GB）能彻底释放千兆 IEPL 潜力。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            <p>隐形人底层采用 IEPL 纯专线内网传输，最大亮点在于协议栈同时囊括 Shadowsocks、Trojan 与 Hysteria2 三大协议。传统专线机场往往只给 SS/Trojan，而隐形人额外纳入基于 UDP/QUIC 的 Hysteria2，使局部高丢包跨网环境下的用户也能多出一套高速抗丢包通道。</p>
+          <p>使用 Hysteria2 节点时，请确保桌面端采用 Clash Verge Rev / Mihomo Party、移动端采用 Shadowrocket / Nekobox / Clash Meta 等新内核客户端。</p>
           </div>
 
           <h2>各地区节点部署与测速参考</h2>
@@ -351,6 +400,24 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            <p>从分地区采样数据来看，隐形人的各项关键指标在 14 家对比中名列前茅：香港 HK（沙田/柴湾 Mega-i）参考平均延迟仅 10 ms、抖动 0.7 ms、晚高峰丢包 0.0%、峰值吞吐高达 991 Mbps、YouTube 4K 速率达 157691 Kbps。</p>
+          <p>日本东京（Equinix TY8 原生住宅落地）延迟 32 ms、峰值 980 Mbps；台湾台北延迟 17 ms、峰值 964 Mbps；韩国首尔（LG Uplus/SK Broadband）延迟 33 ms、峰值 941 Mbps；新加坡延迟 37 ms、峰值 926 Mbps。</p>
+          <p>跨洋与欧洲部分，美国洛杉矶（One Wilshire）延迟 118 ms、峰值高达 911 Mbps（YouTube 4K 124192 Kbps）；欧洲（法兰克福/伦敦）延迟 131 ms、峰值 849 Mbps，且全区采样晚高峰丢包率均为 0.0%。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              <p>隐形人参考支持列表极为全面，涵盖 ChatGPT、Claude 3.5、Midjourney、Gemini、Copilot 五大主流 AI 服务，以及 Netflix 4K、Disney+、YouTube Premium 与 HBO Max 流媒体平台（含双 ISP 落地优化）。配合美西 911Mbps 与日本 980Mbps 的高速支撑，大文件下载与高频 AI 对话均流畅自如。</p>
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul><li>入门价高于普通中转机场，且无免费试用，建议先按单月 ¥24 购买体验确认。</li><li>若打算启用 Hysteria2 节点，请确认客户端为支持该协议的新版 Mihomo / Sing-box 内核。</li><li>充分利用 5–8 台设备上限，但切勿将订阅 URL 公开外借他人。</li></ul>
+              <p style="margin-bottom:0"><a href="../../guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -371,6 +438,25 @@
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>隐形人 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              
+              <details class="faq-item" open>
+                <summary>隐形人 144GB 为什么是这个数字？和 150GB 差别大吗？</summary>
+                <p>144GB 属于商家特色套餐配额设定，与 150GB 实际仅差 6GB（约半小时 4K 视频），但隐形人入门档额外给到 5 台并发设备（同类多为 4 台）和韩国节点及 Hysteria2 协议。</p>
+              </details>
+              <details class="faq-item">
+                <summary>隐形人能同时上 8 台设备吗？</summary>
+                <p>是的，参考参数显示其支持 5–8 台设备并发：入门版为 5 台，主力版开放至 8 台设备同时在线。</p>
+              </details>
+              <details class="faq-item">
+                <summary>隐形人适合哪些高频工作场景？</summary>
+                <p>多设备远程开发、高强度 ChatGPT/Claude/Copilot 协作、跨国视频会议、韩国/欧美区流媒体以及需要全天候 0% 丢包参考定位的稳定性刚需场景。</p>
+              </details>
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>

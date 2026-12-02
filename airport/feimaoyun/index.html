@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "飞猫云真的是 7 元一个月吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "¥7/月是「特惠年付折算」后的月均摊成本（含 150GB/月、400Mbps、4 台设备）；如果按单月购买，标准「畅享月付版」为 ¥16/月（含 350GB、800Mbps、6 台设备），单 GB 成本同样极低。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "飞猫云有韩国节点吗？延迟表现如何？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有的，飞猫云覆盖韩国首尔 LG Uplus / SK Broadband 节点，参考延迟约 35ms、峰值吞吐 725Mbps，非常适合韩区内容与游戏加速。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "飞猫云基础 150GB 档和畅享 350GB 档主要区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "畅享月付版不仅流量多出 200GB、端口上限翻倍至 800Mbps，而且并发设备从 4 台提升至 6 台，并且支持按月灵活续费。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,6 +182,13 @@
             <strong>核心快评：</strong>飞猫云定位「年付低价/中转专线」，采用 <strong>IEPL / IPLC 与优质中转混合调度</strong>，支持 Shadowsocks / V2Ray / Trojan 协议，香港节点参考平均延迟 15 ms、峰值吞吐 773 Mbps。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            <p>飞猫云在 14 家收录品牌中以「超高月付流量性价比 + 极低年付折算门槛」成为非常突出的实用主义代表。如果按标准纯月付对比，飞猫云畅享月付版仅 ¥16/月即可获得高达 350GB 流量，折算每 GB 仅约 ¥0.046/GB，在所有纯月付套餐中仅次于微风网络；而若以年付折算，其特惠档月均低至约 ¥7/月（150GB/月）。</p>
+          <p>不过，从严谨选型角度必须提醒：¥7/月属于「年付折算价」，首次体验任何新品牌时，我们依然强烈建议用户优先选购 ¥16/月的纯月付畅享版，用 16 元先验证本地晚高峰稳定性与工单体验，切忌上来直接一次性预付年费。</p>
+          <p>此外，飞猫云除了常见的港台日新美欧地区，还明确覆盖了韩国首尔节点，在 14 家收录品牌中仅飞猫云与隐形人明确包含韩国区，对韩服手游、韩区流媒体与特定东北亚业务尤为加分。</p>
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -186,6 +225,18 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            <p>飞猫云两档结构定位非常鲜明：¥16/月「畅享月付版」（350GB/月、800Mbps、6 台设备）和折合 ¥7/月「特惠年付折算」（150GB/月、400Mbps、4 台设备）。</p>
+          <p>强烈建议把 ¥16 月付版作为主力试错及大流量方案：350GB 流量配合 800Mbps 端口和 6 台设备并发，无论是家庭共享 4K 流媒体、开发者拉取大型容器镜像，还是高频刷社交视频都能轻松覆盖；待连续 2–3 个月验证完全契合自身网络环境且仅需轻量 150GB 配额时，再评估是否切入年付。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            <p>架构方面，飞猫云采用 IEPL/IPLC 专线与优质双线中转混合智能调度机制：高敏感或常规主力方向通过中转冗余入口分发，降低单线故障对全网的影响。协议上支持 Shadowsocks、V2Ray（VMess/VLESS 通用家族）与 Trojan，覆盖面广且对各年龄段客户端极为友好。</p>
+          <p>由于同时兼容传统 V2Ray/Trojan 与 Shadowsocks，即使部分用户使用的是较老版本硬件或电视盒子客户端，也能顺利完成订阅导入和日常解析。</p>
           </div>
 
           <h2>各地区节点部署与测速参考</h2>
@@ -351,6 +402,25 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            <p>从分地区采样数据来看，飞猫云是少数覆盖 7 大区域的品牌（香港、日本、新加坡、台湾、美国、德国/英国、韩国）。香港 HK（Mega-i）参考平均延迟 15 ms、抖动 1 ms、峰值吞吐 773 Mbps，YouTube 4K 速率 123217 Kbps；台湾台北延迟 19 ms、峰值 734 Mbps。</p>
+          <p>日本东京（Equinix TY8）延迟 34 ms、峰值 742 Mbps；韩国首尔（LG Uplus / SK Broadband 核心节点）参考延迟仅 35 ms、抖动 1.8 ms、峰值吞吐 725 Mbps、YouTube 4K 107532 Kbps，与日本节点处于同一超低延迟梯队；新加坡延迟 40 ms、峰值 727 Mbps。</p>
+          <p>远距离方向，美国洛杉矶延迟 116 ms、峰值 668 Mbps；欧洲（法兰克福/伦敦）延迟 130 ms、峰值 675 Mbps，全区晚高峰参考丢包率为 0.1% ~ 0.3%。整体吞吐虽略低于千兆纯专线旗舰（850–990 Mbps 级），但以 ¥16/350GB 的价位而言，带宽余量非常宽裕。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              <p>飞猫云参考支持 ChatGPT、Claude、Copilot 等开发及对话型 AI 服务，流媒体支持 Netflix、Disney+ 与 YouTube Premium，同时凭借韩国首尔双运营商骨干节点可兼顾韩区流媒体解锁。</p>
+          <p>日常分流建议：常规网页用香港（15ms），AI 工具绑定日本（34ms）或美国（116ms），韩服手游与韩区内容绑定首尔（35ms），B 站番剧走台湾（19ms）。</p>
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul><li>明确区分「¥7/月年付折算」与「¥16/月纯月付」，首购务必从 ¥16 畅享月付版开始测试。</li><li>若重度依赖冷门小众国家节点（如南美、非洲、中东等），需留意飞猫云以主流亚太欧美日韩为主、冷门地区较少。</li><li>导入订阅时开启规则模式（Rule），避免 350GB 大流量被国内云盘或游戏更新误消耗。</li></ul>
+              <p style="margin-bottom:0"><a href="../../guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -371,6 +441,25 @@
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>飞猫云 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              
+              <details class="faq-item" open>
+                <summary>飞猫云真的是 7 元一个月吗？</summary>
+                <p>¥7/月是「特惠年付折算」后的月均摊成本（含 150GB/月、400Mbps、4 台设备）；如果按单月购买，标准「畅享月付版」为 ¥16/月（含 350GB、800Mbps、6 台设备），单 GB 成本同样极低。</p>
+              </details>
+              <details class="faq-item">
+                <summary>飞猫云有韩国节点吗？延迟表现如何？</summary>
+                <p>有的，飞猫云覆盖韩国首尔 LG Uplus / SK Broadband 节点，参考延迟约 35ms、峰值吞吐 725Mbps，非常适合韩区内容与游戏加速。</p>
+              </details>
+              <details class="faq-item">
+                <summary>飞猫云基础 150GB 档和畅享 350GB 档主要区别？</summary>
+                <p>畅享月付版不仅流量多出 200GB、端口上限翻倍至 800Mbps，而且并发设备从 4 台提升至 6 台，并且支持按月灵活续费。</p>
+              </details>
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>

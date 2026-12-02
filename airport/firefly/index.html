@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "萤火虫（Firefly）适合看 4K 视频吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "其 500+Mbps 峰值吞吐足以流畅播放 4K，但若选购 60GB 入门档，几小时 4K 就会耗尽额度；有视频需求建议选 ¥16/160GB 月付版。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "萤火虫支持 VLESS 吗？旧版 Clash 能用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持 VLESS 与 Trojan。旧版已停止更新的原版 Clash 不识别 VLESS，请改用 Clash Verge Rev、Mihomo Party 或 Shadowrocket。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么萤火虫晚高峰丢包标示为 0.4% ~ 0.8%？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "萤火虫定位「优质加速线路」而非高价纯专线，0.4%~0.8% 属正常公网优化链路在晚高峰的物理表现，日常开网页与用 AI 几乎无感，但对超低抖动竞技联机不如纯 IPLC 专线。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,6 +182,12 @@
             <strong>核心快评：</strong>萤火虫（Firefly）定位「轻度低门槛入门」，采用 <strong>优质加速线路</strong>，支持 VLESS / Trojan 协议，香港节点参考平均延迟 19 ms、峰值吞吐 546 Mbps。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            <p>萤火虫（Firefly）与飞猫云类似，采用「低年付折算引流 + 清晰标准月付」双轨策略：年付折算月均约 ¥8/月（60GB/月、300Mbps、3 台设备），标准月付版则是 ¥16/月（160GB/月、600Mbps、5 台设备，折合 ¥0.100/GB）。</p>
+          <p>与飞猫云不同的是，萤火虫主力采用 VLESS 与 Trojan 现代加密协议组合，定位偏向「轻量干净、协议现代」的文字检索、科研查资料与日常常规上网用户。对于不追求 4K 超大流量、只需在 3–5 台设备上安稳访问海外学术网站、GitHub 与常用 AI 的群体，萤火虫结构十分克制清晰。</p>
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -186,6 +224,18 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            <p>选型上建议优先关注 ¥16/月「标准月付版」（160GB / 600Mbps / 5台设备），单 GB 仅 ¥0.100 且无需承担全年预付风险，5 台设备足以覆盖个人电脑+手机+平板全家桶。</p>
+          <p>至于约 ¥8/月的「特惠年付折算档」（60GB / 300Mbps / 3台设备），仅适合经过至少 1 个月实测满意、且每月流量确定稳定在 40GB 以内的轻度检索用户。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            <p>传输协议采用 VLESS 与 Trojan 双现代协议，完全抛弃早期老旧协议负担。VLESS 与 Trojan 均擅长借助标准 TLS 握手隐藏传输特征，在普通宽带、校园网与公司内网环境下具备良好的连通性。</p>
+          <p>因主推 VLESS 协议，桌面与手机客户端请确保使用新版 Mihomo（Clash Verge Rev / Mihomo Party）、v2rayN、Shadowrocket 或 Nekobox。</p>
           </div>
 
           <h2>各地区节点部署与测速参考</h2>
@@ -335,6 +385,23 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            <p>从分地区节点采样数据来看，萤火虫属于典型的「优质加速线路」而非昂贵内网纯专线，因此延迟与吞吐定位处于实用经济档：香港 HK 参考平均延迟 19 ms、抖动 1.5 ms、峰值吞吐 546 Mbps（YouTube 4K 80481 Kbps）。</p>
+          <p>台湾台北延迟 31 ms、峰值 519 Mbps；日本东京延迟 49 ms、峰值 537 Mbps；新加坡延迟 59 ms、峰值 518 Mbps；美国洛杉矶延迟 143 ms、峰值 483 Mbps；欧洲（法兰克福/伦敦）延迟 172 ms、峰值 450 Mbps，全区晚高峰参考丢包率在 0.4% ~ 0.8% 区间。这套性能对于网页浏览、AI 对话与 1080P/轻度 4K 播放完全足够，但明显与 ¥24–¥30 的千兆纯专线拉开梯级差异。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              <p>萤火虫参考支持 ChatGPT 与 Claude 主流 AI 平台，流媒体支持 Netflix 与 YouTube Premium。由于基础年付档只有 60GB，看视频建议默认 1080P 画质；如果常看 YouTube 4K，请直接选择 160GB 月付版。</p>
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul><li>分清 ¥8/月为年付折算价，首购试错请选 ¥16/月标准月付版。</li><li>年付折算档仅含 60GB 流量与 3 台并发限制，多设备或追剧用户请避开该入门档。</li><li>提前安装好支持 VLESS 的现代开源客户端。</li></ul>
+              <p style="margin-bottom:0"><a href="../../guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -355,6 +422,25 @@
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>萤火虫（Firefly） 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              
+              <details class="faq-item" open>
+                <summary>萤火虫（Firefly）适合看 4K 视频吗？</summary>
+                <p>其 500+Mbps 峰值吞吐足以流畅播放 4K，但若选购 60GB 入门档，几小时 4K 就会耗尽额度；有视频需求建议选 ¥16/160GB 月付版。</p>
+              </details>
+              <details class="faq-item">
+                <summary>萤火虫支持 VLESS 吗？旧版 Clash 能用吗？</summary>
+                <p>支持 VLESS 与 Trojan。旧版已停止更新的原版 Clash 不识别 VLESS，请改用 Clash Verge Rev、Mihomo Party 或 Shadowrocket。</p>
+              </details>
+              <details class="faq-item">
+                <summary>为什么萤火虫晚高峰丢包标示为 0.4% ~ 0.8%？</summary>
+                <p>萤火虫定位「优质加速线路」而非高价纯专线，0.4%~0.8% 属正常公网优化链路在晚高峰的物理表现，日常开网页与用 AI 几乎无感，但对超低抖动竞技联机不如纯 IPLC 专线。</p>
+              </details>
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>

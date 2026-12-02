@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "飞V ¥29 的不限时套餐真的永不清零吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按规则为不按月度周期重置的一次性 200GB 流量池，用完为止；但站在风控角度，任何商业不限时套餐都不建议一次囤积大额资金，¥29 小额备用非常合理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "飞V ¥4.9/月够不够日常用？有什么限制？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "月付 ¥4.9 给到 100GB 与 300Mbps 带宽，刷网页、查文献和用 AI 绰绰有余；主要限制是最多 3 台设备同时在线，且节点数比高端专线精简。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "飞V 适合怎么和主力机场搭配使用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "购买一包 ¥29/200GB 不限时包作为第二订阅源，用 Clash 的 fallback 故障切换策略挂在主力专线下面，主力一旦维护立即无感接管。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,6 +182,12 @@
             <strong>核心快评：</strong>飞V定位「超低月付 / 不限时备用」，采用 <strong>优化加速线路</strong>，支持 Trojan / V2Ray 协议，香港节点参考平均延迟 22 ms、峰值吞吐 625 Mbps。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            <p>飞V 在 14 家品牌中以两个极其鲜明的产品特点脱颖而出：第一是「¥4.9/月 100GB」的纯月付超低试错门槛（折算约 ¥0.049/GB），几乎是全网门槛最低的纯月付套餐之一；第二是额外提供了行业里越来越少见的「¥29 / 200GB 不限时流量包」（流量永久不清零，折合约 ¥0.145/GB）。</p>
+          <p>定位上，飞V 使用常规优化加速线路而非昂贵的千兆纯 IPLC 专线，因此它不和 ¥24–¥30 的纯专线旗舰拼极致晚高峰跑分，而是精准服务于两大需求：预算严格受限的轻度入门用户，以及需要一条「平时不花钱清零、断网时能立刻顶上」的应急备用订阅群体。</p>
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -186,6 +224,16 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            <p>如果你是新手想花不到 5 块钱先体验全套订阅导入和分流操作，直接买 ¥4.9/月「轻量入门版」（100GB / 300Mbps / 3台设备）；如果你已经有一家 ¥20–¥30 主力专线机场，强烈建议买一包 ¥29 的「不限时海量版」（200GB 永不清零 / 500Mbps / 5台设备），配合客户端 `fallback` 策略组充当长期热备订阅。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            <p>飞V 采用优化加速线路配合 Trojan 与 V2Ray 协议组合。这两项协议跨端普及度高，Windows、macOS、iOS、Android 与主流路由器插件均可无门槛快速导入配置，对新手极度友好。</p>
           </div>
 
           <h2>各地区节点部署与测速参考</h2>
@@ -335,6 +383,23 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            <p>在参考节点采样中，飞V 覆盖香港、台湾、日本、新加坡与美国 5 大主流核心区（以及欧洲通用测试枢纽），呈现典型的实用型优化线路特征：香港 HK 平均延迟 22 ms、抖动 1.6 ms、峰值吞吐 625 Mbps（YouTube 4K 98952 Kbps）。</p>
+          <p>台湾台北延迟 29 ms、峰值 581 Mbps；日本东京延迟 52 ms、峰值 595 Mbps；新加坡延迟 53 ms、峰值 588 Mbps；美国洛杉矶延迟 140 ms、峰值 540 Mbps；欧洲延迟 166 ms、峰值 534 Mbps，全区晚高峰参考丢包率为 0.4% ~ 0.8%。日常查资料、收发邮件、用 AI 以及看 1080P/4K 单路点播完全能跑得动，但重度玩家需明白它在高峰极限并发上与千兆专线存在定位差。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              <p>飞V 参考支持 ChatGPT 与 Claude AI 平台，流媒体支持 YouTube HD 与 Bilibili 港澳台限定番剧。注意入门版重点保障基础日常体验，并不以原生全解锁 Netflix 版权库作为核心卖点。</p>
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul><li>入门版并发限制为 3 台设备，仅适合单人手机+电脑使用；多设备需考虑 5 台档。</li><li>把不限时包当作备用时，务必在客户端用 `fallback` 规则而不是 `url-test`，防止平时偷偷耗光按量额度。</li><li>合理管理预期：¥4.9 档为优化线路而非纯专线，高峰期偶发波动可通过切日/新/美节点化解。</li></ul>
+              <p style="margin-bottom:0"><a href="../../guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -355,6 +420,25 @@
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>飞V 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              
+              <details class="faq-item" open>
+                <summary>飞V ¥29 的不限时套餐真的永不清零吗？</summary>
+                <p>按规则为不按月度周期重置的一次性 200GB 流量池，用完为止；但站在风控角度，任何商业不限时套餐都不建议一次囤积大额资金，¥29 小额备用非常合理。</p>
+              </details>
+              <details class="faq-item">
+                <summary>飞V ¥4.9/月够不够日常用？有什么限制？</summary>
+                <p>月付 ¥4.9 给到 100GB 与 300Mbps 带宽，刷网页、查文献和用 AI 绰绰有余；主要限制是最多 3 台设备同时在线，且节点数比高端专线精简。</p>
+              </details>
+              <details class="faq-item">
+                <summary>飞V 适合怎么和主力机场搭配使用？</summary>
+                <p>购买一包 ¥29/200GB 不限时包作为第二订阅源，用 Clash 的 fallback 故障切换策略挂在主力专线下面，主力一旦维护立即无感接管。</p>
+              </details>
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>

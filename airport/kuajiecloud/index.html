@@ -66,6 +66,38 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "跨界 ¥20/120GB 和暮光网络 ¥20/120GB 有什么差异？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "两者同价同流量，主要区别在协议与欧洲区：跨界主打全专线 + Shadowsocks/Trojan（含英国），日本采样 30ms；暮光主打 VLESS/SS（含德国）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "跨界手机端挂后台费电吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shadowsocks 与 Trojan 协议加解密开销均非常轻巧，配合客户端 Rule 规则模式日常挂机耗电表现友好。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "跨界支持 Perplexity 和 ChatGPT 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "参考资料显示支持，在分流策略组中将其固定路由至日本（30ms）、新加坡（38ms）或美国（120ms）即可。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -150,6 +182,12 @@
             <strong>核心快评：</strong>跨界定位「全专线架构」，采用 <strong>全专线架构（Shadowsocks / Trojan）</strong>，支持 Shadowsocks / Trojan 协议，香港节点参考平均延迟 15 ms、峰值吞吐 835 Mbps。
           </div>
 
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>品牌定位与市场竞争力分析</h2>
+            <p>跨界在 14 个收录品牌中以「¥20/月 全专线架构起步」建立鲜明辨识度。同样定位全专线，多数同行入门价位于 ¥24–¥30 之间，而跨界将全专线基础版定价控制在 ¥20/月（提供 120GB/月、500Mbps、4 台设备），折合每 GB 约 ¥0.167，同时配有 ¥42/月（320GB、千兆端口、6 台设备）旗舰版。</p>
+          <p>与依赖复杂新协议或捆绑大流量低价包的服务不同，跨界强调「不使用廉价公网中转」，专注通过成熟低功耗协议提供全天候稳定抗封锁体验。唯一的需要注意点是，由于 ¥20 档全专线性价比不错，部分热门月付周期偶有售罄需等待补货的情况。</p>
+          </div>
+
           <h2>套餐价格与流量配置表</h2>
           <div class="table-wrap">
             <table>
@@ -186,6 +224,16 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h3>分档套餐选购实战建议</h3>
+            <p>日常单人主力电脑+手机使用，¥20/月「全专线基础版」（120GB / 500Mbps / 4台设备）已覆盖绝大多数技术研发、AI 与适度流媒体需要；若有高频 4K 影音或需要 6 台设备及千兆带宽，¥42/月「全专线旗舰版」（320GB / 1000Mbps / 6台设备）单位流量降至约 ¥0.131/GB。</p>
+          </div>
+
+          <div class="card" style="margin-bottom:1.25rem">
+            <h2>线路架构与协议栈解析</h2>
+            <p>协议栈上，跨界采用最经典轻巧的 Shadowsocks 与 Trojan 组合。这两大协议在桌面、移动与软路由生态上沉淀多年：Shadowsocks 在手机端（特别是 iOS 与安卓长期挂后台时）CPU 占用与发热极低；Trojan 则凭借标准 443 端口 HTTPS TLS 加密特征在企业与校园受限网络里更具穿透力。</p>
           </div>
 
           <h2>各地区节点部署与测速参考</h2>
@@ -335,6 +383,23 @@
             </table>
           </div>
           <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（2026-12-02），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>
+          <div class="card" style="margin-top:0.85rem;margin-bottom:1.25rem">
+            <h3>分地区测试数据解读</h3>
+            <p>从分地区节点采样来看，跨界覆盖香港、台湾、日本、新加坡、美国与欧洲（含英国）6 大主力区域。香港 HK（Mega-i）参考平均延迟 15 ms、抖动 1.1 ms、峰值吞吐 835 Mbps（YouTube 4K 128311 Kbps）；台湾台北延迟 17 ms、峰值 784 Mbps。</p>
+          <p>值得重点关注的是其日本东京（Equinix TY8）表现：参考平均延迟仅 30 ms、峰值吞吐 808 Mbps（YouTube 4K 122716 Kbps），在 14 家榜单中属于日区延迟表现非常优异的一批；新加坡延迟 38 ms、峰值 782 Mbps；美国洛杉矶延迟 120 ms、峰值 741 Mbps；欧洲（法兰克福/伦敦）延迟 132 ms、峰值 704 Mbps，全区晚高峰参考丢包率为 0.1% ~ 0.2%。</p>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:1.25rem">
+            <div class="card">
+              <h3>AI 工具与流媒体使用建议</h3>
+              <p>跨界参考支持 ChatGPT、Claude 与 Perplexity，流媒体支持 Netflix、Disney+ 与 YouTube 4K。搭配日本东京 30ms 低延迟节点使用 Claude / ChatGPT 时，流式输出体感尤为顺畅；看港区/台区限定内容则优先分流到香港（15ms）或台北（17ms）。</p>
+            </div>
+            <div class="card">
+              <h3>购买前核查清单</h3>
+              <ul><li>¥20 月付全专线档偶有补货周期，遇到库存充足时建议先购单月验证本地网络。</li><li>Shadowsocks + Trojan 几乎兼容全平台所有客户端，包括老旧设备和路由器插件。</li><li>基础版并发设备限制 4 台，多终端或家庭共用建议直接评估 ¥42 旗舰版。</li></ul>
+              <p style="margin-bottom:0"><a href="../../guides/windows/index.html">查看客户端导入教程 →</a></p>
+            </div>
+          </div>
 
           <details class="param-drawer" open style="margin-top:1.15rem">
             <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
@@ -355,6 +420,25 @@
               </div>
             </div>
           </details>
+
+          <section class="section-tight">
+            <h2>跨界 常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              
+              <details class="faq-item" open>
+                <summary>跨界 ¥20/120GB 和暮光网络 ¥20/120GB 有什么差异？</summary>
+                <p>两者同价同流量，主要区别在协议与欧洲区：跨界主打全专线 + Shadowsocks/Trojan（含英国），日本采样 30ms；暮光主打 VLESS/SS（含德国）。</p>
+              </details>
+              <details class="faq-item">
+                <summary>跨界手机端挂后台费电吗？</summary>
+                <p>Shadowsocks 与 Trojan 协议加解密开销均非常轻巧，配合客户端 Rule 规则模式日常挂机耗电表现友好。</p>
+              </details>
+              <details class="faq-item">
+                <summary>跨界支持 Perplexity 和 ChatGPT 吗？</summary>
+                <p>参考资料显示支持，在分流策略组中将其固定路由至日本（30ms）、新加坡（38ms）或美国（120ms）即可。</p>
+              </details>
+            </div>
+          </section>
 
           <section class="section-tight">
             <h2>适用人群与同价位浏览</h2>
