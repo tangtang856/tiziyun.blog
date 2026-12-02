@@ -1313,6 +1313,13 @@ const PART2_ITEMS: BlogItem[] = [
   })
 ];
 
+export function getBlogPart2Configs(): { configs: ArticleConfig[]; metas: BlogMeta[] } {
+  return {
+    configs: PART2_ITEMS.map((item) => item.cfg),
+    metas: PART2_ITEMS.map((item) => item.meta)
+  };
+}
+
 export function getBlogPart2Pages(): { pages: PageDef[]; metas: BlogMeta[] } {
   return {
     pages: PART2_ITEMS.map((item) => buildArticlePage(item.cfg)),

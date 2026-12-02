@@ -24,11 +24,61 @@ export interface ArticleConfig {
   contentHtml: (root: string) => string;
 }
 
-export function buildArticlePage(cfg: ArticleConfig): PageDef {
+export interface NavLinkItem {
+  dirLabel?: string;
+  title: string;
+  relPath: string;
+}
+
+export interface ArticleNavContext {
+  prev?: NavLinkItem;
+  next?: NavLinkItem;
+  hub?: { label: string; relPath: string };
+  siblings?: { label: string; relPath: string }[];
+}
+
+export function renderPagerHtml(root: string, ctx?: ArticleNavContext): string {
+  if (!ctx || (!ctx.prev && !ctx.next && !ctx.hub)) return "";
+  const prevHtml = ctx.prev
+    ? `<a class="pager-link" href="${root}${ctx.prev.relPath}">
+        <span class="pager-dir">← ${escapeHtml(ctx.prev.dirLabel || "上一篇")}</span>
+        <span class="pager-title">${escapeHtml(ctx.prev.title)}</span>
+      </a>`
+    : `<div></div>`;
+  const nextHtml = ctx.next
+    ? `<a class="pager-link pager-link-next" href="${root}${ctx.next.relPath}">
+        <span class="pager-dir">${escapeHtml(ctx.next.dirLabel || "下一篇")} →</span>
+        <span class="pager-title">${escapeHtml(ctx.next.title)}</span>
+      </a>`
+    : `<div></div>`;
+
+  const hubBar = ctx.hub
+    ? `<div class="pager-hub-bar">
+        <a href="${root}${ctx.hub.relPath}">← ${escapeHtml(ctx.hub.label)}</a>
+        <span>
+          <a href="${root}compare/index.html">14 家机场横向对比</a> ·
+          <a href="#main-content">↑ 回到顶部</a>
+        </span>
+      </div>`
+    : "";
+
+  return `
+            <nav class="pager-nav" aria-label="上下篇跳转">
+              ${prevHtml}
+              ${nextHtml}
+            </nav>
+            ${hubBar}`;
+}
+
+export function buildArticlePage(cfg: ArticleConfig, navCtx?: ArticleNavContext): PageDef {
   const bcItems = cfg.sectionHubPath
     ? [
         { label: "首页", relPath: "index.html", canonicalPath: "/" },
-        { label: cfg.sectionLabel, relPath: cfg.sectionHubPath, canonicalPath: `/${cfg.sectionHubPath.replace(/index\.html$/, "")}` },
+        {
+          label: cfg.sectionLabel,
+          relPath: cfg.sectionHubPath,
+          canonicalPath: `/${cfg.sectionHubPath.replace(/index\.html$/, "")}`
+        },
         { label: cfg.h1.split("：")[0], canonicalPath: cfg.canonicalPath }
       ]
     : [
@@ -43,7 +93,19 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
     .filter(Boolean)
     .slice(0, 5);
 
-  const hubHref = cfg.sectionHubPath || (cfg.sectionNav === "guides" ? "guides/index.html" : "blog/index.html");
+  const hubHref =
+    cfg.sectionHubPath ||
+    (cfg.sectionNav === "guides" ? "guides/index.html" : "blog/index.html");
+
+  // Merge manual relatedLinks + auto same-category siblings (deduped)
+  const seenPaths = new Set<string>([cfg.filePath]);
+  const mergedLinks: { label: string; relPath: string }[] = [];
+  for (const l of [...cfg.relatedLinks, ...(navCtx?.siblings || [])]) {
+    if (!seenPaths.has(l.relPath)) {
+      seenPaths.add(l.relPath);
+      mergedLinks.push(l);
+    }
+  }
 
   return {
     filePath: cfg.filePath,
@@ -99,10 +161,10 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
 
             ${cfg.contentHtml(root)}
 
-            <details class="param-drawer" style="margin-top:1.25rem">
-              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+            <details class="param-drawer" open style="margin-top:1.25rem">
+              <summary>同专题与延展阅读推荐（${mergedLinks.length} 篇） ▾</summary>
               <div class="table-wrap" style="margin-bottom:0.5rem">
-                <table style="min-width:420px">
+                <table style="min-width:0">
                   <thead>
                     <tr>
                       <th>延展主题</th>
@@ -110,7 +172,7 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
                     </tr>
                   </thead>
                   <tbody>
-                    ${cfg.relatedLinks
+                    ${mergedLinks
                       .map(
                         (l) => `
                     <tr>
@@ -123,6 +185,8 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
                 </table>
               </div>
             </details>
+
+            ${renderPagerHtml(root, navCtx)}
 
             <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
@@ -138,9 +202,9 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
               </ul>
             </div>
             <div class="card">
-              <h3>关联推荐与进阶阅读</h3>
+              <h3>关联推荐与同专题文章</h3>
               <ul class="toc-list">
-                ${cfg.relatedLinks
+                ${mergedLinks
                   .map((l) => `<li><a href="${root}${l.relPath}">${escapeHtml(l.label)}</a></li>`)
                   .join("\n                ")}
               </ul>

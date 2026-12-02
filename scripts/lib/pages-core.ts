@@ -1,5 +1,6 @@
 import { AIRPORTS, Airport, Plan, UNVERIFIED_TEXT } from "../../src/data/airports.js";
 import { NODE_BENCHMARKS } from "../../src/data/benchmarks.js";
+import { renderPagerHtml } from "./article-builder.js";
 import {
   PageDef,
   SITE_DOMAIN,
@@ -701,9 +702,11 @@ export function getCorePages(): PageDef[] {
     }
   ];
 
-  recommendTopics.forEach((topic) => {
+  recommendTopics.forEach((topic, tIdx) => {
     const matched = AIRPORTS.filter((a) => a.categories.includes(topic.slug));
     const canonicalPath = `/recommend/${topic.slug}/`;
+    const prevTopic = recommendTopics[(tIdx - 1 + recommendTopics.length) % recommendTopics.length];
+    const nextTopic = recommendTopics[(tIdx + 1) % recommendTopics.length];
     pages.push({
       filePath: `recommend/${topic.slug}/index.html`,
       canonicalPath,
@@ -765,6 +768,19 @@ export function getCorePages(): PageDef[] {
               <a class="btn btn-secondary" href="${root}blog/index.html">全部 100 篇文章</a>
             </div>
           </section>
+          ${renderPagerHtml(root, {
+            prev: {
+              dirLabel: "上一个专题",
+              title: prevTopic.h1.split("：")[0],
+              relPath: `recommend/${prevTopic.slug}/index.html`
+            },
+            next: {
+              dirLabel: "下一个专题",
+              title: nextTopic.h1.split("：")[0],
+              relPath: `recommend/${nextTopic.slug}/index.html`
+            },
+            hub: { label: "返回首页导览", relPath: "index.html" }
+          })}
         </div>
       </section>`
     });
@@ -868,9 +884,11 @@ export function getCorePages(): PageDef[] {
     }
   ];
 
-  rankingConfigs.forEach((rc) => {
+  rankingConfigs.forEach((rc, rIdx) => {
     const canonicalPath = `/ranking/${rc.slug}/`;
     const extraScripts = rc.includeCalc ? ["js/airports-data.js", "js/compare.js"] : undefined;
+    const prevRank = rankingConfigs[(rIdx - 1 + rankingConfigs.length) % rankingConfigs.length];
+    const nextRank = rankingConfigs[(rIdx + 1) % rankingConfigs.length];
 
     pages.push({
       filePath: `ranking/${rc.slug}/index.html`,
@@ -974,6 +992,19 @@ export function getCorePages(): PageDef[] {
               <a class="btn btn-primary" href="${root}compare/index.html">横向对比工具</a>
             </div>
           </section>
+          ${renderPagerHtml(root, {
+            prev: {
+              dirLabel: "上一个榜单",
+              title: prevRank.h1.split("：")[0],
+              relPath: `ranking/${prevRank.slug}/index.html`
+            },
+            next: {
+              dirLabel: "下一个榜单",
+              title: nextRank.h1.split("：")[0],
+              relPath: `ranking/${nextRank.slug}/index.html`
+            },
+            hub: { label: "返回首页综合榜单", relPath: "index.html" }
+          })}
         </div>
       </section>`
     });
@@ -1059,8 +1090,14 @@ export function getCorePages(): PageDef[] {
   });
 
   // 5. AIRPORT PROFILE PAGES & REVIEW PAGES (14 brands x 2 = 28 pages)
-  AIRPORTS.forEach((a) => {
-    const others = AIRPORTS.filter((x) => x.slug !== a.slug).slice(0, 4);
+  AIRPORTS.forEach((a, idx) => {
+    const n = AIRPORTS.length;
+    const prevAirport = AIRPORTS[(idx - 1 + n) % n];
+    const nextAirport = AIRPORTS[(idx + 1) % n];
+    // Balanced rotating 4 adjacent brands so every brand #1..#14 gets equal internal link equity
+    const others = [1, 2, n - 1, n - 2]
+      .map((offset) => AIRPORTS[(idx + offset) % n])
+      .filter((x, pos, arr) => x.slug !== a.slug && arr.findIndex((y) => y.slug === x.slug) === pos);
     const airportCanonical = `/airport/${a.slug}/`;
     const planSummaryText = a.plans
       .map((p) => `${p.name}¥${p.price}/${p.trafficGb}GB`)
@@ -1194,6 +1231,19 @@ export function getCorePages(): PageDef[] {
               ${others.map((o) => `<a class="btn btn-secondary" href="${root}airport/${o.slug}/index.html">${escapeHtml(o.name)}</a>`).join("")}
             </div>
           </section>
+          ${renderPagerHtml(root, {
+            prev: {
+              dirLabel: "上一家机场",
+              title: prevAirport.name,
+              relPath: `airport/${prevAirport.slug}/index.html`
+            },
+            next: {
+              dirLabel: "下一家机场",
+              title: nextAirport.name,
+              relPath: `airport/${nextAirport.slug}/index.html`
+            },
+            hub: { label: "返回 14 家综合排行榜", relPath: "ranking/overall/index.html" }
+          })}
         </div>
       </section>`
     });
@@ -1350,8 +1400,22 @@ export function getCorePages(): PageDef[] {
                 <strong>相关链接：</strong>
                 <a href="${root}compare/index.html">打开横向对比工具</a> ·
                 <a href="${root}airport/${a.slug}/index.html">返回 ${escapeHtml(a.name)} 完整资料页</a> ·
+                <a href="${root}blog/how-to-choose-airport/index.html">7 项选型核查清单</a> ·
                 ${affLinkHtml(a, "直达官网入口 ↗", "")}
               </p>
+              ${renderPagerHtml(root, {
+                prev: {
+                  dirLabel: "上一篇评测",
+                  title: `${prevAirport.name} 深度评测`,
+                  relPath: `review/${prevAirport.slug}/index.html`
+                },
+                next: {
+                  dirLabel: "下一篇评测",
+                  title: `${nextAirport.name} 深度评测`,
+                  relPath: `review/${nextAirport.slug}/index.html`
+                },
+                hub: { label: "返回 14 家综合排行榜", relPath: "ranking/overall/index.html" }
+              })}
             </article>
 
             <aside class="article-sidebar">

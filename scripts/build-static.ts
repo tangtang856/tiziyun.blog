@@ -8,14 +8,15 @@ import {
   UPDATED_DATE,
   renderPageHtml
 } from "./lib/site-config.js";
+import { ArticleConfig, buildArticlePage } from "./lib/article-builder.js";
 import { getCorePages } from "./lib/pages-core.js";
-import { getEditorialPages } from "./lib/pages-editorial.js";
-import { getTutorialPages } from "./lib/tutorials-data.js";
-import { getBlogPart1Pages } from "./lib/blogs-part1.js";
+import { getEditorialBundles } from "./lib/pages-editorial.js";
+import { getGuidesHubPage, getNew25TutorialConfigs } from "./lib/tutorials-data.js";
+import { getBlogPart1Configs } from "./lib/blogs-part1.js";
 import {
   EXISTING_5_BLOGS_META,
   buildBlogHubPage,
-  getBlogPart2Pages
+  getBlogPart2Configs
 } from "./lib/blogs-part2.js";
 
 const ROOT_DIR = process.cwd();
@@ -59,6 +60,50 @@ function copyFileToDist(relFile: string): void {
   fs.copyFileSync(src, dst);
 }
 
+function buildConnectedSeries(
+  configs: ArticleConfig[],
+  opts: {
+    prevLabel: string;
+    nextLabel: string;
+    hub: { label: string; relPath: string };
+    maxSiblings: number;
+  }
+): PageDef[] {
+  const total = configs.length;
+  return configs.map((cfg, idx) => {
+    const prevCfg = configs[(idx - 1 + total) % total];
+    const nextCfg = configs[(idx + 1) % total];
+
+    // Pick rotating same-category siblings (fallback to adjacent items) so link equity spreads evenly
+    const sameCat = configs.filter(
+      (c) => c.filePath !== cfg.filePath && c.searchCategory === cfg.searchCategory
+    );
+    const pool = sameCat.length >= opts.maxSiblings ? sameCat : configs.filter((c) => c.filePath !== cfg.filePath);
+    const selfPosInSame = sameCat.findIndex((c) => c.filePath === nextCfg.filePath);
+    const startOffset = selfPosInSame >= 0 ? selfPosInSame : idx % Math.max(1, pool.length);
+    const siblings: { label: string; relPath: string }[] = [];
+    for (let k = 0; k < Math.min(opts.maxSiblings, pool.length); k++) {
+      const target = pool[(startOffset + k) % pool.length];
+      siblings.push({ label: target.h1.split("：")[0], relPath: target.filePath });
+    }
+
+    return buildArticlePage(cfg, {
+      prev: {
+        dirLabel: opts.prevLabel,
+        title: prevCfg.h1.split("：")[0],
+        relPath: prevCfg.filePath
+      },
+      next: {
+        dirLabel: opts.nextLabel,
+        title: nextCfg.h1.split("：")[0],
+        relPath: nextCfg.filePath
+      },
+      hub: opts.hub,
+      siblings
+    });
+  });
+}
+
 function main(): void {
   if (fs.existsSync(DIST_DIR)) {
     fs.rmSync(DIST_DIR, { recursive: true, force: true });
@@ -73,17 +118,44 @@ function main(): void {
     }
   }
 
-  const blogPart1 = getBlogPart1Pages();
-  const blogPart2 = getBlogPart2Pages();
+  const editorial = getEditorialBundles();
+  const blogPart1 = getBlogPart1Configs();
+  const blogPart2 = getBlogPart2Configs();
   const allBlogMetas = [...EXISTING_5_BLOGS_META, ...blogPart1.metas, ...blogPart2.metas];
+
+  const allGuideConfigs = [...editorial.guideConfigs, ...getNew25TutorialConfigs()];
+  const allBlogConfigs = [...editorial.blogConfigs, ...blogPart1.configs, ...blogPart2.configs];
+  const allGlossaryConfigs = editorial.glossaryConfigs;
+
+  const connectedGuides = buildConnectedSeries(allGuideConfigs, {
+    prevLabel: "上一篇教程",
+    nextLabel: "下一篇教程",
+    hub: { label: `返回全部 ${allGuideConfigs.length} 篇教程目录`, relPath: "guides/index.html" },
+    maxSiblings: 3
+  });
+
+  const connectedBlogs = buildConnectedSeries(allBlogConfigs, {
+    prevLabel: "上一篇文章",
+    nextLabel: "下一篇文章",
+    hub: { label: `返回全部 ${allBlogConfigs.length} 篇博客目录`, relPath: "blog/index.html" },
+    maxSiblings: 4
+  });
+
+  const connectedGlossary = buildConnectedSeries(allGlossaryConfigs, {
+    prevLabel: "上一个词条",
+    nextLabel: "下一个词条",
+    hub: { label: "返回首页知识百科", relPath: "index.html" },
+    maxSiblings: 4
+  });
 
   const allPages: PageDef[] = [
     ...getCorePages(),
-    ...getEditorialPages(),
-    ...getTutorialPages(),
-    ...blogPart1.pages,
-    ...blogPart2.pages,
-    buildBlogHubPage(allBlogMetas)
+    ...editorial.staticPages,
+    ...connectedGuides,
+    getGuidesHubPage(),
+    ...connectedBlogs,
+    buildBlogHubPage(allBlogMetas),
+    ...connectedGlossary
   ];
 
   // 1. Emit js/airports-data.js from single source of truth src/data/airports.ts

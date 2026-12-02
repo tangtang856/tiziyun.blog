@@ -6,7 +6,12 @@ import {
   escapeHtml
 } from "./site-config.js";
 
-export function getEditorialPages(): PageDef[] {
+export function getEditorialBundles(): {
+  guideConfigs: ArticleConfig[];
+  blogConfigs: ArticleConfig[];
+  glossaryConfigs: ArticleConfig[];
+  staticPages: PageDef[];
+} {
   const pages: PageDef[] = [];
 
   // A. FIVE GUIDES (/guides/.../)
@@ -670,9 +675,13 @@ alias proxy_off="unset https_proxy http_proxy all_proxy"</code></pre>
     }
   ];
 
-  guides.forEach((g) => pages.push(buildArticlePage(g)));
-  blogs.forEach((b) => pages.push(buildArticlePage(b)));
-  glossary.forEach((gl) => pages.push(buildArticlePage(gl)));
+  // Set hub paths on initial 5 guides and 5 blogs for consistent breadcrumbs
+  guides.forEach((g) => {
+    g.sectionHubPath = "guides/index.html";
+  });
+  blogs.forEach((b) => {
+    b.sectionHubPath = "blog/index.html";
+  });
 
   // D. TRUST & POLICY PAGES
   const trustPages: {
@@ -853,5 +862,10 @@ alias proxy_off="unset https_proxy http_proxy all_proxy"</code></pre>
     </section>`
   });
 
-  return pages;
+  return {
+    guideConfigs: guides,
+    blogConfigs: blogs,
+    glossaryConfigs: glossary,
+    staticPages: pages
+  };
 }

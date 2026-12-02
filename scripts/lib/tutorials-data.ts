@@ -963,13 +963,15 @@ export const ALL_30_TUTORIALS_META: TutorialMeta[] = [
   ...NEW_25_TUTORIALS.map((t) => t.meta)
 ];
 
-export function getTutorialPages(): PageDef[] {
-  const pages: PageDef[] = NEW_25_TUTORIALS.map((t) => buildArticlePage(t.cfg));
+export function getNew25TutorialConfigs(): ArticleConfig[] {
+  return NEW_25_TUTORIALS.map((t) => t.cfg);
+}
 
+export function getGuidesHubPage(): PageDef {
   const categories = [...new Set(ALL_30_TUTORIALS_META.map((m) => m.category))];
   const catSlug = (cat: string) => `cat-${categories.indexOf(cat)}`;
 
-  pages.push({
+  return {
     filePath: "guides/index.html",
     canonicalPath: "/guides/",
     title: "机场客户端使用教程中心（30 篇全平台实操指南）| tiziyun.blog",
@@ -1047,7 +1049,5 @@ export function getTutorialPages(): PageDef[] {
         </div>
       </div>
     </section>`
-  });
-
-  return pages;
+  };
 }

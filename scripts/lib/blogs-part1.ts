@@ -1312,6 +1312,13 @@ const PART1_ITEMS: BlogItem[] = [
   })
 ];
 
+export function getBlogPart1Configs(): { configs: ArticleConfig[]; metas: BlogMeta[] } {
+  return {
+    configs: PART1_ITEMS.map((item) => item.cfg),
+    metas: PART1_ITEMS.map((item) => item.meta)
+  };
+}
+
 export function getBlogPart1Pages(): { pages: PageDef[]; metas: BlogMeta[] } {
   return {
     pages: PART1_ITEMS.map((item) => buildArticlePage(item.cfg)),
