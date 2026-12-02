@@ -744,19 +744,50 @@ alias proxy_off="unset https_proxy http_proxy all_proxy"</code></pre>
     {
       filePath: "contact/index.html",
       canonicalPath: "/contact/",
-      title: "联系方式与内容勘误反馈 | tiziyun.blog",
+      title: "联络我们：Gmail 与 Telegram 官方联系渠道 | tiziyun.blog",
       description:
-        "如何联系 tiziyun.blog 提交机场资料核验线索、教程技术勘误、过期链接报告或编辑政策咨询。",
-      h1: "联系我们与资料勘误",
+        "tiziyun.blog 官方联络渠道：提供 Gmail (xintangtang888@gmail.com) 与 Telegram (@xintangtang) 直达入口，受理机场资费勘误、技术咨询与合规商务对接。",
+      h1: "联络我们：官方通道与资料勘误",
       body: (root) => `
-        <p>如果你在使用本站教程或浏览资料档案时发现失效链接、协议版本过时或具体参数变动，欢迎通过以下渠道提交核验线索与勘误建议：</p>
+        <p>如果你在使用本站教程、查看 14 家机场评测数据或对比工具时，发现套餐价格调整、链接失效或技术细节勘误，或者希望洽谈合规品牌收录与合作事宜，欢迎通过以下任一官方渠道直接与我们取得联系：</p>
+
+        <div class="contact-grid" style="margin:1.25rem 0">
+          <div class="contact-card">
+            <div class="contact-card-head">
+              <span class="contact-card-title">Gmail 电子邮箱</span>
+              <span class="badge badge-blue">正式邮件 / 资料投递</span>
+            </div>
+            <p style="margin:0">邮箱地址：<code>xintangtang888@gmail.com</code></p>
+            <p class="card-meta" style="margin:0">推荐用于提交详细资费变动截图、教程纠错或正式商务沟通，请附带相关页面地址以便核验。</p>
+            <div class="contact-actions-row">
+              <a class="btn btn-primary" href="mailto:xintangtang888@gmail.com?subject=%5Btiziyun.blog%5D%20%E5%92%A8%E8%AF%A2%E4%B8%8E%E5%8B%98%E8%AF%AF%E5%8F%8D%E9%A6%88">立即发送 Gmail 邮件 ↗</a>
+              <button class="btn btn-secondary" type="button" data-copy-text="xintangtang888@gmail.com">复制邮箱地址</button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-head">
+              <span class="contact-card-title">Telegram 即时沟通</span>
+              <span class="badge badge-cyan">快速对话</span>
+            </div>
+            <p style="margin:0">Telegram 账号：<code>@xintangtang</code></p>
+            <p class="card-meta" style="margin:0">推荐用于选型问答、节点状态即时反馈或快速业务对接，点击下方按钮可直接唤起会话。</p>
+            <div class="contact-actions-row">
+              <a class="btn btn-primary" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">联系 Telegram (@xintangtang) ↗</a>
+              <button class="btn btn-secondary" type="button" data-copy-text="@xintangtang">复制 @xintangtang</button>
+            </div>
+          </div>
+        </div>
+
+        <h2>受理范围与回复规范</h2>
         <ul>
-          <li><strong>站点主域名：</strong><code>https://tiziyun.blog</code></li>
-          <li><strong>开源仓库反馈（Issues）：</strong><a href="https://github.com/tangtang856/tiziyun.blog" rel="noopener noreferrer">GitHub 仓库 tangtang856/tiziyun.blog</a></li>
-          <li><strong>联系邮箱（站务与勘误）：</strong><code>contact@tiziyun.blog</code>（请附带页面 URL 与可核验的参考依据）</li>
+          <li><strong>资料勘误与更新：</strong>如收录品牌的月付起步价、流量额度或协议支持发生变动，核实后将在下一轮构建同步更新。</li>
+          <li><strong>选型与客户端咨询：</strong>欢迎反馈客户端配置问题（建议先阅读 <a href="${root}guides/index.html">30 篇使用教程目录</a>）。</li>
+          <li><strong>项目仓库反馈：</strong>技术类公开建议亦可提交至 <a href="https://github.com/tangtang856/tiziyun.blog" target="_blank" rel="noopener noreferrer">GitHub 仓库 tangtang856/tiziyun.blog</a>。</li>
         </ul>
+
         <div class="callout callout-info">
-          <strong>商业提交说明：</strong>本站不接受付费买榜、不接受要求删除客观缺点描述的公关请求。任何希望纳入资料库的服务，均需先满足 <a href="${root}editorial-policy/index.html">编辑政策</a> 的可核验条件。
+          <strong>商业与编辑原则声明：</strong>本站不接受付费买榜、不接受要求删除客观缺点或风险提示的公关修改。任何希望纳入资料库的服务，均需先满足 <a href="${root}editorial-policy/index.html">编辑政策</a> 的可核验条件。
         </div>`
     },
     {

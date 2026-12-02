@@ -13,11 +13,14 @@
     });
   }
 
-  // 2. Global Search Drawer
+  // 2. Global Search Drawer & Contact Panel (mutually exclusive)
   var searchBtn = document.getElementById("searchToggle");
   var searchPanel = document.getElementById("searchPanel");
   var searchInput = document.getElementById("siteSearchInput");
   var searchResults = document.getElementById("siteSearchResults");
+  var contactBtn = document.getElementById("contactToggle");
+  var contactPanel = document.getElementById("contactPanel");
+  var contactCloseBtn = document.getElementById("contactCloseBtn");
 
   function renderResults(query) {
     if (!searchResults || !window.TIZIYUN_SEARCH_INDEX) return;
@@ -62,6 +65,10 @@
 
   if (searchBtn && searchPanel) {
     searchBtn.addEventListener("click", function () {
+      if (contactPanel && contactPanel.classList.contains("is-open")) {
+        contactPanel.classList.remove("is-open");
+        if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+      }
       var isOpen = searchPanel.classList.toggle("is-open");
       searchBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
       if (isOpen && searchInput) {
@@ -69,6 +76,77 @@
         renderResults(searchInput.value);
       }
     });
+  }
+
+  if (contactBtn && contactPanel) {
+    contactBtn.addEventListener("click", function () {
+      if (searchPanel && searchPanel.classList.contains("is-open")) {
+        searchPanel.classList.remove("is-open");
+        if (searchBtn) searchBtn.setAttribute("aria-expanded", "false");
+      }
+      var isOpen = contactPanel.classList.toggle("is-open");
+      contactBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  }
+
+  if (contactCloseBtn && contactPanel) {
+    contactCloseBtn.addEventListener("click", function () {
+      contactPanel.classList.remove("is-open");
+      if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (contactPanel && contactPanel.classList.contains("is-open")) {
+        contactPanel.classList.remove("is-open");
+        if (contactBtn) contactBtn.setAttribute("aria-expanded", "false");
+      }
+      if (searchPanel && searchPanel.classList.contains("is-open")) {
+        searchPanel.classList.remove("is-open");
+        if (searchBtn) searchBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+
+  // Copy contact handle helper (works over HTTPS and file://)
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-copy-text]") : null;
+    if (!btn) return;
+    var val = btn.getAttribute("data-copy-text") || "";
+    if (!val) return;
+    var orig = btn.getAttribute("data-orig-label") || btn.textContent;
+    btn.setAttribute("data-orig-label", orig);
+
+    function markCopied() {
+      btn.textContent = "已复制 ✓";
+      setTimeout(function () {
+        btn.textContent = orig;
+      }, 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(markCopied).catch(function () {
+        fallbackCopy(val);
+        markCopied();
+      });
+    } else {
+      fallbackCopy(val);
+      markCopied();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (err) {}
+    document.body.removeChild(ta);
   }
 
   if (searchInput) {

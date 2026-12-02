@@ -253,10 +253,10 @@ window.TIZIYUN_SEARCH_INDEX = [
     "keywords": "编辑政策与资料核验标准 tiziyun.blog"
   },
   {
-    "title": "联系我们与资料勘误",
+    "title": "联络我们：官方通道与资料勘误",
     "path": "contact/index.html",
     "category": "站点规范",
-    "keywords": "联系我们与资料勘误 tiziyun.blog"
+    "keywords": "联络我们：官方通道与资料勘误 tiziyun.blog"
   },
   {
     "title": "隐私政策（Privacy Policy）",
