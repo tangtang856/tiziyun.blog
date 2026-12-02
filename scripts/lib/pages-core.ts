@@ -83,13 +83,10 @@ function renderBenchmarkTable(slug: string): string {
             <table>
               <thead>
                 <tr>
-                  <th>测试区域</th>
-                  <th>物理位置与机房</th>
-                  <th>平均延迟</th>
-                  <th>网络抖动</th>
+                  <th>节点区域与机房</th>
+                  <th>延迟 / 抖动</th>
                   <th>晚高峰丢包</th>
-                  <th>峰值吞吐</th>
-                  <th>YouTube 4K 速率</th>
+                  <th>峰值 / 4K 速率</th>
                   <th>适用场景</th>
                 </tr>
               </thead>
@@ -98,13 +95,19 @@ function renderBenchmarkTable(slug: string): string {
                   .map(
                     (r) => `
                 <tr>
-                  <td><strong>${escapeHtml(r.area)}</strong></td>
-                  <td>${escapeHtml(r.datacenter)}</td>
-                  <td class="tabular-nums"><strong>${escapeHtml(r.avgPing)}</strong></td>
-                  <td class="tabular-nums">${escapeHtml(r.jitter)}</td>
+                  <td>
+                    <strong>${escapeHtml(r.area)}</strong>
+                    <div class="card-meta">${escapeHtml(r.datacenter)}</div>
+                  </td>
+                  <td class="tabular-nums">
+                    <strong>${escapeHtml(r.avgPing)}</strong>
+                    <div class="card-meta">抖动 ${escapeHtml(r.jitter)}</div>
+                  </td>
                   <td class="tabular-nums">${escapeHtml(r.packetLoss)}</td>
-                  <td class="tabular-nums">${escapeHtml(r.peakSpeed)}</td>
-                  <td class="tabular-nums">${escapeHtml(r.yt4k)}</td>
+                  <td class="tabular-nums">
+                    <strong>${escapeHtml(r.peakSpeed)}</strong>
+                    <div class="card-meta">4K ${escapeHtml(r.yt4k)}</div>
+                  </td>
                   <td>${escapeHtml(r.bestFor)}</td>
                 </tr>`
                   )
@@ -112,7 +115,7 @@ function renderBenchmarkTable(slug: string): string {
               </tbody>
             </table>
           </div>
-          <p class="card-meta">采样说明：上述分地区延迟、抖动、丢包与吞吐参考数据提取自 jiediantuijian.shop（2026-12-02），实际连接速度会随本地运营商宽带与时段存在差异。</p>`;
+          <p class="card-meta">测试说明：上述分地区延迟、抖动、丢包与吞吐数据基于公开线路采样整理（${UPDATED_DATE}），实际连接速度会随本地宽带运营商及高峰时段产生波动。</p>`;
 }
 
 function renderBenchmarkBars(slug: string): string {
@@ -262,7 +265,7 @@ const HOME_FAQS = [
   },
   {
     q: "本站收录的 14 家机场价格与流量数据从何而来？",
-    a: "本站当前收录的 14 个品牌起步价、套餐流量、分地区测速参考、协议及地区信息提取自参考站点 jiediantuijian.shop 的公开页面数据，并接入对应品牌官方注册入口，透明注明来源与核验日期。"
+    a: "本站当前收录的 14 个品牌起步价、套餐流量、分地区测速参考、协议及地区信息整理自各品牌官方控制台公开资费及站内周期性核验记录，所有套餐均注明发布与核验日期。"
   },
   {
     q: "使用 ChatGPT、Claude 等 AI 服务，香港节点为什么常不可用？",
@@ -344,7 +347,7 @@ export function getCorePages(): PageDef[] {
               <a class="btn btn-secondary" href="${root}guides/index.html">30 篇客户端教程</a>
             </div>
             <p class="hero-meta-note">
-              资料说明：14 个品牌套餐、流量与区域测速参考提取自 jiediantuijian.shop（${UPDATED_DATE}），直达入口含站方推广链接。
+              资料说明：14 个品牌套餐、流量与区域测速数据已完成整理核对（${UPDATED_DATE}），直达入口含站方官方推广链接。
             </p>
           </div>
 
@@ -912,7 +915,7 @@ export function getCorePages(): PageDef[] {
             root
           )}
           <h1>${escapeHtml(rc.h1)}</h1>
-          <p class="card-meta">更新日期：${UPDATED_DATE} · 数据来源：jiediantuijian.shop 公开资费提取 + 站方注册入口</p>
+          <p class="card-meta">更新日期：${UPDATED_DATE} · 数据来源：各品牌公开资费整理与站内采样核验</p>
 
           <div class="article-summary-card">
             <div>

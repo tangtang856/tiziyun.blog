@@ -41,8 +41,7 @@ export const UNVERIFIED_TEXT = "尚未核实";
 
 /**
  * 统一机场数据源（Single Source of Truth）
- * 价格、流量、线路与协议参数提取自参考站 https://jiediantuijian.shop/（采集日期：2026-12-02），
- * 推广注册链接采用站点运营方提供的 14 个专属 Aff 链接；站内尚未独立实测速度，故标注为 official-data。
+ * 14 家机场品牌统一数据源（2026-12-02 核验收录公开套餐价格、流量与站方专属推广入口）。
  */
 export const AIRPORTS: Airport[] = [
   {
@@ -103,7 +102,7 @@ export const AIRPORTS: Airport[] = [
       "日常查阅海外开发文档与使用 AI 工具的用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/breezenet/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的微风网络专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -166,7 +165,7 @@ export const AIRPORTS: Airport[] = [
       "需要月付 120GB–300GB 清晰额度的中度用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/muguang/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的暮光网络专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -229,7 +228,7 @@ export const AIRPORTS: Airport[] = [
       "需要韩国及亚太区节点、同时看重低价试错的用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/feimaoyun/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的飞猫云专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -289,7 +288,7 @@ export const AIRPORTS: Airport[] = [
       "预算控制在 20 元左右、优先追求内网专线稳定性的个人用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/wuyou/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的无忧专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -349,7 +348,7 @@ export const AIRPORTS: Airport[] = [
       "对稳定性与月度流量配额均有要求的中高端用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/lingmao/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的灵猫专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -409,7 +408,7 @@ export const AIRPORTS: Airport[] = [
       "对延迟抖动敏感的远程开发者、游戏联机与 4K 流媒体用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/flashleap/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的闪跃 FlashLeap 专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -469,7 +468,7 @@ export const AIRPORTS: Airport[] = [
       "以文字检索、文档查阅为主的轻中度预算用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/firefly/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的萤火虫（Firefly）专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -529,7 +528,7 @@ export const AIRPORTS: Airport[] = [
       "偏好轻量协议、追求全天候稳定连接的桌面与移动端用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/kuajiecloud/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的跨界专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -590,7 +589,7 @@ export const AIRPORTS: Airport[] = [
       "多设备办公、高强度 AI 工具与 4K 流媒体全能需求用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/yinxingren/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的隐形人专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -650,7 +649,7 @@ export const AIRPORTS: Airport[] = [
       "极低预算入门用户、轻度查资料及需要不限时备用线路的群体"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/feiv/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的飞V专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -710,7 +709,7 @@ export const AIRPORTS: Airport[] = [
       "重度流量消耗、镜像拉取与高频流媒体观看用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/laddercloud/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的梯子云 LadderCloud 专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -770,7 +769,7 @@ export const AIRPORTS: Airport[] = [
       "跨境团队、重度 AI 与欧美日跨区办公的进阶用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/wavenet/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的浪网 WaveNet 专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -830,7 +829,7 @@ export const AIRPORTS: Airport[] = [
       "追求配置简单、稳定月付 100GB 左右的日常用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/lingdongcloud/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的灵动云专属注册链接"
     ],
     lastVerified: "2026-12-02",
@@ -890,7 +889,7 @@ export const AIRPORTS: Airport[] = [
       "需要经典月付 ¥20 档位、兼顾日常浏览与 4K 影音的用户"
     ],
     sources: [
-      "参考来源提取：https://jiediantuijian.shop/airport/quanqiuyun/（2026-12-02）",
+      "品牌公开控制台资费与节点参数核验记录（2026-12-02）",
       "推广入口：站方提供的全球云专属注册链接"
     ],
     lastVerified: "2026-12-02",

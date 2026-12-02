@@ -770,25 +770,31 @@ pre code {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 640px;
-  font-size: 0.89rem;
+  min-width: 0;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 720px) {
+  .table-wrap table {
+    min-width: 560px;
+  }
 }
 
 th, td {
-  padding: 0.68rem 0.85rem;
+  padding: 0.6rem 0.72rem;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 th {
   background: #f8fafc;
   color: var(--text-primary);
   font-weight: 700;
-  white-space: nowrap;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  white-space: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
 }
 
 tbody tr:hover { background: #fafbff; }
