@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>机场订阅链接使用与分流规则（Rule/Global）完整教程 | tiziyun.blog</title>
   <meta name="description" content="彻底搞懂机场订阅链接结构、Rule 规则模式与 Global 全局模式的区别、常见分组策略（香港/AI/流媒体）以及防止订阅泄漏的安全规范。">
+  <meta name="keywords" content="机场订阅,分流规则,Rule,Global,Direct,DNS泄漏,订阅安全">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tiziyun.blog/guides/subscription-rules/">
   <meta property="og:type" content="website">
@@ -68,6 +69,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -114,14 +126,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">使用教程</span> <span aria-hidden="true">/</span> <span aria-current="page">机场订阅与分流规则教程</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">分流教程</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>机场订阅与分流规则教程：如何避免误走代理与 DNS 泄漏</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>分流规则（Rule）决定哪些域名直连（Direct）、哪些走代理（Proxy）、哪些按地区分组跳转。长期把客户端放在 Global（全局）不仅会拖慢国内网站、快速烧光机场流量，还可能导致网银或本地服务报错。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../guides/index.html">← 返回使用教程目录</a>
+              <span class="badge"># 机场订阅</span><span class="badge"># 分流规则</span><span class="badge"># Rule</span><span class="badge"># Global</span><span class="badge"># Direct</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">分流规则（Rule）决定哪些域名直连（Direct）、哪些走代理（Proxy）、哪些按地区分组跳转。长期把客户端放在 Global（全局）不仅会拖慢国内网站、快速烧光机场流量，还可能导致网银或本地服务报错。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>分流教程</div>
+                <div><strong>章节要点：</strong>3 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             
@@ -143,7 +170,36 @@
         <h2 id="security">3. 订阅链接安全与更新频率</h2>
         <p>机场订阅 URL 中通常包含你的身份 Token，<strong>不要将完整订阅链接发到公开群聊或截图分享</strong>。若不慎泄露，应立即前往机场用户面板「重置订阅链接」，否则他人可直接消耗你的套餐流量并触发多 IP 并发封号。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>知识百科：什么是机场订阅链接</td>
+                      <td><a href="../../glossary/subscription-url/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>专题：AI 服务专用节点规则</td>
+                      <td><a href="../../recommend/ai/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>博客：机场节点地区解析</td>
+                      <td><a href="../../blog/airport-nodes-explained/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -151,7 +207,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#modes">1. Rule / Global / Direct 三种模式</a></li>
                 <li><a href="#groups">2. 典型规则分组怎么选节点</a></li>
@@ -167,11 +223,13 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
+                <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>
                 <li><a href="../../compare/index.html">机场横向对比工具</a></li>
-                <li><a href="../../recommend/beginner/index.html">新手入门专题</a></li>
+                <li><a href="../../guides/index.html">全部 30 篇使用教程</a></li>
+                <li><a href="../../blog/index.html">全部 100 篇博客文章</a></li>
               </ul>
             </div>
           </aside>

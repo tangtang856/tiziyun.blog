@@ -28,7 +28,7 @@
 | 严格相对路径检查 | `npm run audit:seo` | PASS | 183 个 HTML 文件中所有 CSS、JS、图标与站内跳转链接均使用相对路径，0 个以 `/` 开头的根绝对路径 |
 | Sitemap 完整性 | `npm run audit:seo` | PASS | `sitemap-index.xml` 与 `sitemap-pages.xml` 已生成，排除 `404.html` 与 `noindex` 页面 |
 | 结构化数据 JSON-LD | `npm run audit:seo` | PASS | 全站 JSON-LD 语法校验通过 |
-| 站内链接与锚点检查 | `npm run audit:links` | PASS | 校验 183 个 HTML 文件共 **8417 处**内部引用与锚点，0 失效链接 |
+| 站内链接与锚点检查 | `npm run audit:links` | PASS | 校验 183 个 HTML 文件共 **9963 处**内部引用与锚点，0 失效链接 |
 | 内容与模板变量检查 | `npm run audit:content` | PASS | 检查 14 条机场品牌数据及 183 个 HTML 文件，无未替换 `{{...}}` 变量、无空白页、无重复正文 |
 | IndexNow 本地密钥校验 | `npm run indexnow -- --verify-only` | PASS | 验证 `indexnow.config.json` 与根目录 `7f3c9a2e4b814d6fa912c0e5b7d83a14.txt` 一致 |
 

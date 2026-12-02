@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../guides/index.html">使用教程</a> <span aria-hidden="true">/</span> <span aria-current="page">v2rayN 自定义路由规则与绕过大陆域名/IP 配置教程</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">桌面端教程</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>v2rayN 自定义路由规则与绕过大陆域名/IP 配置教程</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>v2rayN 默认若设为「全局」会导致国内流量绕远；在底部状态栏将路由切换为「绕过大陆（Bypass mainland）」并定期在「检查更新」中同步 GeoFiles，即可自动实现国内外分流。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../guides/index.html">← 返回使用教程目录</a>
+              <span class="badge"># v2rayN</span><span class="badge"># 路由规则</span><span class="badge"># 绕过大陆</span><span class="badge"># geosite</span><span class="badge"># geoip</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">v2rayN 默认若设为「全局」会导致国内流量绕远；在底部状态栏将路由切换为「绕过大陆（Bypass mainland）」并定期在「检查更新」中同步 GeoFiles，即可自动实现国内外分流。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>桌面端教程</div>
+                <div><strong>章节要点：</strong>3 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             
@@ -142,7 +168,36 @@
         <h2 id="core-select">3. Xray 与 sing-box 内核切换</h2>
         <p>若订阅中包含 Hysteria2 或 TUIC 节点，需在「设置 → Core 类型设置」中确认对应协议已绑定支持它的内核（如 <code>sing_box</code>），否则测速会提示不支持。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>基础：Windows 客户端入门</td>
+                      <td><a href="../../guides/windows/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：微信与国内应用直连</td>
+                      <td><a href="../../guides/wechat-domestic-bypass/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>词条：常见代理协议对比</td>
+                      <td><a href="../../glossary/proxy-protocols/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -150,7 +205,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#routing-mode">1. 选择正确的系统代理与路由模式</a></li>
                 <li><a href="#custom-rules">2. 添加自定义直连或指定走代理域名</a></li>
@@ -166,7 +221,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

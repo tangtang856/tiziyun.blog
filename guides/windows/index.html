@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windows 机场节点配置教程：Clash Verge Rev 与 v2rayN | tiziyun.blog</title>
   <meta name="description" content="Windows 10/11 机场客户端完整配置步骤：如何获取官方安装包、导入订阅链接、开启系统代理或 TUN 模式以及排查常见连接失败问题。">
+  <meta name="keywords" content="Windows,梯子教程,Clash,Verge,Rev,v2rayN,订阅导入,系统代理,TUN">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tiziyun.blog/guides/windows/">
   <meta property="og:type" content="website">
@@ -68,6 +69,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -114,14 +126,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">使用教程</span> <span aria-hidden="true">/</span> <span aria-current="page">Windows 机场客户端配置教程</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">Windows 教程</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>Windows 机场客户端配置教程：订阅导入与分流模式</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>Windows 平台建议优先使用开源社区活跃维护的 Clash Verge Rev（基于 Mihomo 内核）或 v2rayN。配置核心只有 4 步：核对安装包来源 → 导入机场订阅链接 → 切换到 Rule 规则模式 → 开启系统代理（命令行或全接管需求再开启 TUN）。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../guides/index.html">← 返回使用教程目录</a>
+              <span class="badge"># Windows</span><span class="badge"># 梯子教程</span><span class="badge"># Clash</span><span class="badge"># Verge</span><span class="badge"># Rev</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">Windows 平台建议优先使用开源社区活跃维护的 Clash Verge Rev（基于 Mihomo 内核）或 v2rayN。配置核心只有 4 步：核对安装包来源 → 导入机场订阅链接 → 切换到 Rule 规则模式 → 开启系统代理（命令行或全接管需求再开启 TUN）。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>Windows 教程</div>
+                <div><strong>章节要点：</strong>4 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             
@@ -154,7 +181,40 @@
           <li><strong>关闭代理后无法上网：</strong>若异常退出导致系统代理残留，进入「Windows 设置 → 网络和 Internet → 代理」，手动关闭「使用代理服务器」。</li>
         </ul>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>知识百科：什么是机场订阅链接</td>
+                      <td><a href="../../glossary/subscription-url/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>知识百科：系统代理与 TUN 模式区别</td>
+                      <td><a href="../../glossary/tun-mode/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：订阅与分流规则详解</td>
+                      <td><a href="../../guides/subscription-rules/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>专题：新手入门机场选择</td>
+                      <td><a href="../../recommend/beginner/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -162,7 +222,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#client-choice">1. 客户端选择与安全下载</a></li>
                 <li><a href="#import-sub">2. 导入订阅链接与更新节点</a></li>
@@ -180,11 +240,13 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
+                <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>
                 <li><a href="../../compare/index.html">机场横向对比工具</a></li>
-                <li><a href="../../recommend/beginner/index.html">新手入门专题</a></li>
+                <li><a href="../../guides/index.html">全部 30 篇使用教程</a></li>
+                <li><a href="../../blog/index.html">全部 100 篇博客文章</a></li>
               </ul>
             </div>
           </aside>

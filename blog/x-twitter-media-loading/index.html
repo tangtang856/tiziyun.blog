@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">X（Twitter）视频加载缓慢与 CDN 节点匹配排查</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">流媒体与出海场景</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>X（Twitter）视频加载缓慢与 CDN 节点匹配排查</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>X 主站域名 `x.com` 与图片视频媒体资源 `pbs.twimg.com` / `video.twimg.com` 属于不同 CDN 域；确保规则集包含完整的 `GEOSITE,twitter` 并使用香港/日本/新加坡等高带宽低延迟节点即可流畅加载。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../blog/index.html">← 返回博客文章目录</a>
+              <span class="badge"># Twitter视频慢</span><span class="badge"># X图片加载慢</span><span class="badge"># twimg分流</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">X 主站域名 `x.com` 与图片视频媒体资源 `pbs.twimg.com` / `video.twimg.com` 属于不同 CDN 域；确保规则集包含完整的 `GEOSITE,twitter` 并使用香港/日本/新加坡等高带宽低延迟节点即可流畅加载。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>流媒体与出海场景</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             <h2 id="x-cdn">1. 漏掉媒体 CDN 域名的症状</h2>
@@ -131,7 +157,32 @@
 <h2 id="x-quic">2. 浏览器 QUIC 冲突补充排查</h2>
 <p>Chrome/Edge 访问部分 CDN 时若遇偶发重置，可尝试禁用浏览器实验性 QUIC（详见 <a href="../../blog/chrome-quic-disable-fix/index.html">Chrome QUIC 排查</a>）。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>文章：Chrome QUIC 冲突排查</td>
+                      <td><a href="../../blog/chrome-quic-disable-fix/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：规则集更新维护</td>
+                      <td><a href="../../blog/clash-rule-providers-update/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -139,7 +190,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#x-cdn">1. 漏掉媒体 CDN 域名的症状</a></li>
                 <li><a href="#x-quic">2. 浏览器 QUIC 冲突补充排查</a></li>
@@ -153,7 +204,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

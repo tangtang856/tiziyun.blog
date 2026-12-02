@@ -967,6 +967,7 @@ export function getTutorialPages(): PageDef[] {
   const pages: PageDef[] = NEW_25_TUTORIALS.map((t) => buildArticlePage(t.cfg));
 
   const categories = [...new Set(ALL_30_TUTORIALS_META.map((m) => m.category))];
+  const catSlug = (cat: string) => `cat-${categories.indexOf(cat)}`;
 
   pages.push({
     filePath: "guides/index.html",
@@ -974,6 +975,7 @@ export function getTutorialPages(): PageDef[] {
     title: "机场客户端使用教程中心（30 篇全平台实操指南）| tiziyun.blog",
     description:
       "覆盖 Windows、macOS、Linux、Android、iOS、Apple TV、OpenWrt 软路由及 Git/Docker/Cursor/ChatGPT/DNS 排障的 30 篇完整代理配置教程目录。",
+    keywords: "使用教程,梯子教程,Clash Verge,Shadowrocket,OpenWrt,代理配置",
     h1: "客户端与代理配置教程中心（全部 30 篇）",
     activeNav: "guides",
     searchMeta: {
@@ -986,7 +988,7 @@ export function getTutorialPages(): PageDef[] {
     ],
     bodyHtml: (root) => `
     <section class="section">
-      <div class="container">
+      <div class="container" data-portal-scope="guides">
         ${renderBreadcrumbHtml(
           [
             { label: "首页", relPath: "index.html" },
@@ -994,31 +996,55 @@ export function getTutorialPages(): PageDef[] {
           ],
           root
         )}
-        <h1>客户端与代理配置教程中心（全部 30 篇）</h1>
-        <p class="hero-lead">覆盖桌面系统、移动设备、电视盒子、OpenWrt 软路由、开发者命令行以及 AI/流媒体精细分流的 30 篇实操指南。更新日期：${UPDATED_DATE}。</p>
+        <h1>客户端与代理配置教程中心（全部 ${ALL_30_TUTORIALS_META.length} 篇）</h1>
+        <p class="hero-lead">覆盖桌面系统、移动设备、电视盒子、OpenWrt 软路由、开发者命令行及 AI/流媒体精细分流。支持按平台胶囊筛选与卡片/紧凑列表切换。更新日期：${UPDATED_DATE}。</p>
 
-        ${categories
-          .map((cat) => {
-            const items = ALL_30_TUTORIALS_META.filter((m) => m.category === cat);
-            return `
-        <section class="section-tight">
-          <h2>${escapeHtml(cat)}（${items.length} 篇）</h2>
-          <div class="grid grid-3">
-            ${items
+        <div class="portal-toolbar">
+          <div class="filter-pills" role="group" aria-label="教程分类筛选">
+            <button type="button" class="pill-btn is-active" data-filter-tag="all" aria-pressed="true">全部 (${ALL_30_TUTORIALS_META.length})</button>
+            ${categories
               .map(
-                (item) => `
-            <article class="card">
-              <div class="card-meta"><span class="badge badge-blue">${escapeHtml(item.category)}</span></div>
-              <h3 class="card-title"><a href="${root}guides/${item.slug}/index.html">${escapeHtml(item.title)}</a></h3>
-              <p>${escapeHtml(item.summary)}</p>
-              <div class="card-footer"><a href="${root}guides/${item.slug}/index.html">阅读教程 →</a></div>
-            </article>`
+                (cat) =>
+                  `<button type="button" class="pill-btn" data-filter-tag="${catSlug(cat)}" aria-pressed="false">${escapeHtml(cat)} (${ALL_30_TUTORIALS_META.filter((m) => m.category === cat).length})</button>`
               )
               .join("")}
           </div>
-        </section>`;
-          })
-          .join("")}
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem">
+            <label class="skip-link" for="guidesFilterInput">筛选教程</label>
+            <input id="guidesFilterInput" class="input-control" type="search" placeholder="输入关键词过滤教程..." data-hub-filter-input>
+            <span class="card-meta" data-filter-count>当前显示 ${ALL_30_TUTORIALS_META.length} 项</span>
+            <div class="view-toggle" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn is-active" data-view-btn="cards" aria-pressed="true">卡片视图</button>
+              <button type="button" class="view-btn" data-view-btn="list" aria-pressed="false">紧凑列表</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-3" data-view-panel="cards">
+          ${ALL_30_TUTORIALS_META.map(
+            (item) => `
+          <article class="card" data-item-id="${item.slug}" data-tags="${catSlug(item.category)}" data-search="${escapeHtml(`${item.title} ${item.summary} ${item.category}`)}">
+            <div class="card-meta"><span class="badge badge-blue">${escapeHtml(item.category)}</span></div>
+            <h2 class="card-title" style="font-size:1.04rem"><a href="${root}guides/${item.slug}/index.html">${escapeHtml(item.title)}</a></h2>
+            <p>${escapeHtml(item.summary)}</p>
+            <div class="card-footer"><a href="${root}guides/${item.slug}/index.html">阅读教程 →</a></div>
+          </article>`
+          ).join("")}
+        </div>
+
+        <div class="compact-list is-hidden" data-view-panel="list">
+          ${ALL_30_TUTORIALS_META.map(
+            (item) => `
+          <div class="compact-row" data-item-id="${item.slug}" data-tags="${catSlug(item.category)}" data-search="${escapeHtml(`${item.title} ${item.summary} ${item.category}`)}">
+            <div>
+              <span class="badge badge-blue" style="margin-right:0.45rem">${escapeHtml(item.category)}</span>
+              <a href="${root}guides/${item.slug}/index.html"><strong>${escapeHtml(item.title)}</strong></a>
+              <div class="card-meta">${escapeHtml(item.summary)}</div>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="${root}guides/${item.slug}/index.html">查看 →</a>
+          </div>`
+          ).join("")}
+        </div>
       </div>
     </section>`
   });

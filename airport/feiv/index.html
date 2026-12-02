@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,7 +127,7 @@
           <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../ranking/overall/index.html">机场排行榜</a> <span aria-hidden="true">/</span> <span aria-current="page">飞V</span></nav>
           <div class="card-meta" style="margin-bottom:0.5rem">
             <span class="badge badge-blue">超低月付 / 不限时备用</span>
-            <span class="badge badge-blue">参考资费已收录</span>
+            <span class="badge badge-cyan">参考资费已收录</span>
             <span>核验/收录日期：2026-12-02</span>
           </div>
           <h1>飞V机场如何？套餐价格、流量与节点测速全解析</h1>
@@ -128,18 +139,15 @@
             <a class="btn btn-secondary" href="../../compare/index.html">加入横向对比</a>
           </div>
 
-          <div class="callout callout-info">
-            <strong>核心快评：</strong>飞V定位「超低月付 / 不限时备用」，采用 <strong>优化加速线路</strong>，支持 Trojan / V2Ray 协议；起步价 <strong>月付 ¥4.9 起（另设不限时流量包）</strong>，月付基准流量 100 GB/月（折合 <strong>¥0.049 / GB</strong>），香港节点参考平均延迟 22 ms、峰值吞吐 625 Mbps。
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="kpi-label">起步资费</span><span class="kpi-value tabular-nums">月付 ¥4.9 起（另设不限时流量包）</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付单价估算</span><span class="kpi-value tabular-nums">¥0.049 / GB</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付端口带宽</span><span class="kpi-value tabular-nums">300 Mbps</span></div>
+            <div class="kpi-box"><span class="kpi-label">同时在线设备</span><span class="kpi-value tabular-nums">3–5台设备</span></div>
           </div>
 
-          <h2>核心参数一览</h2>
-          <div class="spec-list">
-            <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥4.9 起（另设不限时流量包）</span></div>
-            <div class="spec-item"><span class="spec-label">月付每 GB 估算</span><span class="spec-value">¥0.049 / GB</span></div>
-            <div class="spec-item"><span class="spec-label">线路架构</span><span class="spec-value">优化加速线路</span></div>
-            <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">Trojan / V2Ray</span></div>
-            <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国</span></div>
-            <div class="spec-item"><span class="spec-label">设备限制</span><span class="spec-value">3–5台设备</span></div>
+          <div class="callout callout-info">
+            <strong>核心快评：</strong>飞V定位「超低月付 / 不限时备用」，采用 <strong>优化加速线路</strong>，支持 Trojan / V2Ray 协议，香港节点参考平均延迟 22 ms、峰值吞吐 625 Mbps。
           </div>
 
           <h2>套餐价格与流量配置表</h2>
@@ -161,18 +169,18 @@
                 <tr>
                   <td><strong>轻量入门版</strong></td>
                   <td>月付</td>
-                  <td>¥4.9</td>
-                  <td>100 GB</td>
-                  <td>300 Mbps</td>
+                  <td class="tabular-nums">¥4.9</td>
+                  <td class="tabular-nums">100 GB</td>
+                  <td class="tabular-nums">300 Mbps</td>
                   <td>3台设备</td>
                   <td>按 1x 基准估算每 GB 约 ¥0.049，极低月付试错门槛</td>
                 </tr>
                 <tr>
                   <td><strong>不限时海量版</strong></td>
                   <td>不限时按量</td>
-                  <td>¥29</td>
-                  <td>200 GB</td>
-                  <td>500 Mbps</td>
+                  <td class="tabular-nums">¥29</td>
+                  <td class="tabular-nums">200 GB</td>
+                  <td class="tabular-nums">500 Mbps</td>
                   <td>5台设备</td>
                   <td>不限时按量流量包（¥29/200GB ≈ ¥0.145/GB），不按月清零</td>
                 </tr>
@@ -180,7 +188,39 @@
             </table>
           </div>
 
-          <h2>各地区节点部署与测速参考表</h2>
+          <h2>各地区节点部署与测速参考</h2>
+          
+          <div class="card" style="margin-bottom:1.15rem">
+            <h3>各区峰值吞吐与延迟直观概览</h3>
+            <div class="bench-bars">
+              
+              <div class="bench-bar-row">
+                <strong>香港 HK</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:63%"></div></div>
+                <span class="tabular-nums">22 ms · 625 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>日本 JP</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:60%"></div></div>
+                <span class="tabular-nums">52 ms · 595 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>新加坡 SG</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:59%"></div></div>
+                <span class="tabular-nums">53 ms · 588 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>台湾 TW</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:58%"></div></div>
+                <span class="tabular-nums">29 ms · 581 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>美国 US</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:54%"></div></div>
+                <span class="tabular-nums">140 ms · 540 Mbps</span>
+              </div>
+            </div>
+          </div>
           
           <div class="table-wrap">
             <table>
@@ -201,61 +241,61 @@
                 <tr>
                   <td><strong>香港 HK</strong></td>
                   <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-                  <td>22 ms</td>
-                  <td>1.6 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>625 Mbps</td>
-                  <td>98952 Kbps</td>
+                  <td class="tabular-nums"><strong>22 ms</strong></td>
+                  <td class="tabular-nums">1.6 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">625 Mbps</td>
+                  <td class="tabular-nums">98952 Kbps</td>
                   <td>日常核心主力、超低延迟浏览、涉外办公</td>
                 </tr>
                 <tr>
                   <td><strong>日本 JP</strong></td>
                   <td>东京 Equinix TY8 原生住宅落地</td>
-                  <td>52 ms</td>
-                  <td>2 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>595 Mbps</td>
-                  <td>90079 Kbps</td>
+                  <td class="tabular-nums"><strong>52 ms</strong></td>
+                  <td class="tabular-nums">2 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">595 Mbps</td>
+                  <td class="tabular-nums">90079 Kbps</td>
                   <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
                 </tr>
                 <tr>
                   <td><strong>新加坡 SG</strong></td>
                   <td>裕廊西 Global Switch 顶级骨干节点</td>
-                  <td>53 ms</td>
-                  <td>2.4 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>588 Mbps</td>
-                  <td>84606 Kbps</td>
+                  <td class="tabular-nums"><strong>53 ms</strong></td>
+                  <td class="tabular-nums">2.4 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">588 Mbps</td>
+                  <td class="tabular-nums">84606 Kbps</td>
                   <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
                 </tr>
                 <tr>
                   <td><strong>台湾 TW</strong></td>
                   <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-                  <td>29 ms</td>
-                  <td>2.2 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>581 Mbps</td>
-                  <td>84057 Kbps</td>
+                  <td class="tabular-nums"><strong>29 ms</strong></td>
+                  <td class="tabular-nums">2.2 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">581 Mbps</td>
+                  <td class="tabular-nums">84057 Kbps</td>
                   <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
                 </tr>
                 <tr>
                   <td><strong>美国 US</strong></td>
                   <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-                  <td>140 ms</td>
-                  <td>2.5 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>540 Mbps</td>
-                  <td>70843 Kbps</td>
+                  <td class="tabular-nums"><strong>140 ms</strong></td>
+                  <td class="tabular-nums">2.5 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">540 Mbps</td>
+                  <td class="tabular-nums">70843 Kbps</td>
                   <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
                 </tr>
                 <tr>
                   <td><strong>德国/英国 EU</strong></td>
                   <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-                  <td>166 ms</td>
-                  <td>3.2 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>534 Mbps</td>
-                  <td>72810 Kbps</td>
+                  <td class="tabular-nums"><strong>166 ms</strong></td>
+                  <td class="tabular-nums">3.2 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">534 Mbps</td>
+                  <td class="tabular-nums">72810 Kbps</td>
                   <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
                 </tr>
               </tbody>
@@ -263,21 +303,28 @@
           </div>
           <p class="card-meta">采样说明：上述分地区延迟、抖动、丢包与吞吐参考数据提取自 jiediantuijian.shop（2026-12-02），实际连接速度会随本地运营商宽带与时段存在差异。</p>
 
-          <div class="grid grid-2" style="margin-top:1.25rem">
-            <div class="card">
-              <h3>主要优势</h3>
-              <ul><li>¥4.9/月极低试错成本，适合新手体验或预算严格受限场景</li><li>罕见提供不限时流量包，适合作为第二条应急备用订阅</li></ul>
+          <details class="param-drawer" open style="margin-top:1.15rem">
+            <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
+            <div class="spec-list">
+              <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">Trojan / V2Ray</span></div>
+              <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国</span></div>
+              <div class="spec-item"><span class="spec-label">AI 工具参考</span><span class="spec-value">ChatGPT、Claude</span></div>
+              <div class="spec-item"><span class="spec-label">流媒体参考</span><span class="spec-value">YouTube HD、Bilibili 港澳台</span></div>
             </div>
-            <div class="card">
-              <h3>注意事项与不足</h3>
-              <ul><li>定位优化线路而非全专线，晚高峰带宽与节点数相对精简</li></ul>
+            <div class="grid grid-2">
+              <div class="card">
+                <h3>主要优势</h3>
+                <ul><li>¥4.9/月极低试错成本，适合新手体验或预算严格受限场景</li><li>罕见提供不限时流量包，适合作为第二条应急备用订阅</li></ul>
+              </div>
+              <div class="card">
+                <h3>注意事项与不足</h3>
+                <ul><li>定位优化线路而非全专线，晚高峰带宽与节点数相对精简</li></ul>
+              </div>
             </div>
-          </div>
+          </details>
 
           <section class="section-tight">
-            <h2>适用人群与 AI/流媒体支持</h2>
-            <p><strong>AI 工具支持：</strong>ChatGPT、Claude</p>
-            <p><strong>流媒体支持：</strong>YouTube HD、Bilibili 港澳台</p>
+            <h2>适用人群与同价位浏览</h2>
             <ul><li>极低预算入门用户、轻度查资料及需要不限时备用线路的群体</li></ul>
             <p class="card-meta"><strong>数据来源：</strong>参考来源提取：https://jiediantuijian.shop/airport/feiv/（2026-12-02）；推广入口：站方提供的飞V专属注册链接</p>
             <div class="tag-list">

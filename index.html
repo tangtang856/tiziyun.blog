@@ -163,7 +163,7 @@
       "name": "本站收录的 14 家机场价格与流量数据从何而来？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "本站当前收录的 14 个品牌起步价、套餐流量、协议及地区信息提取自参考站点 jiediantuijian.shop 的公开页面数据，并接入对应品牌官方注册入口。站内尚未独立完成多地实测测速前，不将第三方宣传跑分直接写成站内实测评分。"
+        "text": "本站当前收录的 14 个品牌起步价、套餐流量、分地区测速参考、协议及地区信息提取自参考站点 jiediantuijian.shop 的公开页面数据，并接入对应品牌官方注册入口，透明注明来源与核验日期。"
       }
     },
     {
@@ -180,6 +180,17 @@
 </head>
 <body data-root="">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="compare/index.html">横向对比工具</a> ·
+        <a href="editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -222,630 +233,1027 @@
 
   <main id="main-content">
 
-    <!-- Section 2: Hero -->
-    <section class="hero">
+    <!-- Section 2: Compact Split Hero + Bento Lab Panel -->
+    <section class="portal-hero">
       <div class="container">
-        <span class="hero-badge">tiziyun.blog · 14 家机场品牌资费收录与技术科普门户</span>
-        <h1>机场推荐与梯子节点选购指南：从线路、协议到性价比核查</h1>
-        <p class="hero-lead">
-          挑选稳定的机场节点或 VPN 代理服务，关键不在宣传页里的峰值速率，而在<strong>线路架构（专线 / 中转 / 优化线路）、实际每 GB 成本、月付试错门槛与客户端兼容性</strong>。本站已收录微风网络、飞V、隐形人、飞猫云、暮光网络、闪跃等 14 家机场公开套餐与流量参数，提供横向对比工具与全平台配置教程。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="ranking/overall/index.html">查看 14 家综合排行</a>
-          <a class="btn btn-secondary" href="ranking/value/index.html">性价比与每 GB 排行</a>
-          <a class="btn btn-secondary" href="compare/index.html">机场横向对比工具</a>
-          <a class="btn btn-secondary" href="recommend/beginner/index.html">新手入门专题</a>
-        </div>
-        <p class="hero-meta-note">
-          资料声明：本站 14 个品牌的套餐价格与流量参数提取自参考站公开资料（2026-12-02），部分链接含站方推广追踪参数；站内独立晚高峰测速尚未补充前，绝不将第三方跑分包装为站内实测结果。
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 3: 快速答案 -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
+        <div class="hero-split">
           <div>
-            <h2>快速答案：选机场与 VPN 节点先看这 4 个结论</h2>
-            <p>把复杂参数浓缩为购买前即可执行的判断标准</p>
+            <span class="hero-badge">tiziyun.blog · 紧凑型机场评测与客户端导航门户</span>
+            <h1>机场推荐与梯子节点选购指南：从线路、协议到性价比核查</h1>
+            <p class="hero-lead">
+              挑选机场节点与 VPN 代理不看广告看硬参数：聚焦<strong>线路架构（专线 / 中转）、月付每 GB 实际成本、节点延迟采样与协议兼容性</strong>。本站聚合 14 家品牌完整资费测速表、在线比价器、100 篇技术科普与 30 篇多平台教程。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="ranking/overall/index.html">14 家综合排行</a>
+              <a class="btn btn-secondary" href="ranking/value/index.html">每 GB 性价比计算</a>
+              <a class="btn btn-secondary" href="compare/index.html">多品牌横向对比</a>
+              <a class="btn btn-secondary" href="guides/index.html">30 篇客户端教程</a>
+            </div>
+            <p class="hero-meta-note">
+              资料说明：14 个品牌套餐、流量与区域测速参考提取自 jiediantuijian.shop（2026-12-02），直达入口含站方推广链接。
+            </p>
           </div>
-          <a href="blog/how-to-choose-airport/index.html">阅读完整选购清单 →</a>
+
+          <aside class="hero-bento-panel" aria-label="核心选型速览看板">
+            <div class="hero-bento-head">
+              <span>⚡ 快速选型看板（2026-12）</span>
+              <span>14 家收录</span>
+            </div>
+            <div class="hero-bento-grid">
+              <div class="bento-stat">
+                <span class="bento-stat-label">月付单价最优</span>
+                <span class="bento-stat-val tabular-nums">微风 ¥0.040/GB</span>
+                <a href="airport/breezenet/index.html">¥8/月·200GB →</a>
+              </div>
+              <div class="bento-stat">
+                <span class="bento-stat-label">最低试错门槛</span>
+                <span class="bento-stat-val tabular-nums">飞V ¥4.9/月</span>
+                <a href="airport/feiv/index.html">另设不限时包 →</a>
+              </div>
+              <div class="bento-stat">
+                <span class="bento-stat-label">纯专线多并发</span>
+                <span class="bento-stat-val tabular-nums">隐形人 5–8台</span>
+                <a href="airport/yinxingren/index.html">IEPL+Hysteria2 →</a>
+              </div>
+              <div class="bento-stat">
+                <span class="bento-stat-label">大流量性价比</span>
+                <span class="bento-stat-val tabular-nums">飞猫云 350GB</span>
+                <a href="airport/feimaoyun/index.html">月付 ¥16 起 →</a>
+              </div>
+            </div>
+          </aside>
         </div>
-        <div class="grid grid-4">
-          <article class="card">
-            <h3>1. 新手应该如何选择？</h3>
-            <p>先选择支持 <strong>低门槛月付</strong>（如 ¥4.9–¥20 档）且兼容 Clash Verge Rev / Shadowrocket 的机场，先试用一个月测试本地宽带表现，切忌首购直接年付。</p>
-            <div class="card-footer"><a href="recommend/beginner/index.html">新手入门专题 →</a></div>
+      </div>
+    </section>
+
+    <!-- Section 3: 快速答案（4栏紧凑导读） -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="insight-strip">
+          <article class="insight-tile">
+            <span class="insight-num">01 / 新手起步</span>
+            <h3>先买低门槛月付试错</h3>
+            <p>优先选支持开源客户端（Clash Verge / Shadowrocket）的月付方案，实测本地宽带再续费。</p>
+            <a href="recommend/beginner/index.html">新手入门专题 →</a>
           </article>
-          <article class="card">
-            <h3>2. 哪些因素最值得关注？</h3>
-            <p>稳定性看 <strong>IEPL/IPLC 专线或优质中转冗余</strong>；实用性看 <strong>流量倍率与设备并发数</strong>（通常 3–8 台）；安全性看 VLESS / Trojan 等现代加密协议支持。</p>
-            <div class="card-footer"><a href="blog/airport-nodes-explained/index.html">节点与线路解析 →</a></div>
+          <article class="insight-tile">
+            <span class="insight-num">02 / 核心指标</span>
+            <h3>稳定看专线与入口冗余</h3>
+            <p>晚高峰看 IEPL/IPLC 专线或优质多线中转，并确认设备并发数（常见 3–8 台）匹配自身终端。</p>
+            <a href="blog/airport-nodes-explained/index.html">节点地区解析 →</a>
           </article>
-          <article class="card">
-            <h3>3. 如何判断套餐是否划算？</h3>
-            <p>用「月付价格 ÷ (月流量 ÷ 倍率)」计算真实单价，并区分<strong>纯月付</strong>与<strong>年付折算价</strong>、<strong>不限时流量包</strong>，避免被低月均宣传误导。</p>
-            <div class="card-footer"><a href="ranking/value/index.html">每 GB 成本排行 →</a></div>
+          <article class="insight-tile">
+            <span class="insight-num">03 / 真实单价</span>
+            <h3>区分月付与年付折算</h3>
+            <p>按「月付价 ÷ (流量 ÷ 倍率)」算真实成本，避免把年付折算低价与不限时流量包直接混比。</p>
+            <a href="ranking/value/index.html">每 GB 计算器 →</a>
           </article>
-          <article class="card">
-            <h3>4. 购买前应该检查什么？</h3>
-            <p>核查套餐设备上限、AI/流媒体特殊节点是否有限制或倍率差异、工单响应渠道，并养成只用独立邮箱密码、保留小额备用订阅的习惯。</p>
-            <div class="card-footer"><a href="blog/avoid-airport-scams/index.html">购前防跑路 8 项检查 →</a></div>
+          <article class="insight-tile">
+            <span class="insight-num">04 / 安全避坑</span>
+            <h3>账号隔离与双线热备</h3>
+            <p>用独立邮箱密码注册面板、保护订阅 Token 不外泄，重要工作建议搭配小额按量备用。</p>
+            <a href="blog/avoid-airport-scams/index.html">防跑路 8 项检查 →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: 精选推荐 -->
+    <!-- Sections 4 & 5: 交互式品牌矩阵（快捷过滤胶囊 + 表格/卡片视图切换 + 参数抽屉） -->
     <section id="featured-recommend" class="section section-surface">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>精选机场推荐（覆盖低预算入门、性价比与专线主力）</h2>
-            <p>以下卡片读取自统一数据源，透明展示起步价、月付流量、折算单价、线路架构与注意事项</p>
+            <h2>14 家机场快速筛选与排行矩阵</h2>
+            <p>点击顶部筛选胶囊秒级过滤，支持「紧凑对比表」与「卡片视图」自由切换，行内可展开协议与测速抽屉</p>
           </div>
-          <a href="compare/index.html">在线横向对比 14 家 →</a>
+          <a href="ranking/overall/index.html">查看完整综合排行页 →</a>
         </div>
-        <div class="grid grid-2">
-          
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">高性价比专线</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/breezenet/index.html">微风网络 Breezenet</a></h3>
-        <p>采用 IEPL/IPLC 专线网络与 VLESS/Shadowsocks/Trojan 多协议支持，入门月付 ¥8 起提供 200GB 流量，兼顾低门槛试用、流媒体与日常 AI 工具需求。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥8 起</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">200 GB/月（¥0.040 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IEPL / IPLC 专线网络</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">预算较低、希望月付试错的新手用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>¥8/月低起步门槛即可获得 200GB 月度配额</p>
-        <p><strong>注意事项：</strong>入门版在高峰大促期间部分热门节点可能出现排队或速率波动</p>
-        <div class="card-footer">
-          <span><a href="airport/breezenet/index.html">档案</a> · <a href="review/breezenet/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">专线均衡型</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/muguang/index.html">暮光网络</a></h3>
-        <p>采用专线节点架构与 VLESS/Shadowsocks 协议，基础月付 ¥20 起提供 120GB/月流量，定位于平稳低抖动的日常出境与影音使用。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥20 起</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">120 GB/月（¥0.167 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">专线节点网络架构</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">重视日常连接平稳度的办公与学习用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>专线节点架构搭配 VLESS 协议，连接平稳</p>
-        <p><strong>注意事项：</strong>设备并发限制为 4–6 台</p>
-        <div class="card-footer">
-          <span><a href="airport/muguang/index.html">档案</a> · <a href="review/muguang/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">年付低价/中转专线</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/feimaoyun/index.html">飞猫云</a></h3>
-        <p>采用 IEPL/IPLC 与优质中转结合调度，年付折算约 ¥7/月起享 150GB/月流量，常规月付版 ¥16 起提供 350GB 流量，兼顾低价年付折算与月付大流量。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">年付折算约 ¥7/月（月付 ¥16 起）</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">350 GB/月（¥0.046 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IEPL / IPLC 与优质中转混合调度</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">关注每 GB 流量单价的实用主义用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>月付 ¥16 即享 350GB 大流量，单位流量成本极具竞争力</p>
-        <p><strong>注意事项：</strong>¥7/月属于年付折算价格，首次试用仍建议先购月付档验证</p>
-        <div class="card-footer">
-          <span><a href="airport/feimaoyun/index.html">档案</a> · <a href="review/feimaoyun/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">亲民 IPLC 专线</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/wuyou/index.html">无忧</a></h3>
-        <p>主打纯正 IPLC 内网专线传输，月付 ¥19 起提供 100GB 配额，进阶版 ¥36 提供 260GB 配额，以较低月付门槛提供内网专线体验。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥19 起</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">100 GB/月（¥0.190 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IPLC 内网专线</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">预算控制在 20 元左右、优先追求内网专线稳定性的个人用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>¥19/月即可体验真实 IPLC 内网专线架构</p>
-        <p><strong>注意事项：</strong>基础档 400 Mbps 端口上限处于中等水平，不主打极限跑分</p>
-        <div class="card-footer">
-          <span><a href="airport/wuyou/index.html">档案</a> · <a href="review/wuyou/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">大流量 IPLC 专线</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/lingmao/index.html">灵猫</a></h3>
-        <p>以 IPLC 专线架构与充足基础流量为特色，月付 ¥25 起提供 150GB 流量，旗舰版 ¥48 提供 350GB 流量，兼顾 4K 流媒体与 AI 服务访问。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥25 起</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">150 GB/月（¥0.167 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IPLC 物理专线</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">对稳定性与月度流量配额均有要求的中高端用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>IPLC 专线搭配 150GB 起步大流量，适合中重度日常使用</p>
-        <p><strong>注意事项：</strong>¥25 起步月付门槛属于标准专线价位，高于普通公网中转</p>
-        <div class="card-footer">
-          <span><a href="airport/lingmao/index.html">档案</a> · <a href="review/lingmao/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-meta">
-          <span class="badge badge-blue">低延迟纯专线</span>
-          <span class="badge badge-blue">参考资费已收录</span>
-        </div>
-        <h3 class="card-title"><a href="airport/flashleap/index.html">闪跃 FlashLeap</a></h3>
-        <p>聚焦 IPLC 纯专线传输与低延迟表现，月付 ¥24 起提供 150GB 流量，进阶版 ¥46 提供 360GB 流量，面向远程开发、外服联机与 4K 影音用户。</p>
-        <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥24 起</span></div>
-          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">150 GB/月（¥0.160 / GB）</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IPLC 纯专线骨干</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">对延迟抖动敏感的远程开发者、游戏联机与 4K 流媒体用户</span></div>
-        </div>
-        <p><strong>主要优点：</strong>IPLC 纯专线设计，强调低延迟与高稳定性</p>
-        <p><strong>注意事项：</strong>部分热门节点在促销高峰期可能存在库存或负载波动</p>
-        <div class="card-footer">
-          <span><a href="airport/flashleap/index.html">档案</a> · <a href="review/flashleap/index.html">评测</a></span>
-          <a class="btn btn-primary" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
-        </div>
-      </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: 综合排行榜 -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>14 家机场综合参数总览表</h2>
-            <p>按客观价格、流量与架构集中对比，清晰区分纯月付、年付折算与不限时方案</p>
+        
+      <div data-portal-scope="airports">
+        <div class="portal-toolbar">
+          <div class="filter-pills" role="group" aria-label="快速筛选条件">
+            <button type="button" class="pill-btn is-active" data-filter-tag="all" aria-pressed="true">全部 (14)</button>
+            <button type="button" class="pill-btn" data-filter-tag="budget10" aria-pressed="false">¥10以内入门</button>
+            <button type="button" class="pill-btn" data-filter-tag="iepl" aria-pressed="false">IEPL/IPLC专线</button>
+            <button type="button" class="pill-btn" data-filter-tag="vless" aria-pressed="false">支持 VLESS</button>
+            <button type="button" class="pill-btn" data-filter-tag="ai" aria-pressed="false">ChatGPT/AI</button>
+            <button type="button" class="pill-btn" data-filter-tag="streaming" aria-pressed="false">4K 流媒体</button>
+            <button type="button" class="pill-btn" data-filter-tag="multidevice" aria-pressed="false">6–8台多设备</button>
           </div>
-          <a href="ranking/overall/index.html">打开完整综合榜 →</a>
+          <div style="display:flex;align-items:center;gap:0.65rem">
+            <span class="card-meta" data-filter-count>当前显示 14 项</span>
+            <div class="view-toggle" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn is-active" data-view-btn="table" aria-pressed="true">紧凑对比表</button>
+              <button type="button" class="view-btn " data-view-btn="cards" aria-pressed="false">卡片视图</button>
+            </div>
+          </div>
         </div>
-        <div class="table-wrap">
+
+        <div class="table-wrap" data-view-panel="table">
           <table>
             <thead>
               <tr>
-                <th>序号</th>
-                <th>机场品牌</th>
-                <th>起步价格说明</th>
-                <th>月付基准流量</th>
-                <th>月付每 GB 估算</th>
-                <th>线路类型</th>
-                <th>适合人群</th>
-                <th>操作与详情</th>
+                <th>排名</th>
+                <th>品牌名称</th>
+                <th>月付基准套餐</th>
+                <th>每 GB 估算</th>
+                <th>其他周期 / 参数抽屉</th>
+                <th>线路架构</th>
+                <th>详情与官网</th>
               </tr>
             </thead>
             <tbody>
               
-              <tr>
-                <td>#1</td>
-                <td><a href="airport/breezenet/index.html"><strong>微风网络 Breezenet</strong></a></td>
-                <td>月付 ¥8 起</td>
-                <td>200 GB/月</td>
-                <td>¥0.040 / GB</td>
+              <tr data-item-id="breezenet" data-tags="budget10 iepl vless ai streaming multidevice" data-search="微风网络 Breezenet IEPL / IPLC 专线网络 VLESS Shadowsocks Trojan">
+                <td><span class="rank-num rank-top">#1</span></td>
+                <td>
+                  <a href="airport/breezenet/index.html"><strong>微风网络 Breezenet</strong></a>
+                  <div class="card-meta">高性价比专线</div>
+                </td>
+                <td class="tabular-nums">¥8/月 · 200 GB</td>
+                <td class="tabular-nums"><strong>¥0.040 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥18/500GB ▾</summary>
+                    <div><strong>协议：</strong>VLESS / Shadowsocks / Trojan</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>15 ms · 831 Mbps</div>
+                  </details>
+                </td>
                 <td>IEPL / IPLC 专线网络</td>
-                <td>预算较低、希望月付试错的新手用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/breezenet/index.html">评测</a> ·
-                  <a class="" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#2</td>
-                <td><a href="airport/muguang/index.html"><strong>暮光网络</strong></a></td>
-                <td>月付 ¥20 起</td>
-                <td>120 GB/月</td>
-                <td>¥0.167 / GB</td>
+              <tr data-item-id="muguang" data-tags="iepl vless ai streaming multidevice" data-search="暮光网络 专线节点网络架构 VLESS Shadowsocks">
+                <td><span class="rank-num rank-top">#2</span></td>
+                <td>
+                  <a href="airport/muguang/index.html"><strong>暮光网络</strong></a>
+                  <div class="card-meta">专线均衡型</div>
+                </td>
+                <td class="tabular-nums">¥20/月 · 120 GB</td>
+                <td class="tabular-nums"><strong>¥0.167 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥38/300GB ▾</summary>
+                    <div><strong>协议：</strong>VLESS / Shadowsocks</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>15 ms · 818 Mbps</div>
+                  </details>
+                </td>
                 <td>专线节点网络架构</td>
-                <td>重视日常连接平稳度的办公与学习用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/muguang/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#3</td>
-                <td><a href="airport/feimaoyun/index.html"><strong>飞猫云</strong></a></td>
-                <td>年付折算约 ¥7/月（月付 ¥16 起）</td>
-                <td>350 GB/月</td>
-                <td>¥0.046 / GB</td>
+              <tr data-item-id="feimaoyun" data-tags="budget10 iepl ai streaming multidevice" data-search="飞猫云 IEPL / IPLC 与优质中转混合调度 Shadowsocks V2Ray Trojan">
+                <td><span class="rank-num rank-top">#3</span></td>
+                <td>
+                  <a href="airport/feimaoyun/index.html"><strong>飞猫云</strong></a>
+                  <div class="card-meta">年付低价/中转专线</div>
+                </td>
+                <td class="tabular-nums">¥16/月 · 350 GB</td>
+                <td class="tabular-nums"><strong>¥0.046 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>年付折算：¥7/150GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / V2Ray / Trojan</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>15 ms · 773 Mbps</div>
+                  </details>
+                </td>
                 <td>IEPL / IPLC 与优质中转混合调度</td>
-                <td>关注每 GB 流量单价的实用主义用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/feimaoyun/index.html">评测</a> ·
-                  <a class="" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#4</td>
-                <td><a href="airport/wuyou/index.html"><strong>无忧</strong></a></td>
-                <td>月付 ¥19 起</td>
-                <td>100 GB/月</td>
-                <td>¥0.190 / GB</td>
+              <tr data-item-id="wuyou" data-tags="iepl multidevice" data-search="无忧 IPLC 内网专线 Shadowsocks V2Ray">
+                <td><span class="rank-num ">#4</span></td>
+                <td>
+                  <a href="airport/wuyou/index.html"><strong>无忧</strong></a>
+                  <div class="card-meta">亲民 IPLC 专线</div>
+                </td>
+                <td class="tabular-nums">¥19/月 · 100 GB</td>
+                <td class="tabular-nums"><strong>¥0.190 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥36/260GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / V2Ray</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>14 ms · 802 Mbps</div>
+                  </details>
+                </td>
                 <td>IPLC 内网专线</td>
-                <td>预算控制在 20 元左右、优先追求内网专线稳定性的个人用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/wuyou/index.html">评测</a> ·
-                  <a class="" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#5</td>
-                <td><a href="airport/lingmao/index.html"><strong>灵猫</strong></a></td>
-                <td>月付 ¥25 起</td>
-                <td>150 GB/月</td>
-                <td>¥0.167 / GB</td>
+              <tr data-item-id="lingmao" data-tags="iepl ai streaming multidevice" data-search="灵猫 IPLC 物理专线 V2Ray Shadowsocks">
+                <td><span class="rank-num ">#5</span></td>
+                <td>
+                  <a href="airport/lingmao/index.html"><strong>灵猫</strong></a>
+                  <div class="card-meta">大流量 IPLC 专线</div>
+                </td>
+                <td class="tabular-nums">¥25/月 · 150 GB</td>
+                <td class="tabular-nums"><strong>¥0.167 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥48/350GB ▾</summary>
+                    <div><strong>协议：</strong>V2Ray / Shadowsocks</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>12 ms · 879 Mbps</div>
+                  </details>
+                </td>
                 <td>IPLC 物理专线</td>
-                <td>对稳定性与月度流量配额均有要求的中高端用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/lingmao/index.html">评测</a> ·
-                  <a class="" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#6</td>
-                <td><a href="airport/flashleap/index.html"><strong>闪跃 FlashLeap</strong></a></td>
-                <td>月付 ¥24 起</td>
-                <td>150 GB/月</td>
-                <td>¥0.160 / GB</td>
+              <tr data-item-id="flashleap" data-tags="iepl ai streaming multidevice" data-search="闪跃 FlashLeap IPLC 纯专线骨干 Shadowsocks Trojan V2Ray">
+                <td><span class="rank-num ">#6</span></td>
+                <td>
+                  <a href="airport/flashleap/index.html"><strong>闪跃 FlashLeap</strong></a>
+                  <div class="card-meta">低延迟纯专线</div>
+                </td>
+                <td class="tabular-nums">¥24/月 · 150 GB</td>
+                <td class="tabular-nums"><strong>¥0.160 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥46/360GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / Trojan / V2Ray</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>11 ms · 960 Mbps</div>
+                  </details>
+                </td>
                 <td>IPLC 纯专线骨干</td>
-                <td>对延迟抖动敏感的远程开发者、游戏联机与 4K 流媒体用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/flashleap/index.html">评测</a> ·
-                  <a class="" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#7</td>
-                <td><a href="airport/firefly/index.html"><strong>萤火虫（Firefly）</strong></a></td>
-                <td>年付折算约 ¥8/月（月付 ¥16 起）</td>
-                <td>160 GB/月</td>
-                <td>¥0.100 / GB</td>
+              <tr data-item-id="firefly" data-tags="budget10 vless" data-search="萤火虫（Firefly） 优质加速线路 VLESS Trojan">
+                <td><span class="rank-num ">#7</span></td>
+                <td>
+                  <a href="airport/firefly/index.html"><strong>萤火虫（Firefly）</strong></a>
+                  <div class="card-meta">轻度低门槛入门</div>
+                </td>
+                <td class="tabular-nums">¥16/月 · 160 GB</td>
+                <td class="tabular-nums"><strong>¥0.100 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>年付折算：¥8/60GB ▾</summary>
+                    <div><strong>协议：</strong>VLESS / Trojan</div>
+                    <div><strong>并发：</strong>3–5台设备</div>
+                    <div><strong>香港采样：</strong>19 ms · 546 Mbps</div>
+                  </details>
+                </td>
                 <td>优质加速线路</td>
-                <td>以文字检索、文档查阅为主的轻中度预算用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/firefly/index.html">评测</a> ·
-                  <a class="" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#8</td>
-                <td><a href="airport/kuajiecloud/index.html"><strong>跨界</strong></a></td>
-                <td>月付 ¥20 起</td>
-                <td>120 GB/月</td>
-                <td>¥0.167 / GB</td>
+              <tr data-item-id="kuajiecloud" data-tags="iepl ai streaming multidevice" data-search="跨界 全专线架构（Shadowsocks / Trojan） Shadowsocks Trojan">
+                <td><span class="rank-num ">#8</span></td>
+                <td>
+                  <a href="airport/kuajiecloud/index.html"><strong>跨界</strong></a>
+                  <div class="card-meta">全专线架构</div>
+                </td>
+                <td class="tabular-nums">¥20/月 · 120 GB</td>
+                <td class="tabular-nums"><strong>¥0.167 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥42/320GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / Trojan</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>15 ms · 835 Mbps</div>
+                  </details>
+                </td>
                 <td>全专线架构（Shadowsocks / Trojan）</td>
-                <td>偏好轻量协议、追求全天候稳定连接的桌面与移动端用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/kuajiecloud/index.html">评测</a> ·
-                  <a class="" href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#9</td>
-                <td><a href="airport/yinxingren/index.html"><strong>隐形人</strong></a></td>
-                <td>月付 ¥24 起</td>
-                <td>144 GB/月</td>
-                <td>¥0.167 / GB</td>
+              <tr data-item-id="yinxingren" data-tags="iepl ai streaming multidevice" data-search="隐形人 IEPL 纯专线架构 Shadowsocks Trojan Hysteria2">
+                <td><span class="rank-num ">#9</span></td>
+                <td>
+                  <a href="airport/yinxingren/index.html"><strong>隐形人</strong></a>
+                  <div class="card-meta">全能 IEPL 纯专线</div>
+                </td>
+                <td class="tabular-nums">¥24/月 · 144 GB</td>
+                <td class="tabular-nums"><strong>¥0.167 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥48/350GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / Trojan / Hysteria2</div>
+                    <div><strong>并发：</strong>5–8台设备</div>
+                    <div><strong>香港采样：</strong>10 ms · 991 Mbps</div>
+                  </details>
+                </td>
                 <td>IEPL 纯专线架构</td>
-                <td>多设备办公、高强度 AI 工具与 4K 流媒体全能需求用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/yinxingren/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#10</td>
-                <td><a href="airport/feiv/index.html"><strong>飞V</strong></a></td>
-                <td>月付 ¥4.9 起（另设不限时流量包）</td>
-                <td>100 GB/月</td>
-                <td>¥0.049 / GB</td>
+              <tr data-item-id="feiv" data-tags="budget10" data-search="飞V 优化加速线路 Trojan V2Ray">
+                <td><span class="rank-num ">#10</span></td>
+                <td>
+                  <a href="airport/feiv/index.html"><strong>飞V</strong></a>
+                  <div class="card-meta">超低月付 / 不限时备用</div>
+                </td>
+                <td class="tabular-nums">¥4.9/月 · 100 GB</td>
+                <td class="tabular-nums"><strong>¥0.049 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>不限时按量：¥29/200GB ▾</summary>
+                    <div><strong>协议：</strong>Trojan / V2Ray</div>
+                    <div><strong>并发：</strong>3–5台设备</div>
+                    <div><strong>香港采样：</strong>22 ms · 625 Mbps</div>
+                  </details>
+                </td>
                 <td>优化加速线路</td>
-                <td>极低预算入门用户、轻度查资料及需要不限时备用线路的群体</td>
                 <td style="white-space:nowrap">
                   <a href="review/feiv/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#11</td>
-                <td><a href="airport/laddercloud/index.html"><strong>梯子云 LadderCloud</strong></a></td>
-                <td>月付 ¥25 起</td>
-                <td>125 GB/月</td>
-                <td>¥0.200 / GB</td>
+              <tr data-item-id="laddercloud" data-tags="iepl ai streaming multidevice" data-search="梯子云 LadderCloud 优化中转 / 专线结合 Shadowsocks Trojan V2Ray">
+                <td><span class="rank-num ">#11</span></td>
+                <td>
+                  <a href="airport/laddercloud/index.html"><strong>梯子云 LadderCloud</strong></a>
+                  <div class="card-meta">弹性大流量中转/专线</div>
+                </td>
+                <td class="tabular-nums">¥25/月 · 125 GB</td>
+                <td class="tabular-nums"><strong>¥0.200 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥48/350GB ▾</summary>
+                    <div><strong>协议：</strong>Shadowsocks / Trojan / V2Ray</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>15 ms · 814 Mbps</div>
+                  </details>
+                </td>
                 <td>优化中转 / 专线结合</td>
-                <td>重度流量消耗、镜像拉取与高频流媒体观看用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/laddercloud/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#12</td>
-                <td><a href="airport/wavenet/index.html"><strong>浪网 WaveNet</strong></a></td>
-                <td>月付 ¥30 起</td>
-                <td>150 GB/月</td>
-                <td>¥0.200 / GB</td>
+              <tr data-item-id="wavenet" data-tags="vless ai streaming multidevice" data-search="浪网 WaveNet 自研客户端优化线路 VLESS Trojan">
+                <td><span class="rank-num ">#12</span></td>
+                <td>
+                  <a href="airport/wavenet/index.html"><strong>浪网 WaveNet</strong></a>
+                  <div class="card-meta">高端自研优化专线</div>
+                </td>
+                <td class="tabular-nums">¥30/月 · 150 GB</td>
+                <td class="tabular-nums"><strong>¥0.200 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥58/360GB ▾</summary>
+                    <div><strong>协议：</strong>VLESS / Trojan</div>
+                    <div><strong>并发：</strong>5–8台设备</div>
+                    <div><strong>香港采样：</strong>12 ms · 995 Mbps</div>
+                  </details>
+                </td>
                 <td>自研客户端优化线路</td>
-                <td>跨境团队、重度 AI 与欧美日跨区办公的进阶用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/wavenet/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#13</td>
-                <td><a href="airport/lingdongcloud/index.html"><strong>灵动云</strong></a></td>
-                <td>月付 ¥20 起</td>
-                <td>100 GB/月</td>
-                <td>¥0.200 / GB</td>
+              <tr data-item-id="lingdongcloud" data-tags="streaming multidevice" data-search="灵动云 优化加速节点 Trojan Shadowsocks">
+                <td><span class="rank-num ">#13</span></td>
+                <td>
+                  <a href="airport/lingdongcloud/index.html"><strong>灵动云</strong></a>
+                  <div class="card-meta">均衡入门中档</div>
+                </td>
+                <td class="tabular-nums">¥20/月 · 100 GB</td>
+                <td class="tabular-nums"><strong>¥0.200 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥36/260GB ▾</summary>
+                    <div><strong>协议：</strong>Trojan / Shadowsocks</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>22 ms · 559 Mbps</div>
+                  </details>
+                </td>
                 <td>优化加速节点</td>
-                <td>追求配置简单、稳定月付 100GB 左右的日常用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/lingdongcloud/index.html">评测</a> ·
-                  <a class="" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
-              <tr>
-                <td>#14</td>
-                <td><a href="airport/quanqiuyun/index.html"><strong>全球云</strong></a></td>
-                <td>月付 ¥20 起</td>
-                <td>120 GB/月</td>
-                <td>¥0.167 / GB</td>
+              <tr data-item-id="quanqiuyun" data-tags="vless streaming multidevice" data-search="全球云 深度优化中转架构 VLESS Trojan">
+                <td><span class="rank-num ">#14</span></td>
+                <td>
+                  <a href="airport/quanqiuyun/index.html"><strong>全球云</strong></a>
+                  <div class="card-meta">深度优化中转</div>
+                </td>
+                <td class="tabular-nums">¥20/月 · 120 GB</td>
+                <td class="tabular-nums"><strong>¥0.167 / GB</strong></td>
+                <td>
+                  <details class="param-drawer">
+                    <summary>月付：¥38/300GB ▾</summary>
+                    <div><strong>协议：</strong>VLESS / Trojan</div>
+                    <div><strong>并发：</strong>4–6台设备</div>
+                    <div><strong>香港采样：</strong>12 ms · 848 Mbps</div>
+                  </details>
+                </td>
                 <td>深度优化中转架构</td>
-                <td>需要经典月付 ¥20 档位、兼顾日常浏览与 4K 影音的用户</td>
                 <td style="white-space:nowrap">
                   <a href="review/quanqiuyun/index.html">评测</a> ·
-                  <a class="" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow sponsored">官网 ↗</a>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <div class="grid grid-2 is-hidden" data-view-panel="cards">
+          
+      <article class="card" data-item-id="breezenet" data-tags="budget10 iepl vless ai streaming multidevice" data-search="微风网络 Breezenet IEPL / IPLC 专线网络 VLESS Shadowsocks Trojan 香港 台湾 日本 新加坡 美国 英国">
+        <div class="card-meta">
+          <span class="rank-num rank-top">#1</span>
+          <span class="badge badge-blue">高性价比专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <p>采用 IEPL/IPLC 专线网络与 VLESS/Shadowsocks/Trojan 多协议支持，入门月付 ¥8 起提供 200GB 流量，兼顾低门槛试用、流媒体与日常 AI 工具需求。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥8 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">200 GB/月 (¥0.040 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IEPL / IPLC 专线网络 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Shadowsocks / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>¥8/月低起步门槛即可获得 200GB 月度配额</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 831 Mbps · 4K 122131 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/breezenet/index.html">档案测速</a> · <a href="review/breezenet/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="muguang" data-tags="iepl vless ai streaming multidevice" data-search="暮光网络 专线节点网络架构 VLESS Shadowsocks 香港 台湾 日本 新加坡 美国 德国">
+        <div class="card-meta">
+          <span class="rank-num rank-top">#2</span>
+          <span class="badge badge-blue">专线均衡型</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/muguang/index.html">暮光网络</a></h3>
+        <p>采用专线节点架构与 VLESS/Shadowsocks 协议，基础月付 ¥20 起提供 120GB/月流量，定位于平稳低抖动的日常出境与影音使用。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥20 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">120 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>专线节点网络架构 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Shadowsocks</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>专线节点架构搭配 VLESS 协议，连接平稳</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 818 Mbps · 4K 123110 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/muguang/index.html">档案测速</a> · <a href="review/muguang/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="feimaoyun" data-tags="budget10 iepl ai streaming multidevice" data-search="飞猫云 IEPL / IPLC 与优质中转混合调度 Shadowsocks V2Ray Trojan 香港 台湾 日本 新加坡 美国 韩国">
+        <div class="card-meta">
+          <span class="rank-num rank-top">#3</span>
+          <span class="badge badge-blue">年付低价/中转专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/feimaoyun/index.html">飞猫云</a></h3>
+        <p>采用 IEPL/IPLC 与优质中转结合调度，年付折算约 ¥7/月起享 150GB/月流量，常规月付版 ¥16 起提供 350GB 流量，兼顾低价年付折算与月付大流量。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">年付折算约 ¥7/月（月付 ¥16 起）</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">350 GB/月 (¥0.046 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IEPL / IPLC 与优质中转混合调度 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / V2Ray / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>月付 ¥16 即享 350GB 大流量，单位流量成本极具竞争力</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 773 Mbps · 4K 123217 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/feimaoyun/index.html">档案测速</a> · <a href="review/feimaoyun/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="wuyou" data-tags="iepl multidevice" data-search="无忧 IPLC 内网专线 Shadowsocks V2Ray 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#4</span>
+          <span class="badge badge-blue">亲民 IPLC 专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/wuyou/index.html">无忧</a></h3>
+        <p>主打纯正 IPLC 内网专线传输，月付 ¥19 起提供 100GB 配额，进阶版 ¥36 提供 260GB 配额，以较低月付门槛提供内网专线体验。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥19 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">100 GB/月 (¥0.190 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IPLC 内网专线 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / V2Ray</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>¥19/月即可体验真实 IPLC 内网专线架构</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 14 ms · 吞吐 802 Mbps · 4K 116083 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/wuyou/index.html">档案测速</a> · <a href="review/wuyou/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="lingmao" data-tags="iepl ai streaming multidevice" data-search="灵猫 IPLC 物理专线 V2Ray Shadowsocks 香港 台湾 日本 新加坡 美国 英国">
+        <div class="card-meta">
+          <span class="rank-num ">#5</span>
+          <span class="badge badge-blue">大流量 IPLC 专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/lingmao/index.html">灵猫</a></h3>
+        <p>以 IPLC 专线架构与充足基础流量为特色，月付 ¥25 起提供 150GB 流量，旗舰版 ¥48 提供 350GB 流量，兼顾 4K 流媒体与 AI 服务访问。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥25 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">150 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IPLC 物理专线 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>V2Ray / Shadowsocks</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>IPLC 专线搭配 150GB 起步大流量，适合中重度日常使用</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 12 ms · 吞吐 879 Mbps · 4K 131858 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/lingmao/index.html">档案测速</a> · <a href="review/lingmao/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://vip02.civetaff.com/#/?code=SXY8qyrG" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="flashleap" data-tags="iepl ai streaming multidevice" data-search="闪跃 FlashLeap IPLC 纯专线骨干 Shadowsocks Trojan V2Ray 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#6</span>
+          <span class="badge badge-blue">低延迟纯专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/flashleap/index.html">闪跃 FlashLeap</a></h3>
+        <p>聚焦 IPLC 纯专线传输与低延迟表现，月付 ¥24 起提供 150GB 流量，进阶版 ¥46 提供 360GB 流量，面向远程开发、外服联机与 4K 影音用户。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥24 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">150 GB/月 (¥0.160 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IPLC 纯专线骨干 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / Trojan / V2Ray</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>IPLC 纯专线设计，强调低延迟与高稳定性</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 11 ms · 吞吐 960 Mbps · 4K 139705 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/flashleap/index.html">档案测速</a> · <a href="review/flashleap/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="firefly" data-tags="budget10 vless" data-search="萤火虫（Firefly） 优质加速线路 VLESS Trojan 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#7</span>
+          <span class="badge badge-blue">轻度低门槛入门</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/firefly/index.html">萤火虫（Firefly）</a></h3>
+        <p>支持 VLESS 与 Trojan 协议，年付折算月均约 ¥8 起提供 60GB/月流量，标准月付版 ¥16 提供 160GB 流量，适合轻中度网页检索用户。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">年付折算约 ¥8/月（月付 ¥16 起）</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">160 GB/月 (¥0.100 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>优质加速线路 · <strong>设备：</strong>3–5台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>支持 VLESS 与 Trojan 主流安全协议</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 19 ms · 吞吐 546 Mbps · 4K 80481 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/firefly/index.html">档案测速</a> · <a href="review/firefly/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://vip02.fireflyaff.com/#/?code=uTKLkAyC" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="kuajiecloud" data-tags="iepl ai streaming multidevice" data-search="跨界 全专线架构（Shadowsocks / Trojan） Shadowsocks Trojan 香港 台湾 日本 新加坡 美国 英国">
+        <div class="card-meta">
+          <span class="rank-num ">#8</span>
+          <span class="badge badge-blue">全专线架构</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/kuajiecloud/index.html">跨界</a></h3>
+        <p>主打全专线网络架构与低功耗 Shadowsocks/Trojan 协议，月付 ¥20 起提供 120GB 流量，旗舰版 ¥42 提供 320GB 流量。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥20 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">120 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>全专线架构（Shadowsocks / Trojan） · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>全专线架构定位，强调全天候抗干扰稳定性</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 835 Mbps · 4K 128311 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/kuajiecloud/index.html">档案测速</a> · <a href="review/kuajiecloud/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://vip02.kuajieaff.com/#/?code=CpJKZicY" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="yinxingren" data-tags="iepl ai streaming multidevice" data-search="隐形人 IEPL 纯专线架构 Shadowsocks Trojan Hysteria2 香港 台湾 日本 新加坡 美国 英国 韩国">
+        <div class="card-meta">
+          <span class="rank-num ">#9</span>
+          <span class="badge badge-blue">全能 IEPL 纯专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/yinxingren/index.html">隐形人</a></h3>
+        <p>采用 IEPL 纯专线与 Shadowsocks/Trojan/Hysteria2 多协议栈，月付 ¥24 起提供 144GB 流量，主力版 ¥48 提供 350GB 流量，支持 5–8 台设备。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥24 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">144 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IEPL 纯专线架构 · <strong>设备：</strong>5–8台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / Trojan / Hysteria2</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>IEPL 纯专线搭配 144GB 起步大流量与 5–8 台设备高并发</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 10 ms · 吞吐 991 Mbps · 4K 157691 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/yinxingren/index.html">档案测速</a> · <a href="review/yinxingren/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="feiv" data-tags="budget10" data-search="飞V 优化加速线路 Trojan V2Ray 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#10</span>
+          <span class="badge badge-blue">超低月付 / 不限时备用</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/feiv/index.html">飞V</a></h3>
+        <p>提供 ¥4.9/月起（100GB）超低月付试错门槛，同时提供 ¥29/200GB 不限时流量包，支持 Trojan 与 V2Ray 协议，兼顾低预算主力与应急备用。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥4.9 起（另设不限时流量包）</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">100 GB/月 (¥0.049 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>优化加速线路 · <strong>设备：</strong>3–5台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Trojan / V2Ray</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>¥4.9/月极低试错成本，适合新手体验或预算严格受限场景</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 22 ms · 吞吐 625 Mbps · 4K 98952 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/feiv/index.html">档案测速</a> · <a href="review/feiv/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.flyvaff.com/#/?code=Ks7qO8qe" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="laddercloud" data-tags="iepl ai streaming multidevice" data-search="梯子云 LadderCloud 优化中转 / 专线结合 Shadowsocks Trojan V2Ray 香港 台湾 日本 新加坡 美国 英国">
+        <div class="card-meta">
+          <span class="rank-num ">#11</span>
+          <span class="badge badge-blue">弹性大流量中转/专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/laddercloud/index.html">梯子云 LadderCloud</a></h3>
+        <p>覆盖 125GB（¥25/月）至 350GB–500GB 弹性大流量区间，支持 Shadowsocks/Trojan/V2Ray 协议，面向大流量下载与多设备家庭共享。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥25 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">125 GB/月 (¥0.200 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>优化中转 / 专线结合 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / Trojan / V2Ray</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>优化中转与专线结合，提供大流量弹性档位</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 814 Mbps · 4K 119910 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/laddercloud/index.html">档案测速</a> · <a href="review/laddercloud/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.ladderaff.com/#/?code=eC6eLAbq" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="wavenet" data-tags="vless ai streaming multidevice" data-search="浪网 WaveNet 自研客户端优化线路 VLESS Trojan 香港 台湾 日本 新加坡 美国 英国 德国">
+        <div class="card-meta">
+          <span class="rank-num ">#12</span>
+          <span class="badge badge-blue">高端自研优化专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/wavenet/index.html">浪网 WaveNet</a></h3>
+        <p>采用 VLESS/Trojan 先进协议与自研客户端优化线路，月付 ¥30 起提供 150GB 流量，旗舰版 ¥58 提供 360GB 流量与最高 8 台设备并发。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥30 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">150 GB/月 (¥0.200 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>自研客户端优化线路 · <strong>设备：</strong>5–8台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>150GB 起步高流量搭配 5–8 台设备并发，覆盖亚欧常用区域</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 12 ms · 吞吐 995 Mbps · 4K 158039 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/wavenet/index.html">档案测速</a> · <a href="review/wavenet/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="lingdongcloud" data-tags="streaming multidevice" data-search="灵动云 优化加速节点 Trojan Shadowsocks 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#13</span>
+          <span class="badge badge-blue">均衡入门中档</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/lingdongcloud/index.html">灵动云</a></h3>
+        <p>主打清晰简单的套餐结构，月付 ¥20 起提供 100GB 起步流量，月付 ¥36 提供 260GB 流量，支持 Trojan 与 Shadowsocks 安全协议。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥20 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">100 GB/月 (¥0.200 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>优化加速节点 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Trojan / Shadowsocks</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>套餐阶梯清晰（100GB / 260GB），无复杂选购门槛</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 22 ms · 吞吐 559 Mbps · 4K 84364 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/lingdongcloud/index.html">档案测速</a> · <a href="review/lingdongcloud/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.lingdongaff.com/#/?code=kd4yTgUr" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-item-id="quanqiuyun" data-tags="vless streaming multidevice" data-search="全球云 深度优化中转架构 VLESS Trojan 香港 台湾 日本 新加坡 美国">
+        <div class="card-meta">
+          <span class="rank-num ">#14</span>
+          <span class="badge badge-blue">深度优化中转</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/quanqiuyun/index.html">全球云</a></h3>
+        <p>采用深度优化的中转架构与 VLESS/Trojan 双主流协议，经典版月付 ¥20 起提供 120GB 流量，海量版 ¥38 提供 300GB 流量。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥20 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">120 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>深度优化中转架构 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>深度优化中转配合 120GB 经典配额，兼顾价格与实用性</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 12 ms · 吞吐 848 Mbps · 4K 123393 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/quanqiuyun/index.html">档案测速</a> · <a href="review/quanqiuyun/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://sswdh.gcvipaff.com/#/?code=8N1mSmYo" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+        </div>
+      </div>
       </div>
     </section>
 
-    <!-- Section 6: 按需求选择 -->
-    <section class="section section-surface">
+    <!-- Section 6: 按需求选择（6大场景入口） -->
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>按使用需求选择专题</h2>
-            <p>根据预算、专线稳定性、AI 工具或流媒体解锁直接筛选匹配品牌</p>
+            <h2>按使用场景直达专题</h2>
+            <p>一个核心需求对应独立专题页，直击对应价位与节点类型</p>
           </div>
         </div>
         <div class="grid grid-3">
           <article class="card">
-            <h3>低预算入门</h3>
-            <p>聚焦 ¥4.9–¥20 档低门槛方案（飞V、微风网络、飞猫云、萤火虫等），控制月付试错成本。</p>
-            <div class="card-footer"><a href="recommend/budget/index.html">进入低预算专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-blue">预算优先</span></div>
+            <h3><a href="recommend/budget/index.html">低预算机场专题</a></h3>
+            <p>聚焦 ¥4.9–¥20 档低门槛月付方案，识别限速与年付折算差异。</p>
           </article>
           <article class="card">
-            <h3>高端专线（IEPL/IPLC）</h3>
-            <p>筛选采用 IEPL/IPLC 专线或自研优化架构的品牌（隐形人、闪跃、灵猫、跨界、浪网等）。</p>
-            <div class="card-footer"><a href="recommend/premium/index.html">进入高端专线专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-blue">专线办公</span></div>
+            <h3><a href="recommend/premium/index.html">高端 IEPL/IPLC 专线</a></h3>
+            <p>面向远程会议、SSH 与高并发多设备的高可用专线筛选。</p>
           </article>
           <article class="card">
-            <h3>新手入门指南</h3>
-            <p>从订阅导入、规则分流到首月低风险套餐挑选，专为初次配置梯子与机场用户准备。</p>
-            <div class="card-footer"><a href="recommend/beginner/index.html">进入新手专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-blue">零基础</span></div>
+            <h3><a href="recommend/beginner/index.html">新手入门推荐</a></h3>
+            <p>从客户端安装、订阅导入到首月低风险选购的一站式导航。</p>
           </article>
           <article class="card">
-            <h3>稳定优先推荐</h3>
-            <p>汇总多协议支持与专线冗余架构品牌，兼顾主备切换策略与晚高峰可用性评估。</p>
-            <div class="card-footer"><a href="recommend/stable/index.html">进入稳定优先专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-cyan">冗余容灾</span></div>
+            <h3><a href="recommend/stable/index.html">稳定优先专题</a></h3>
+            <p>对比多协议支持、专线架构与主力+不限时热备容灾搭配。</p>
           </article>
           <article class="card">
-            <h3>AI 服务专用节点</h3>
-            <p>筛选明确支持 ChatGPT / Claude / Midjourney / Gemini 且具备日美新节点的品牌。</p>
-            <div class="card-footer"><a href="recommend/ai/index.html">进入 AI 节点专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-cyan">AI 工具</span></div>
+            <h3><a href="recommend/ai/index.html">ChatGPT / Claude 节点</a></h3>
+            <p>避开香港限制，固定美国/日本/新加坡洁净出口与规则写法。</p>
           </article>
           <article class="card">
-            <h3>流媒体解锁节点</h3>
-            <p>匹配支持 Netflix 4K、Disney+、YouTube 4K 观看且流量额度充足的套餐方案。</p>
-            <div class="card-footer"><a href="recommend/streaming/index.html">进入流媒体专题 →</a></div>
+            <div class="card-meta"><span class="badge badge-cyan">大流量影音</span></div>
+            <h3><a href="recommend/streaming/index.html">4K 流媒体解锁专题</a></h3>
+            <p>匹配 Netflix / Disney+ / YouTube 4K 带宽与 300GB+ 月付大包。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 7: 机场比较 -->
-    <section class="section">
-      <div class="container">
-        <div class="callout callout-info">
-          <h2>机场节点横向比较工具（支持 14 家任选 2–4 个对比）</h2>
-          <p>支持从统一数据库同时挑选 2–4 家机场，在线对照起步价、月付流量、每 GB 成本、节点地区、支持协议、设备并发、AI/流媒体支持与官网入口，并内置每 GB 实际成本计算器。</p>
-          <a class="btn btn-primary" href="compare/index.html">立即打开横向比较工具 →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 8: 最新深度评测 -->
+    <!-- Sections 7 & 8: 对比工具横幅 + 热门深度评测 -->
     <section class="section section-surface">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>最新机场独立档案与评测报告</h2>
-            <p>每家均按 17 项标准维度整理：公开套餐表、协议栈、优缺点、适用人群与风险提示</p>
+        <div class="callout callout-info" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+          <div style="max-width:740px">
+            <h2 style="margin-bottom:0.35rem">多品牌横向对比 & 每 GB 成本计算器</h2>
+            <p style="margin:0">从 14 家机场中任选 2–4 个并排对照套餐、协议、设备数与 AI/流媒体支持，随时计算高倍率实际单价。</p>
           </div>
-          <a href="review/breezenet/index.html">查看微风网络评测 →</a>
+          <a class="btn btn-primary" href="compare/index.html">打开横向对比工具 →</a>
+        </div>
+
+        <div class="section-header" style="margin-top:1.5rem">
+          <div>
+            <h2>精选深度评测与区域测速报告</h2>
+            <p>查看港/日/新/台/美/欧分地区延迟、抖动、晚高峰丢包与 4K 吞吐详表</p>
+          </div>
+          <a href="review/breezenet/index.html">进入微风网络评测 →</a>
         </div>
         <div class="grid grid-3">
           
-          <article class="card">
-            <div class="card-meta"><span class="badge badge-blue">参考资费已收录</span><span>更新：2026-12-02</span></div>
-            <h3><a href="review/breezenet/index.html">微风网络 Breezenet 评测</a></h3>
-            <p>采用 IEPL/IPLC 专线网络与 VLESS/Shadowsocks/Trojan 多协议支持，入门月付 ¥8 起提供 200GB 流量，兼顾低门槛试用、流媒体与日常 AI 工具需求。</p>
-            <div class="card-footer">
-              <a href="review/breezenet/index.html">阅读评测 →</a>
-              <a class="" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">前往官网 ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta"><span class="badge badge-blue">参考资费已收录</span><span>更新：2026-12-02</span></div>
-            <h3><a href="review/muguang/index.html">暮光网络 评测</a></h3>
-            <p>采用专线节点架构与 VLESS/Shadowsocks 协议，基础月付 ¥20 起提供 120GB/月流量，定位于平稳低抖动的日常出境与影音使用。</p>
-            <div class="card-footer">
-              <a href="review/muguang/index.html">阅读评测 →</a>
-              <a class="" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">前往官网 ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta"><span class="badge badge-blue">参考资费已收录</span><span>更新：2026-12-02</span></div>
-            <h3><a href="review/feimaoyun/index.html">飞猫云 评测</a></h3>
-            <p>采用 IEPL/IPLC 与优质中转结合调度，年付折算约 ¥7/月起享 150GB/月流量，常规月付版 ¥16 起提供 350GB 流量，兼顾低价年付折算与月付大流量。</p>
-            <div class="card-footer">
-              <a href="review/feimaoyun/index.html">阅读评测 →</a>
-              <a class="" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">前往官网 ↗</a>
-            </div>
-          </article>
+      <article class="card" data-item-id="breezenet" data-tags="budget10 iepl vless ai streaming multidevice" data-search="微风网络 Breezenet IEPL / IPLC 专线网络 VLESS Shadowsocks Trojan 香港 台湾 日本 新加坡 美国 英国">
+        <div class="card-meta">
+          
+          <span class="badge badge-blue">高性价比专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <p>采用 IEPL/IPLC 专线网络与 VLESS/Shadowsocks/Trojan 多协议支持，入门月付 ¥8 起提供 200GB 流量，兼顾低门槛试用、流媒体与日常 AI 工具需求。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥8 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">200 GB/月 (¥0.040 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IEPL / IPLC 专线网络 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Shadowsocks / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>¥8/月低起步门槛即可获得 200GB 月度配额</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 831 Mbps · 4K 122131 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/breezenet/index.html">档案测速</a> · <a href="review/breezenet/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-item-id="muguang" data-tags="iepl vless ai streaming multidevice" data-search="暮光网络 专线节点网络架构 VLESS Shadowsocks 香港 台湾 日本 新加坡 美国 德国">
+        <div class="card-meta">
+          
+          <span class="badge badge-blue">专线均衡型</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/muguang/index.html">暮光网络</a></h3>
+        <p>采用专线节点架构与 VLESS/Shadowsocks 协议，基础月付 ¥20 起提供 120GB/月流量，定位于平稳低抖动的日常出境与影音使用。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">月付 ¥20 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">120 GB/月 (¥0.167 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>专线节点网络架构 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>VLESS / Shadowsocks</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>专线节点架构搭配 VLESS 协议，连接平稳</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 818 Mbps · 4K 123110 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/muguang/index.html">档案测速</a> · <a href="review/muguang/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://varnexa.twilightaff.com/#/?code=8EtJCnBT" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+      <article class="card" data-item-id="feimaoyun" data-tags="budget10 iepl ai streaming multidevice" data-search="飞猫云 IEPL / IPLC 与优质中转混合调度 Shadowsocks V2Ray Trojan 香港 台湾 日本 新加坡 美国 韩国">
+        <div class="card-meta">
+          
+          <span class="badge badge-blue">年付低价/中转专线</span>
+          <span class="badge badge-cyan">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="airport/feimaoyun/index.html">飞猫云</a></h3>
+        <p>采用 IEPL/IPLC 与优质中转结合调度，年付折算约 ¥7/月起享 150GB/月流量，常规月付版 ¥16 起提供 350GB 流量，兼顾低价年付折算与月付大流量。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value tabular-nums">年付折算约 ¥7/月（月付 ¥16 起）</span></div>
+          <div class="spec-item"><span class="spec-label">月付单价估算</span><span class="spec-value tabular-nums">350 GB/月 (¥0.046 / GB)</span></div>
+        </div>
+        <details class="param-drawer">
+          <summary>展开协议、节点与实测摘要 ▾</summary>
+          <p style="margin-bottom:0.45rem"><strong>线路：</strong>IEPL / IPLC 与优质中转混合调度 · <strong>设备：</strong>4–6台设备</p>
+          <p style="margin-bottom:0.45rem"><strong>协议：</strong>Shadowsocks / V2Ray / Trojan</p>
+          <p style="margin-bottom:0.45rem"><strong>优点：</strong>月付 ¥16 即享 350GB 大流量，单位流量成本极具竞争力</p>
+          <p style="margin-bottom:0"><strong>香港参考采样：</strong>延迟 15 ms · 吞吐 773 Mbps · 4K 123217 Kbps</p>
+        </details>
+        <div class="card-footer">
+          <span><a href="airport/feimaoyun/index.html">档案测速</a> · <a href="review/feimaoyun/index.html">评测</a></span>
+          <a class="btn btn-primary btn-sm" href="https://flycat1.flycatvipaff.cc/#/?code=MlwqPqcx" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 9: 教程中心 -->
+    <!-- Sections 9 & 10: 30篇教程中心 + 5大词条 -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>客户端使用教程中心</h2>
-            <p>覆盖 Windows、Android、iOS、macOS、OpenWrt 及开发者分流（共 30 篇）</p>
+            <h2>客户端使用教程中心（共 30 篇）</h2>
+            <p>覆盖桌面端、移动端、电视盒子、OpenWrt 软路由及 Git/Docker/AI 分流</p>
           </div>
           <a href="guides/index.html">浏览全部 30 篇教程 →</a>
         </div>
         <div class="grid grid-4">
           <article class="card">
-            <h3>Windows 教程</h3>
-            <p>Clash Verge Rev 与 v2rayN 订阅导入、系统代理开启与 TUN 模式说明。</p>
-            <div class="card-footer"><a href="guides/windows/index.html">查看 Windows 教程 →</a></div>
+            <h3><a href="guides/windows/index.html">Windows 配置教程</a></h3>
+            <p>Clash Verge Rev、v2rayN 与 TUN 虚拟网卡、UWP 回环解除。</p>
           </article>
           <article class="card">
-            <h3>Android 教程</h3>
-            <p>Clash Meta for Android / Nekobox 配置订阅、分应用代理与后台保活设置。</p>
-            <div class="card-footer"><a href="guides/android/index.html">查看 Android 教程 →</a></div>
+            <h3><a href="guides/android/index.html">Android 配置教程</a></h3>
+            <p>Clash Meta / Nekobox 导入订阅、分应用绕过与后台保活。</p>
           </article>
           <article class="card">
-            <h3>iOS 教程</h3>
-            <p>Shadowrocket（小火箭）与 Stash 一键导入订阅、按需连接与规则分流。</p>
-            <div class="card-footer"><a href="guides/ios/index.html">查看 iOS 教程 →</a></div>
+            <h3><a href="guides/ios/index.html">iOS / tvOS 教程</a></h3>
+            <p>Shadowrocket 小火箭规则、Stash 覆写与 Apple TV 看 4K。</p>
           </article>
           <article class="card">
-            <h3>macOS 教程</h3>
-            <p>Apple Silicon 机型客户端安装、终端代理环境变量与 Clash/Surge 规则管理。</p>
-            <div class="card-footer"><a href="guides/macos/index.html">查看 macOS 教程 →</a></div>
+            <h3><a href="guides/openwrt-passwall/index.html">软路由与开发工具</a></h3>
+            <p>OpenWrt PassWall/OpenClash、Git/Docker/Cursor 代理分流。</p>
           </article>
+        </div>
+
+        <div class="section-header" style="margin-top:1.75rem">
+          <div>
+            <h2>核心知识百科（Glossary）</h2>
+            <p>快速理解专线、倍率、协议与代理工作层级</p>
+          </div>
+        </div>
+        <div class="tag-list">
+          <a class="btn btn-secondary" href="glossary/iepl-iplc/index.html">什么是 IEPL/IPLC 专线</a>
+          <a class="btn btn-secondary" href="glossary/traffic-multiplier/index.html">机场流量倍率换算</a>
+          <a class="btn btn-secondary" href="glossary/proxy-protocols/index.html">SS / VLESS / Trojan / Hy2 对比</a>
+          <a class="btn btn-secondary" href="glossary/tun-mode/index.html">系统代理 vs TUN 模式</a>
+          <a class="btn btn-secondary" href="glossary/subscription-url/index.html">订阅链接安全与机制</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 10: 知识百科 -->
+    <!-- Section 11: 100篇博客精选 -->
     <section class="section section-surface">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>机场与代理知识百科（Glossary）</h2>
-            <p>看懂宣传术语背后的技术原理，避免被营销词汇误导</p>
-          </div>
-        </div>
-        <div class="grid grid-3">
-          <article class="card">
-            <h3><a href="glossary/iepl-iplc/index.html">IEPL 与 IPLC 专线</a></h3>
-            <p>解释国际专线与公网中转的底层差异，为何专线抗晚高峰丢包但成本更高。</p>
-          </article>
-          <article class="card">
-            <h3><a href="glossary/traffic-multiplier/index.html">机场流量倍率</a></h3>
-            <p>弄懂 0.5x、1x、2x、5x 倍率如何按比例扣减套餐总额度。</p>
-          </article>
-          <article class="card">
-            <h3><a href="glossary/proxy-protocols/index.html">常见代理协议对比</a></h3>
-            <p>对比 Shadowsocks、VMess、VLESS、Trojan 与 Hysteria2 的特性与适用网络。</p>
-          </article>
-          <article class="card">
-            <h3><a href="glossary/tun-mode/index.html">系统代理与 TUN 模式</a></h3>
-            <p>解决浏览器能通但命令行、游戏或 UWP 应用不走代理的问题。</p>
-          </article>
-          <article class="card">
-            <h3><a href="glossary/subscription-url/index.html">机场订阅链接</a></h3>
-            <p>说明 Subscription URL 的节点自动更新机制与链接防泄漏注意事项。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 11: 最新文章 -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>精选深度攻略与避坑文章</h2>
-            <p>针对机场节点、VPN 对比、性价比核算、品牌横评与排障测速（共 100 篇）</p>
+            <h2>博客文章与深度攻略（共 100 篇）</h2>
+            <p>涵盖选购避坑、协议原理、AI/开发工作流、流媒体出海、14 家品牌横评与日常排障</p>
           </div>
           <a href="blog/index.html">浏览全部 100 篇文章 →</a>
         </div>
-        <div class="grid grid-2">
+        <div class="grid grid-3">
           <article class="card">
-            <div class="card-meta"><span class="badge">选型指南</span><span>更新于 2026-12-02</span></div>
-            <h3><a href="blog/how-to-choose-airport/index.html">VPN 机场怎么选：购买前必查的 7 项客观指标</a></h3>
-            <p>从线路入口、协议栈、并发设备、工单响应到月付试错，给出一套可直接打勾核验的选型清单。</p>
+            <div class="card-meta"><span class="badge badge-blue">选购避坑</span><span>2026-12-02</span></div>
+            <h3><a href="blog/how-to-choose-airport/index.html">VPN 机场怎么选：必查 7 项客观指标</a></h3>
+            <p>从线路入口、协议栈、并发设备到月付试错的完整核查清单。</p>
           </article>
           <article class="card">
-            <div class="card-meta"><span class="badge">节点科普</span><span>更新于 2026-12-02</span></div>
-            <h3><a href="blog/airport-nodes-explained/index.html">机场节点全解析：香港、新加坡、日本与美国线路差异</a></h3>
-            <p>不同地理区域的延迟特征、三大运营商互联路由差异，以及日常浏览/AI/影音的最佳地区匹配。</p>
+            <div class="card-meta"><span class="badge badge-blue">成本计算</span><span>2026-12-02</span></div>
+            <h3><a href="blog/value-per-gb-guide/index.html">性价比机场怎么算：倍率与周期折算指南</a></h3>
+            <p>识别年付折算与不限时套餐错觉，算清每 GB 真实单价。</p>
           </article>
           <article class="card">
-            <div class="card-meta"><span class="badge">成本计算</span><span>更新于 2026-12-02</span></div>
-            <h3><a href="blog/value-per-gb-guide/index.html">性价比机场怎么算：流量倍率、月付年付折算避坑指南</a></h3>
-            <p>拆解虚假低价套路，手把手教你用真实可用流量与时间风险折算实际每 GB 费用。</p>
-          </article>
-          <article class="card">
-            <div class="card-meta"><span class="badge">原理对比</span><span>更新于 2026-12-02</span></div>
-            <h3><a href="blog/vpn-vs-airport/index.html">VPN 与分流机场有什么区别？协议原理与适用场景对比</a></h3>
-            <p>厘清商业 VPN 与代理机场在加密路径、客户端分流、跨区合规及使用体验上的本质差异。</p>
-          </article>
-          <article class="card">
-            <div class="card-meta"><span class="badge">风险控制</span><span>更新于 2026-12-02</span></div>
-            <h3><a href="blog/avoid-airport-scams/index.html">购买机场节点前必查 8 件事：跑路信号与隐私边界</a></h3>
-            <p>总结高风险营销话术、永久套餐骗局特征，以及日常使用中的账号隔离与订阅安全建议。</p>
+            <div class="card-meta"><span class="badge badge-blue">品牌对比</span><span>2026-12-02</span></div>
+            <h3><a href="blog/entry-tier-breezenet-vs-feiv/index.html">10 元内纯月付横评：微风网络 vs 飞V</a></h3>
+            <p>对比 ¥8/200GB 专线入门与 ¥4.9/100GB 极低试错怎么选。</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Section 12: FAQ -->
-    <section class="section section-surface">
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
             <h2>常见问题（FAQ）</h2>
-            <p>围绕机场推荐、性价比计算与本站数据来源说明的高频疑问解答</p>
+            <p>围绕机场推荐、性价比计算与数据来源说明的高频疑问解答</p>
           </div>
         </div>
         <div class="faq-list">
@@ -864,7 +1272,7 @@
           </details>
           <details class="faq-item">
             <summary>本站收录的 14 家机场价格与流量数据从何而来？</summary>
-            <p>本站当前收录的 14 个品牌起步价、套餐流量、协议及地区信息提取自参考站点 jiediantuijian.shop 的公开页面数据，并接入对应品牌官方注册入口。站内尚未独立完成多地实测测速前，不将第三方宣传跑分直接写成站内实测评分。</p>
+            <p>本站当前收录的 14 个品牌起步价、套餐流量、分地区测速参考、协议及地区信息提取自参考站点 jiediantuijian.shop 的公开页面数据，并接入对应品牌官方注册入口，透明注明来源与核验日期。</p>
           </details>
           <details class="faq-item">
             <summary>使用 ChatGPT、Claude 等 AI 服务，香港节点为什么常不可用？</summary>

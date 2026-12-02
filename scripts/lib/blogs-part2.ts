@@ -1322,6 +1322,7 @@ export function getBlogPart2Pages(): { pages: PageDef[]; metas: BlogMeta[] } {
 
 export function buildBlogHubPage(all100Metas: BlogMeta[]): PageDef {
   const categories = [...new Set(all100Metas.map((m) => m.category))];
+  const catSlug = (cat: string) => `bcat-${categories.indexOf(cat)}`;
 
   return {
     filePath: "blog/index.html",
@@ -1329,6 +1330,7 @@ export function buildBlogHubPage(all100Metas: BlogMeta[]): PageDef {
     title: "中文机场与 VPN 技术科普博客（100 篇精选文章目录）| tiziyun.blog",
     description:
       "涵盖机场选购避坑、代理协议与线路原理、AI 与开发者工作流、流媒体出海、14 家收录品牌横评、客户端安全隐私与日常排障测速的 100 篇原创指南目录。",
+    keywords: "博客文章,机场科普,VPN教程,品牌对比,排障指南,机场推荐",
     h1: "博客文章中心：机场选购、协议原理与排障指南（全部 100 篇）",
     activeNav: "blog",
     searchMeta: {
@@ -1341,7 +1343,7 @@ export function buildBlogHubPage(all100Metas: BlogMeta[]): PageDef {
     ],
     bodyHtml: (root) => `
     <section class="section">
-      <div class="container">
+      <div class="container" data-portal-scope="blogs">
         ${renderBreadcrumbHtml(
           [
             { label: "首页", relPath: "index.html" },
@@ -1350,39 +1352,58 @@ export function buildBlogHubPage(all100Metas: BlogMeta[]): PageDef {
           root
         )}
         <h1>博客文章中心：机场选购、协议原理与排障指南（全部 ${all100Metas.length} 篇）</h1>
-        <p class="hero-lead">覆盖选购核查、底层协议、AI/开发场景、流媒体合规、14 家品牌横向对比、安全防骗及日常排障测速，按专题分类整理。最后更新：${UPDATED_DATE}。</p>
+        <p class="hero-lead">覆盖选购核查、底层协议、AI/开发场景、流媒体合规、14 家品牌对比、安全防骗及日常排障测速。支持顶部标签胶囊筛选、实时检索与紧凑列表切换。最后更新：${UPDATED_DATE}。</p>
 
-        <div class="tag-list" style="margin-bottom:1.5rem">
-          ${categories
+        <div class="portal-toolbar">
+          <div class="filter-pills" role="group" aria-label="文章分类筛选">
+            <button type="button" class="pill-btn is-active" data-filter-tag="all" aria-pressed="true">全部 (${all100Metas.length})</button>
+            ${categories
+              .map(
+                (c) =>
+                  `<button type="button" class="pill-btn" data-filter-tag="${catSlug(c)}" aria-pressed="false">${escapeHtml(c)} (${all100Metas.filter((m) => m.category === c).length})</button>`
+              )
+              .join("")}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem">
+            <label class="skip-link" for="blogsFilterInput">筛选文章</label>
+            <input id="blogsFilterInput" class="input-control" type="search" placeholder="输入关键词过滤 100 篇文章..." data-hub-filter-input>
+            <span class="card-meta" data-filter-count>当前显示 ${all100Metas.length} 项</span>
+            <div class="view-toggle" role="group" aria-label="视图切换">
+              <button type="button" class="view-btn is-active" data-view-btn="list" aria-pressed="true">紧凑列表</button>
+              <button type="button" class="view-btn" data-view-btn="cards" aria-pressed="false">卡片视图</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compact-list" data-view-panel="list">
+          ${all100Metas
             .map(
-              (c, idx) =>
-                `<a class="btn btn-secondary" href="#cat-${idx}">${escapeHtml(c)}（${all100Metas.filter((m) => m.category === c).length}）</a>`
+              (item) => `
+          <div class="compact-row" data-item-id="${item.slug}" data-tags="${catSlug(item.category)}" data-search="${escapeHtml(`${item.title} ${item.summary} ${item.category}`)}">
+            <div>
+              <span class="badge badge-blue" style="margin-right:0.45rem">${escapeHtml(item.category)}</span>
+              <a href="${root}blog/${item.slug}/index.html"><strong>${escapeHtml(item.title)}</strong></a>
+              <div class="card-meta">${escapeHtml(item.summary)}</div>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="${root}blog/${item.slug}/index.html">阅读 →</a>
+          </div>`
             )
             .join("")}
         </div>
 
-        ${categories
-          .map((cat, idx) => {
-            const items = all100Metas.filter((m) => m.category === cat);
-            return `
-        <section id="cat-${idx}" class="section-tight">
-          <h2>${escapeHtml(cat)}（${items.length} 篇）</h2>
-          <div class="grid grid-3">
-            ${items
-              .map(
-                (item) => `
-            <article class="card">
-              <div class="card-meta"><span class="badge badge-blue">${escapeHtml(item.category)}</span></div>
-              <h3 class="card-title"><a href="${root}blog/${item.slug}/index.html">${escapeHtml(item.title)}</a></h3>
-              <p>${escapeHtml(item.summary)}</p>
-              <div class="card-footer"><a href="${root}blog/${item.slug}/index.html">阅读全文 →</a></div>
-            </article>`
-              )
-              .join("")}
-          </div>
-        </section>`;
-          })
-          .join("")}
+        <div class="grid grid-3 is-hidden" data-view-panel="cards">
+          ${all100Metas
+            .map(
+              (item) => `
+          <article class="card" data-item-id="${item.slug}" data-tags="${catSlug(item.category)}" data-search="${escapeHtml(`${item.title} ${item.summary} ${item.category}`)}">
+            <div class="card-meta"><span class="badge badge-blue">${escapeHtml(item.category)}</span></div>
+            <h2 class="card-title" style="font-size:1.02rem"><a href="${root}blog/${item.slug}/index.html">${escapeHtml(item.title)}</a></h2>
+            <p>${escapeHtml(item.summary)}</p>
+            <div class="card-footer"><a href="${root}blog/${item.slug}/index.html">阅读全文 →</a></div>
+          </article>`
+            )
+            .join("")}
+        </div>
       </div>
     </section>`
   };

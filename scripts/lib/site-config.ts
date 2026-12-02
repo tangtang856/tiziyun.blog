@@ -158,6 +158,17 @@ ${schemaScripts}
 <body data-root="${rootPrefix}">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="${rootPrefix}ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="${rootPrefix}compare/index.html">横向对比工具</a> ·
+        <a href="${rootPrefix}editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${rootPrefix}index.html">

@@ -37,6 +37,14 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
         { label: cfg.h1.split("：")[0], canonicalPath: cfg.canonicalPath }
       ];
 
+  const tags = cfg.searchKeywords
+    .split(/\s+/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 5);
+
+  const hubHref = cfg.sectionHubPath || (cfg.sectionNav === "guides" ? "guides/index.html" : "blog/index.html");
+
   return {
     filePath: cfg.filePath,
     canonicalPath: cfg.canonicalPath,
@@ -64,19 +72,59 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
         ${renderBreadcrumbHtml(bcItems, root)}
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">${escapeHtml(cfg.searchCategory)}</span>
-              <span>发布日期：${PUBLISH_DATE}</span>
-              <span>最后更新：${UPDATED_DATE}</span>
+              <span>发布：${PUBLISH_DATE}</span>
+              <span>更新：${UPDATED_DATE}</span>
             </div>
             <h1>${escapeHtml(cfg.h1)}</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>${escapeHtml(cfg.directAnswer)}
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="${root}${hubHref}">← 返回${escapeHtml(cfg.sectionLabel)}目录</a>
+              ${tags.map((t) => `<span class="badge"># ${escapeHtml(t)}</span>`).join("")}
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">${escapeHtml(cfg.directAnswer)}</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>${escapeHtml(cfg.searchCategory)}</div>
+                <div><strong>章节要点：</strong>${cfg.toc.length} 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="${root}compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="${root}ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             ${cfg.contentHtml(root)}
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cfg.relatedLinks
+                      .map(
+                        (l) => `
+                    <tr>
+                      <td>${escapeHtml(l.label)}</td>
+                      <td><a href="${root}${l.relPath}">立即查看 →</a></td>
+                    </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="${root}contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -84,7 +132,7 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 ${cfg.toc.map((t) => `<li><a href="#${t.id}">${escapeHtml(t.label)}</a></li>`).join("\n                ")}
               </ul>
@@ -98,7 +146,7 @@ export function buildArticlePage(cfg: ArticleConfig): PageDef {
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="${root}ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="${root}ranking/value/index.html">每 GB 性价比计算器</a></li>

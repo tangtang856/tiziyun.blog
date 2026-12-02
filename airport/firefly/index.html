@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,7 +127,7 @@
           <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../ranking/overall/index.html">机场排行榜</a> <span aria-hidden="true">/</span> <span aria-current="page">萤火虫（Firefly）</span></nav>
           <div class="card-meta" style="margin-bottom:0.5rem">
             <span class="badge badge-blue">轻度低门槛入门</span>
-            <span class="badge badge-blue">参考资费已收录</span>
+            <span class="badge badge-cyan">参考资费已收录</span>
             <span>核验/收录日期：2026-12-02</span>
           </div>
           <h1>萤火虫（Firefly）机场如何？套餐价格、流量与节点测速全解析</h1>
@@ -128,18 +139,15 @@
             <a class="btn btn-secondary" href="../../compare/index.html">加入横向对比</a>
           </div>
 
-          <div class="callout callout-info">
-            <strong>核心快评：</strong>萤火虫（Firefly）定位「轻度低门槛入门」，采用 <strong>优质加速线路</strong>，支持 VLESS / Trojan 协议；起步价 <strong>年付折算约 ¥8/月（月付 ¥16 起）</strong>，月付基准流量 160 GB/月（折合 <strong>¥0.100 / GB</strong>），香港节点参考平均延迟 19 ms、峰值吞吐 546 Mbps。
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="kpi-label">起步资费</span><span class="kpi-value tabular-nums">年付折算约 ¥8/月（月付 ¥16 起）</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付单价估算</span><span class="kpi-value tabular-nums">¥0.100 / GB</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付端口带宽</span><span class="kpi-value tabular-nums">600 Mbps</span></div>
+            <div class="kpi-box"><span class="kpi-label">同时在线设备</span><span class="kpi-value tabular-nums">3–5台设备</span></div>
           </div>
 
-          <h2>核心参数一览</h2>
-          <div class="spec-list">
-            <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">年付折算约 ¥8/月（月付 ¥16 起）</span></div>
-            <div class="spec-item"><span class="spec-label">月付每 GB 估算</span><span class="spec-value">¥0.100 / GB</span></div>
-            <div class="spec-item"><span class="spec-label">线路架构</span><span class="spec-value">优质加速线路</span></div>
-            <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">VLESS / Trojan</span></div>
-            <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国</span></div>
-            <div class="spec-item"><span class="spec-label">设备限制</span><span class="spec-value">3–5台设备</span></div>
+          <div class="callout callout-info">
+            <strong>核心快评：</strong>萤火虫（Firefly）定位「轻度低门槛入门」，采用 <strong>优质加速线路</strong>，支持 VLESS / Trojan 协议，香港节点参考平均延迟 19 ms、峰值吞吐 546 Mbps。
           </div>
 
           <h2>套餐价格与流量配置表</h2>
@@ -161,18 +169,18 @@
                 <tr>
                   <td><strong>标准月付版</strong></td>
                   <td>月付</td>
-                  <td>¥16</td>
-                  <td>160 GB</td>
-                  <td>600 Mbps</td>
+                  <td class="tabular-nums">¥16</td>
+                  <td class="tabular-nums">160 GB</td>
+                  <td class="tabular-nums">600 Mbps</td>
                   <td>5台设备</td>
                   <td>月付 ¥16/160GB 折合约 ¥0.100/GB（VLESS/Trojan 支持）</td>
                 </tr>
                 <tr>
                   <td><strong>特惠年付折算档</strong></td>
                   <td>年付折算</td>
-                  <td>¥8</td>
-                  <td>60 GB</td>
-                  <td>300 Mbps</td>
+                  <td class="tabular-nums">¥8</td>
+                  <td class="tabular-nums">60 GB</td>
+                  <td class="tabular-nums">300 Mbps</td>
                   <td>3台设备</td>
                   <td>标示为年付折算月均价（约 ¥8/月·60GB），与纯月付分开核算</td>
                 </tr>
@@ -180,7 +188,39 @@
             </table>
           </div>
 
-          <h2>各地区节点部署与测速参考表</h2>
+          <h2>各地区节点部署与测速参考</h2>
+          
+          <div class="card" style="margin-bottom:1.15rem">
+            <h3>各区峰值吞吐与延迟直观概览</h3>
+            <div class="bench-bars">
+              
+              <div class="bench-bar-row">
+                <strong>香港 HK</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:55%"></div></div>
+                <span class="tabular-nums">19 ms · 546 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>日本 JP</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:54%"></div></div>
+                <span class="tabular-nums">49 ms · 537 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>新加坡 SG</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:52%"></div></div>
+                <span class="tabular-nums">59 ms · 518 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>台湾 TW</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:52%"></div></div>
+                <span class="tabular-nums">31 ms · 519 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>美国 US</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:48%"></div></div>
+                <span class="tabular-nums">143 ms · 483 Mbps</span>
+              </div>
+            </div>
+          </div>
           
           <div class="table-wrap">
             <table>
@@ -201,61 +241,61 @@
                 <tr>
                   <td><strong>香港 HK</strong></td>
                   <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-                  <td>19 ms</td>
-                  <td>1.5 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>546 Mbps</td>
-                  <td>80481 Kbps</td>
+                  <td class="tabular-nums"><strong>19 ms</strong></td>
+                  <td class="tabular-nums">1.5 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">546 Mbps</td>
+                  <td class="tabular-nums">80481 Kbps</td>
                   <td>日常核心主力、超低延迟浏览、涉外办公</td>
                 </tr>
                 <tr>
                   <td><strong>日本 JP</strong></td>
                   <td>东京 Equinix TY8 原生住宅落地</td>
-                  <td>49 ms</td>
-                  <td>2 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>537 Mbps</td>
-                  <td>79633 Kbps</td>
+                  <td class="tabular-nums"><strong>49 ms</strong></td>
+                  <td class="tabular-nums">2 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">537 Mbps</td>
+                  <td class="tabular-nums">79633 Kbps</td>
                   <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
                 </tr>
                 <tr>
                   <td><strong>新加坡 SG</strong></td>
                   <td>裕廊西 Global Switch 顶级骨干节点</td>
-                  <td>59 ms</td>
-                  <td>2 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>518 Mbps</td>
-                  <td>71752 Kbps</td>
+                  <td class="tabular-nums"><strong>59 ms</strong></td>
+                  <td class="tabular-nums">2 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">518 Mbps</td>
+                  <td class="tabular-nums">71752 Kbps</td>
                   <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
                 </tr>
                 <tr>
                   <td><strong>台湾 TW</strong></td>
                   <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-                  <td>31 ms</td>
-                  <td>1.9 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>519 Mbps</td>
-                  <td>77591 Kbps</td>
+                  <td class="tabular-nums"><strong>31 ms</strong></td>
+                  <td class="tabular-nums">1.9 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">519 Mbps</td>
+                  <td class="tabular-nums">77591 Kbps</td>
                   <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
                 </tr>
                 <tr>
                   <td><strong>美国 US</strong></td>
                   <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-                  <td>143 ms</td>
-                  <td>3 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>483 Mbps</td>
-                  <td>64324 Kbps</td>
+                  <td class="tabular-nums"><strong>143 ms</strong></td>
+                  <td class="tabular-nums">3 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">483 Mbps</td>
+                  <td class="tabular-nums">64324 Kbps</td>
                   <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
                 </tr>
                 <tr>
                   <td><strong>德国/英国 EU</strong></td>
                   <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-                  <td>172 ms</td>
-                  <td>3.1 ms</td>
-                  <td>0.4% ~ 0.8%</td>
-                  <td>450 Mbps</td>
-                  <td>60529 Kbps</td>
+                  <td class="tabular-nums"><strong>172 ms</strong></td>
+                  <td class="tabular-nums">3.1 ms</td>
+                  <td class="tabular-nums">0.4% ~ 0.8%</td>
+                  <td class="tabular-nums">450 Mbps</td>
+                  <td class="tabular-nums">60529 Kbps</td>
                   <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
                 </tr>
               </tbody>
@@ -263,21 +303,28 @@
           </div>
           <p class="card-meta">采样说明：上述分地区延迟、抖动、丢包与吞吐参考数据提取自 jiediantuijian.shop（2026-12-02），实际连接速度会随本地运营商宽带与时段存在差异。</p>
 
-          <div class="grid grid-2" style="margin-top:1.25rem">
-            <div class="card">
-              <h3>主要优势</h3>
-              <ul><li>支持 VLESS 与 Trojan 主流安全协议</li><li>提供轻量年付折算与 160GB 月付两档清晰选择</li></ul>
+          <details class="param-drawer" open style="margin-top:1.15rem">
+            <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
+            <div class="spec-list">
+              <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">VLESS / Trojan</span></div>
+              <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国</span></div>
+              <div class="spec-item"><span class="spec-label">AI 工具参考</span><span class="spec-value">ChatGPT、Claude</span></div>
+              <div class="spec-item"><span class="spec-label">流媒体参考</span><span class="spec-value">Netflix、YouTube Premium</span></div>
             </div>
-            <div class="card">
-              <h3>注意事项与不足</h3>
-              <ul><li>入门年付折算档仅含 60GB/月与 3 台设备，不适合高频 4K 影音</li></ul>
+            <div class="grid grid-2">
+              <div class="card">
+                <h3>主要优势</h3>
+                <ul><li>支持 VLESS 与 Trojan 主流安全协议</li><li>提供轻量年付折算与 160GB 月付两档清晰选择</li></ul>
+              </div>
+              <div class="card">
+                <h3>注意事项与不足</h3>
+                <ul><li>入门年付折算档仅含 60GB/月与 3 台设备，不适合高频 4K 影音</li></ul>
+              </div>
             </div>
-          </div>
+          </details>
 
           <section class="section-tight">
-            <h2>适用人群与 AI/流媒体支持</h2>
-            <p><strong>AI 工具支持：</strong>ChatGPT、Claude</p>
-            <p><strong>流媒体支持：</strong>Netflix、YouTube Premium</p>
+            <h2>适用人群与同价位浏览</h2>
             <ul><li>以文字检索、文档查阅为主的轻中度预算用户</li></ul>
             <p class="card-meta"><strong>数据来源：</strong>参考来源提取：https://jiediantuijian.shop/airport/firefly/（2026-12-02）；推广入口：站方提供的萤火虫（Firefly）专属注册链接</p>
             <div class="tag-list">

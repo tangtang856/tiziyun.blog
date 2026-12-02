@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">规则集（Rule Providers）长期不更新导致新域名未分流怎么解决</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">日常排障与测速</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>规则集（Rule Providers）长期不更新导致新域名未分流怎么解决</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>现代 Clash 订阅大多通过 `rule-providers` 从外部 GitHub/CDN 远程定期拉取域名列表；如果机场内置的规则源长期无法直接连通且未配置代理拉取，本地缓存就会一直停留在几个月前，只需在客户端面板手动点击更新规则集（并确保经代理拉取）即可恢复。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../blog/index.html">← 返回博客文章目录</a>
+              <span class="badge"># Rule</span><span class="badge"># Providers</span><span class="badge"># 规则集更新</span><span class="badge"># Clash分流失效</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">现代 Clash 订阅大多通过 `rule-providers` 从外部 GitHub/CDN 远程定期拉取域名列表；如果机场内置的规则源长期无法直接连通且未配置代理拉取，本地缓存就会一直停留在几个月前，只需在客户端面板手动点击更新规则集（并确保经代理拉取）即可恢复。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>日常排障与测速</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             <h2 id="check-rp">1. 查看外部规则集状态</h2>
@@ -131,7 +157,32 @@
 <h2 id="fix-rp">2. 一键刷新与本地兜底</h2>
 <p>连接上一个可用节点后点击规则列表的「全部更新」按钮；如果仍无法更新，可更换使用内置最新 `geosite` 数据库的通用规则模板。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>教程：Mihomo Party 覆写指南</td>
+                      <td><a href="../../guides/mihomo-party/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：订阅与分流规则基础</td>
+                      <td><a href="../../guides/subscription-rules/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -139,7 +190,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#check-rp">1. 查看外部规则集状态</a></li>
                 <li><a href="#fix-rp">2. 一键刷新与本地兜底</a></li>
@@ -153,7 +204,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

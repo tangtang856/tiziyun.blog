@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">VLESS + Reality 协议原理</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">协议与网络原理</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>VLESS + Reality 协议原理：为什么能减少 TLS 握手特征识别</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>传统 TLS 代理需要服务端自己购买域名并申请证书；而 VLESS + Reality 通过 X25519 密钥交换，让合法客户端握手时完美复现目标真实网站（如主流大厂站点）的 TLS 指纹，并将非法探测流量无缝转发回真实目标站点，极大降低特征暴露面。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../blog/index.html">← 返回博客文章目录</a>
+              <span class="badge"># VLESS</span><span class="badge"># Reality</span><span class="badge"># TLS指纹</span><span class="badge"># uTLS</span><span class="badge"># 代理协议原理</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">传统 TLS 代理需要服务端自己购买域名并申请证书；而 VLESS + Reality 通过 X25519 密钥交换，让合法客户端握手时完美复现目标真实网站（如主流大厂站点）的 TLS 指纹，并将非法探测流量无缝转发回真实目标站点，极大降低特征暴露面。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>协议与网络原理</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             <h2 id="why-vless">1. 去掉冗余加密层的 VLESS</h2>
@@ -131,7 +157,32 @@
 <h2 id="how-reality">2. Reality 如何应对主动探测</h2>
 <p>当外部探测器向代理端口发起正常 HTTPS 请求时，Reality 会把探测流量原封不动透明回源到伪装目标站点，返回完全真实的证书与响应，外部难以分辨这是代理还是反向代理。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>盘点：支持 VLESS 协议的机场</td>
+                      <td><a href="../../blog/vless-airports-summary/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>词条：常见代理协议对比</td>
+                      <td><a href="../../glossary/proxy-protocols/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -139,7 +190,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#why-vless">1. 去掉冗余加密层的 VLESS</a></li>
                 <li><a href="#how-reality">2. Reality 如何应对主动探测</a></li>
@@ -153,7 +204,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

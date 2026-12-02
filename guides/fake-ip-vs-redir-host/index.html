@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../guides/index.html">使用教程</a> <span aria-hidden="true">/</span> <span aria-current="page">Clash 内核 Fake-IP 与 Redir-Host 解析模式原理与切换教程</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">规则原理教程</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>Clash 内核 Fake-IP 与 Redir-Host 解析模式原理与切换教程</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>Fake-IP 通过向应用直接返回虚拟保留 IP 实现「零等待」本地域名解析与精准规则匹配，是桌面端首选；仅在需要真实 IP 直连调试、P2P 或特定软路由设备不兼容时再切换为 Redir-Host。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../guides/index.html">← 返回使用教程目录</a>
+              <span class="badge"># Fake-IP</span><span class="badge"># Redir-Host</span><span class="badge"># Clash</span><span class="badge"># enhanced-mode</span><span class="badge"># 原理</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">Fake-IP 通过向应用直接返回虚拟保留 IP 实现「零等待」本地域名解析与精准规则匹配，是桌面端首选；仅在需要真实 IP 直连调试、P2P 或特定软路由设备不兼容时再切换为 Redir-Host。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>规则原理教程</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             
@@ -132,7 +158,32 @@
         <h2 id="when-redir">2. 何时需要切回 Redir-Host</h2>
         <p>如果你需要执行 <code>ping 某海外域名</code> 查看真实服务器 IP、或者使用依赖真实远程 IP 握手的特定内网/游戏应用，可将 <code>enhanced-mode</code> 临时改为 <code>redir-host</code>。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>教程：OpenClash 模式配置</td>
+                      <td><a href="../../guides/openwrt-openclash/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：DNS 泄漏排查</td>
+                      <td><a href="../../guides/dns-leak-check/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -140,7 +191,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#how-fakeip">1. Fake-IP 为什么更快</a></li>
                 <li><a href="#when-redir">2. 何时需要切回 Redir-Host</a></li>
@@ -154,7 +205,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

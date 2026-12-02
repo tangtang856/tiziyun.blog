@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">Shadowsocks 2022 相比传统 SS AEAD 改进了什么</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">协议与网络原理</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>Shadowsocks 2022 相比传统 SS AEAD 改进了什么</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>Shadowsocks 2022（SIP022）通过引入固定长度加密头、客户端时间戳防重放校验以及 BLAKE3 密钥派生，修补了早期传统 SS 在主动探测与重放攻击上的历史弱点，同时保持极高的加解密吞吐性能。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../blog/index.html">← 返回博客文章目录</a>
+              <span class="badge"># Shadowsocks</span><span class="badge"># 2022</span><span class="badge"># SIP022</span><span class="badge"># SS协议</span><span class="badge"># AEAD</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">Shadowsocks 2022（SIP022）通过引入固定长度加密头、客户端时间戳防重放校验以及 BLAKE3 密钥派生，修补了早期传统 SS 在主动探测与重放攻击上的历史弱点，同时保持极高的加解密吞吐性能。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>协议与网络原理</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             <h2 id="sip022-upgrades">1. 三项核心安全与性能升级</h2>
@@ -131,7 +157,32 @@
 <h2 id="client-note">2. 客户端兼容提醒</h2>
 <p>老旧原版 Shadowsocks 客户端或停止维护的 Clash 原版不支持 SS 2022；请使用 Mihomo（Clash Verge Rev / Clash Meta）或 Sing-box 内核。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>词条：五大代理协议对比</td>
+                      <td><a href="../../glossary/proxy-protocols/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>教程：系统时间同步排查</td>
+                      <td><a href="../../blog/system-time-sync-tls-error/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -139,7 +190,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#sip022-upgrades">1. 三项核心安全与性能升级</a></li>
                 <li><a href="#client-note">2. 客户端兼容提醒</a></li>
@@ -153,7 +204,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>

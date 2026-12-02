@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,7 +127,7 @@
           <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../ranking/overall/index.html">机场排行榜</a> <span aria-hidden="true">/</span> <span aria-current="page">跨界</span></nav>
           <div class="card-meta" style="margin-bottom:0.5rem">
             <span class="badge badge-blue">全专线架构</span>
-            <span class="badge badge-blue">参考资费已收录</span>
+            <span class="badge badge-cyan">参考资费已收录</span>
             <span>核验/收录日期：2026-12-02</span>
           </div>
           <h1>跨界机场如何？套餐价格、流量与节点测速全解析</h1>
@@ -128,18 +139,15 @@
             <a class="btn btn-secondary" href="../../compare/index.html">加入横向对比</a>
           </div>
 
-          <div class="callout callout-info">
-            <strong>核心快评：</strong>跨界定位「全专线架构」，采用 <strong>全专线架构（Shadowsocks / Trojan）</strong>，支持 Shadowsocks / Trojan 协议；起步价 <strong>月付 ¥20 起</strong>，月付基准流量 120 GB/月（折合 <strong>¥0.167 / GB</strong>），香港节点参考平均延迟 15 ms、峰值吞吐 835 Mbps。
+          <div class="kpi-strip">
+            <div class="kpi-box"><span class="kpi-label">起步资费</span><span class="kpi-value tabular-nums">月付 ¥20 起</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付单价估算</span><span class="kpi-value tabular-nums">¥0.167 / GB</span></div>
+            <div class="kpi-box"><span class="kpi-label">月付端口带宽</span><span class="kpi-value tabular-nums">500 Mbps</span></div>
+            <div class="kpi-box"><span class="kpi-label">同时在线设备</span><span class="kpi-value tabular-nums">4–6台设备</span></div>
           </div>
 
-          <h2>核心参数一览</h2>
-          <div class="spec-list">
-            <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥20 起</span></div>
-            <div class="spec-item"><span class="spec-label">月付每 GB 估算</span><span class="spec-value">¥0.167 / GB</span></div>
-            <div class="spec-item"><span class="spec-label">线路架构</span><span class="spec-value">全专线架构（Shadowsocks / Trojan）</span></div>
-            <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">Shadowsocks / Trojan</span></div>
-            <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国、英国</span></div>
-            <div class="spec-item"><span class="spec-label">设备限制</span><span class="spec-value">4–6台设备</span></div>
+          <div class="callout callout-info">
+            <strong>核心快评：</strong>跨界定位「全专线架构」，采用 <strong>全专线架构（Shadowsocks / Trojan）</strong>，支持 Shadowsocks / Trojan 协议，香港节点参考平均延迟 15 ms、峰值吞吐 835 Mbps。
           </div>
 
           <h2>套餐价格与流量配置表</h2>
@@ -161,18 +169,18 @@
                 <tr>
                   <td><strong>全专线基础版</strong></td>
                   <td>月付</td>
-                  <td>¥20</td>
-                  <td>120 GB</td>
-                  <td>500 Mbps</td>
+                  <td class="tabular-nums">¥20</td>
+                  <td class="tabular-nums">120 GB</td>
+                  <td class="tabular-nums">500 Mbps</td>
                   <td>4台设备</td>
                   <td>按 1x 基准估算每 GB 约 ¥0.167</td>
                 </tr>
                 <tr>
                   <td><strong>全专线旗舰版</strong></td>
                   <td>月付</td>
-                  <td>¥42</td>
-                  <td>320 GB</td>
-                  <td>1000 Mbps</td>
+                  <td class="tabular-nums">¥42</td>
+                  <td class="tabular-nums">320 GB</td>
+                  <td class="tabular-nums">1000 Mbps</td>
                   <td>6台设备</td>
                   <td>千兆端口全专线架构</td>
                 </tr>
@@ -180,7 +188,39 @@
             </table>
           </div>
 
-          <h2>各地区节点部署与测速参考表</h2>
+          <h2>各地区节点部署与测速参考</h2>
+          
+          <div class="card" style="margin-bottom:1.15rem">
+            <h3>各区峰值吞吐与延迟直观概览</h3>
+            <div class="bench-bars">
+              
+              <div class="bench-bar-row">
+                <strong>香港 HK</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:84%"></div></div>
+                <span class="tabular-nums">15 ms · 835 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>日本 JP</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:81%"></div></div>
+                <span class="tabular-nums">30 ms · 808 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>新加坡 SG</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:78%"></div></div>
+                <span class="tabular-nums">38 ms · 782 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>台湾 TW</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:78%"></div></div>
+                <span class="tabular-nums">17 ms · 784 Mbps</span>
+              </div>
+              <div class="bench-bar-row">
+                <strong>美国 US</strong>
+                <div class="bench-track"><div class="bench-fill" style="width:74%"></div></div>
+                <span class="tabular-nums">120 ms · 741 Mbps</span>
+              </div>
+            </div>
+          </div>
           
           <div class="table-wrap">
             <table>
@@ -201,61 +241,61 @@
                 <tr>
                   <td><strong>香港 HK</strong></td>
                   <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-                  <td>15 ms</td>
-                  <td>1.1 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>835 Mbps</td>
-                  <td>128311 Kbps</td>
+                  <td class="tabular-nums"><strong>15 ms</strong></td>
+                  <td class="tabular-nums">1.1 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">835 Mbps</td>
+                  <td class="tabular-nums">128311 Kbps</td>
                   <td>日常核心主力、超低延迟浏览、涉外办公</td>
                 </tr>
                 <tr>
                   <td><strong>日本 JP</strong></td>
                   <td>东京 Equinix TY8 原生住宅落地</td>
-                  <td>30 ms</td>
-                  <td>1.9 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>808 Mbps</td>
-                  <td>122716 Kbps</td>
+                  <td class="tabular-nums"><strong>30 ms</strong></td>
+                  <td class="tabular-nums">1.9 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">808 Mbps</td>
+                  <td class="tabular-nums">122716 Kbps</td>
                   <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
                 </tr>
                 <tr>
                   <td><strong>新加坡 SG</strong></td>
                   <td>裕廊西 Global Switch 顶级骨干节点</td>
-                  <td>38 ms</td>
-                  <td>2.1 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>782 Mbps</td>
-                  <td>109811 Kbps</td>
+                  <td class="tabular-nums"><strong>38 ms</strong></td>
+                  <td class="tabular-nums">2.1 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">782 Mbps</td>
+                  <td class="tabular-nums">109811 Kbps</td>
                   <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
                 </tr>
                 <tr>
                   <td><strong>台湾 TW</strong></td>
                   <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-                  <td>17 ms</td>
-                  <td>1.7 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>784 Mbps</td>
-                  <td>109001 Kbps</td>
+                  <td class="tabular-nums"><strong>17 ms</strong></td>
+                  <td class="tabular-nums">1.7 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">784 Mbps</td>
+                  <td class="tabular-nums">109001 Kbps</td>
                   <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
                 </tr>
                 <tr>
                   <td><strong>美国 US</strong></td>
                   <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-                  <td>120 ms</td>
-                  <td>2.4 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>741 Mbps</td>
-                  <td>102440 Kbps</td>
+                  <td class="tabular-nums"><strong>120 ms</strong></td>
+                  <td class="tabular-nums">2.4 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">741 Mbps</td>
+                  <td class="tabular-nums">102440 Kbps</td>
                   <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
                 </tr>
                 <tr>
                   <td><strong>德国/英国 EU</strong></td>
                   <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-                  <td>132 ms</td>
-                  <td>2.6 ms</td>
-                  <td>0.1% ~ 0.2%</td>
-                  <td>704 Mbps</td>
-                  <td>89452 Kbps</td>
+                  <td class="tabular-nums"><strong>132 ms</strong></td>
+                  <td class="tabular-nums">2.6 ms</td>
+                  <td class="tabular-nums">0.1% ~ 0.2%</td>
+                  <td class="tabular-nums">704 Mbps</td>
+                  <td class="tabular-nums">89452 Kbps</td>
                   <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
                 </tr>
               </tbody>
@@ -263,21 +303,28 @@
           </div>
           <p class="card-meta">采样说明：上述分地区延迟、抖动、丢包与吞吐参考数据提取自 jiediantuijian.shop（2026-12-02），实际连接速度会随本地运营商宽带与时段存在差异。</p>
 
-          <div class="grid grid-2" style="margin-top:1.25rem">
-            <div class="card">
-              <h3>主要优势</h3>
-              <ul><li>全专线架构定位，强调全天候抗干扰稳定性</li><li>Shadowsocks 协议在移动设备上省电且兼容性广</li></ul>
+          <details class="param-drawer" open style="margin-top:1.15rem">
+            <summary>协议栈、地区覆盖与优缺点详情 ▾</summary>
+            <div class="spec-list">
+              <div class="spec-item"><span class="spec-label">支持协议</span><span class="spec-value">Shadowsocks / Trojan</span></div>
+              <div class="spec-item"><span class="spec-label">地区覆盖</span><span class="spec-value">香港、台湾、日本、新加坡、美国、英国</span></div>
+              <div class="spec-item"><span class="spec-label">AI 工具参考</span><span class="spec-value">ChatGPT、Claude、Perplexity</span></div>
+              <div class="spec-item"><span class="spec-label">流媒体参考</span><span class="spec-value">Netflix、Disney+、YouTube 4K</span></div>
             </div>
-            <div class="card">
-              <h3>注意事项与不足</h3>
-              <ul><li>部分热门月付套餐偶有售罄需等待补货</li></ul>
+            <div class="grid grid-2">
+              <div class="card">
+                <h3>主要优势</h3>
+                <ul><li>全专线架构定位，强调全天候抗干扰稳定性</li><li>Shadowsocks 协议在移动设备上省电且兼容性广</li></ul>
+              </div>
+              <div class="card">
+                <h3>注意事项与不足</h3>
+                <ul><li>部分热门月付套餐偶有售罄需等待补货</li></ul>
+              </div>
             </div>
-          </div>
+          </details>
 
           <section class="section-tight">
-            <h2>适用人群与 AI/流媒体支持</h2>
-            <p><strong>AI 工具支持：</strong>ChatGPT、Claude、Perplexity</p>
-            <p><strong>流媒体支持：</strong>Netflix、Disney+、YouTube 4K</p>
+            <h2>适用人群与同价位浏览</h2>
             <ul><li>偏好轻量协议、追求全天候稳定连接的桌面与移动端用户</li></ul>
             <p class="card-meta"><strong>数据来源：</strong>参考来源提取：https://jiediantuijian.shop/airport/kuajiecloud/（2026-12-02）；推广入口：站方提供的跨界专属注册链接</p>
             <div class="tag-list">

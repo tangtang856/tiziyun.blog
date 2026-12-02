@@ -70,6 +70,17 @@
 <body data-root="../../">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>tiziyun.blog · 收录 14 家机场公开资费 · 100 篇科普 · 30 篇客户端教程</span>
+      <span>
+        <a href="../../ranking/value/index.html">每 GB 性价比计算</a> ·
+        <a href="../../compare/index.html">横向对比工具</a> ·
+        <a href="../../editorial-policy/index.html">资料核验政策</a>
+      </span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -116,14 +127,29 @@
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../blog/index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">机场节点运营商能看到你访问的哪些信息？HTTPS 端到端加密边界科普</span></nav>
         <div class="article-layout">
           <article class="article-main">
-            <div class="card-meta" style="margin-bottom:0.5rem">
+            <div class="card-meta" style="margin-bottom:0.55rem">
               <span class="badge badge-blue">安全与隐私防范</span>
-              <span>发布日期：2026-12-02</span>
-              <span>最后更新：2026-12-02</span>
+              <span>发布：2026-12-02</span>
+              <span>更新：2026-12-02</span>
             </div>
             <h1>机场节点运营商能看到你访问的哪些信息？HTTPS 端到端加密边界科普</h1>
-            <div class="callout callout-info">
-              <strong>核心结论：</strong>当你访问任何标准 `https://` 加密网站时，机场落地服务器最多只能知道你连向了哪个目标域名/IP 及连接时间与字节数，**绝对看不到**你在网页里输入的密码、聊天正文、银行卡号或具体浏览子页面路径——因为这部分内容由浏览器与目标网站之间的 TLS 端到端加密保护。
+
+            <div class="tag-list" style="margin-bottom:1rem">
+              <a class="badge badge-cyan" href="../../blog/index.html">← 返回博客文章目录</a>
+              <span class="badge"># 机场隐私</span><span class="badge"># 安全边界</span><span class="badge"># HTTPS端到端加密</span><span class="badge"># 节点运营商</span>
+            </div>
+
+            <div class="article-summary-card">
+              <div>
+                <strong>核心结论速览</strong>
+                <p style="margin:0.35rem 0 0">当你访问任何标准 `https://` 加密网站时，机场落地服务器最多只能知道你连向了哪个目标域名/IP 及连接时间与字节数，**绝对看不到**你在网页里输入的密码、聊天正文、银行卡号或具体浏览子页面路径——因为这部分内容由浏览器与目标网站之间的 TLS 端到端加密保护。</p>
+              </div>
+              <div class="summary-meta-box">
+                <div><strong>所属频道：</strong>安全与隐私防范</div>
+                <div><strong>章节要点：</strong>2 个核心模块</div>
+                <div><strong>扩展工具：</strong><a href="../../compare/index.html">14 家机场横向对比</a></div>
+                <div><strong>费用核算：</strong><a href="../../ranking/value/index.html">每 GB 单价计算器</a></div>
+              </div>
             </div>
 
             <h2 id="two-layers">1. 两层独立加密的分工</h2>
@@ -131,7 +157,32 @@
 <h2 id="http-warn">2. 真正需要警惕的行为</h2>
 <p>切勿在明文 <code>http://</code>（无锁图标）网页传输密码，也不要在电脑上安装任何未知第三方强制签发的「根证书（Root CA）」，因为恶意根证书才有可能拆解 HTTPS 内容。</p>
 
-            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <details class="param-drawer" style="margin-top:1.25rem">
+              <summary>展开本文快速导航与延展阅读推荐 ▾</summary>
+              <div class="table-wrap" style="margin-bottom:0.5rem">
+                <table style="min-width:420px">
+                  <thead>
+                    <tr>
+                      <th>延展主题</th>
+                      <th>直达入口</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr>
+                      <td>文章：账号密码隔离准则</td>
+                      <td><a href="../../blog/airport-panel-password-isolation/index.html">立即查看 →</a></td>
+                    </tr>
+                    <tr>
+                      <td>文章：TLS 1.3 与 ECH 演进</td>
+                      <td><a href="../../blog/ech-tls13-privacy/index.html">立即查看 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.35rem 0">
             <p class="card-meta">
               资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
             </p>
@@ -139,7 +190,7 @@
 
           <aside class="article-sidebar">
             <div class="card">
-              <h3>本文目录</h3>
+              <h3>本文章节目录</h3>
               <ul class="toc-list">
                 <li><a href="#two-layers">1. 两层独立加密的分工</a></li>
                 <li><a href="#http-warn">2. 真正需要警惕的行为</a></li>
@@ -153,7 +204,7 @@
               </ul>
             </div>
             <div class="card">
-              <h3>常用工具入口</h3>
+              <h3>快捷频道入口</h3>
               <ul class="toc-list">
                 <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
                 <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>
