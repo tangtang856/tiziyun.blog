@@ -10,6 +10,13 @@ import {
 } from "./lib/site-config.js";
 import { getCorePages } from "./lib/pages-core.js";
 import { getEditorialPages } from "./lib/pages-editorial.js";
+import { getTutorialPages } from "./lib/tutorials-data.js";
+import { getBlogPart1Pages } from "./lib/blogs-part1.js";
+import {
+  EXISTING_5_BLOGS_META,
+  buildBlogHubPage,
+  getBlogPart2Pages
+} from "./lib/blogs-part2.js";
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, "dist");
@@ -58,15 +65,26 @@ function main(): void {
   }
   ensureDir(DIST_DIR);
 
-  // Clean previously generated airport/ and review/ folders to avoid stale brand pages
-  for (const staleDir of ["airport", "review"]) {
+  // Clean previously generated dynamic directories to avoid stale pages
+  for (const staleDir of ["airport", "review", "guides", "blog"]) {
     const p = path.join(ROOT_DIR, staleDir);
     if (fs.existsSync(p)) {
       fs.rmSync(p, { recursive: true, force: true });
     }
   }
 
-  const allPages: PageDef[] = [...getCorePages(), ...getEditorialPages()];
+  const blogPart1 = getBlogPart1Pages();
+  const blogPart2 = getBlogPart2Pages();
+  const allBlogMetas = [...EXISTING_5_BLOGS_META, ...blogPart1.metas, ...blogPart2.metas];
+
+  const allPages: PageDef[] = [
+    ...getCorePages(),
+    ...getEditorialPages(),
+    ...getTutorialPages(),
+    ...blogPart1.pages,
+    ...blogPart2.pages,
+    buildBlogHubPage(allBlogMetas)
+  ];
 
   // 1. Emit js/airports-data.js from single source of truth src/data/airports.ts
   const airportsJs = `/* Auto-synced from src/data/airports.ts - Do not edit manually */\nwindow.TIZIYUN_AIRPORTS = ${JSON.stringify(AIRPORTS, null, 2)};\n`;

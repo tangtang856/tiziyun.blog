@@ -373,9 +373,9 @@ export function getCorePages(): PageDef[] {
         <div class="section-header">
           <div>
             <h2>客户端使用教程中心</h2>
-            <p>覆盖 Windows、Android、iOS、macOS 及通用分流规则设置</p>
+            <p>覆盖 Windows、Android、iOS、macOS、OpenWrt 及开发者分流（共 30 篇）</p>
           </div>
-          <a href="${root}guides/subscription-rules/index.html">订阅与分流规则详解 →</a>
+          <a href="${root}guides/index.html">浏览全部 30 篇教程 →</a>
         </div>
         <div class="grid grid-4">
           <article class="card">
@@ -442,8 +442,9 @@ export function getCorePages(): PageDef[] {
         <div class="section-header">
           <div>
             <h2>精选深度攻略与避坑文章</h2>
-            <p>针对机场节点、VPN 对比、性价比核算与风险识别的原创长文</p>
+            <p>针对机场节点、VPN 对比、性价比核算、品牌横评与排障测速（共 100 篇）</p>
           </div>
+          <a href="${root}blog/index.html">浏览全部 100 篇文章 →</a>
         </div>
         <div class="grid grid-2">
           <article class="card">

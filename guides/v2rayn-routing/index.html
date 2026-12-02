@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v2rayN 自定义路由规则与绕过大陆配置教程 | tiziyun.blog</title>
+  <meta name="description" content="手把手配置 v2rayN 的绕过大陆（Bypass mainland）路由、更新 GeoIP/Geosite 数据库以及添加自定义直连或代理域名规则。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tiziyun.blog/guides/v2rayn-routing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="梯子云 tiziyun.blog">
+  <meta property="og:title" content="v2rayN 自定义路由规则与绕过大陆配置教程 | tiziyun.blog">
+  <meta property="og:description" content="手把手配置 v2rayN 的绕过大陆（Bypass mainland）路由、更新 GeoIP/Geosite 数据库以及添加自定义直连或代理域名规则。">
+  <meta property="og:url" content="https://tiziyun.blog/guides/v2rayn-routing/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="v2rayN 自定义路由规则与绕过大陆配置教程 | tiziyun.blog">
+  <meta name="twitter:description" content="手把手配置 v2rayN 的绕过大陆（Bypass mainland）路由、更新 GeoIP/Geosite 数据库以及添加自定义直连或代理域名规则。">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://tiziyun.blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "使用教程",
+      "item": "https://tiziyun.blog/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "v2rayN 自定义路由规则与绕过大陆域名/IP 配置教程",
+      "item": "https://tiziyun.blog/guides/v2rayn-routing/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "v2rayN 自定义路由规则与绕过大陆配置教程 | tiziyun.blog",
+  "description": "手把手配置 v2rayN 的绕过大陆（Bypass mainland）路由、更新 GeoIP/Geosite 数据库以及添加自定义直连或代理域名规则。",
+  "mainEntityOfPage": "https://tiziyun.blog/guides/v2rayn-routing/",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Organization",
+    "name": "tiziyun.blog 编辑团队（资料核验组）",
+    "url": "https://tiziyun.blog/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "梯子云 tiziyun.blog",
+    "url": "https://tiziyun.blog/"
+  }
+}
+  </script>
+</head>
+<body data-root="../../">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">梯</span>
+        <span>梯子云</span>
+        <span class="brand-sub">tiziyun.blog</span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/beginner/index.html">机场推荐</a>
+        <a href="../../ranking/overall/index.html">机场排行</a>
+        <a href="../../review/breezenet/index.html">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../../guides/index.html" class="active">使用教程</a>
+        <a href="../../blog/index.html">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="searchToggle" class="btn-search" type="button" aria-expanded="false" aria-controls="searchPanel">
+          搜索
+        </button>
+        <button id="menuToggle" class="btn-menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">
+          菜单
+        </button>
+      </div>
+    </div>
+
+    <div id="searchPanel" class="search-panel">
+      <div class="container">
+        <div class="search-bar-row">
+          <label class="skip-link" for="siteSearchInput">站内搜索</label>
+          <input id="siteSearchInput" class="search-input" type="search" placeholder="搜索关键词：机场推荐、性价比、IEPL、Windows、VPN、倍率...">
+        </div>
+        <div id="siteSearchResults" class="search-results"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../../guides/index.html">使用教程</a> <span aria-hidden="true">/</span> <span aria-current="page">v2rayN 自定义路由规则与绕过大陆域名/IP 配置教程</span></nav>
+        <div class="article-layout">
+          <article class="article-main">
+            <div class="card-meta" style="margin-bottom:0.5rem">
+              <span class="badge badge-blue">桌面端教程</span>
+              <span>发布日期：2026-12-02</span>
+              <span>最后更新：2026-12-02</span>
+            </div>
+            <h1>v2rayN 自定义路由规则与绕过大陆域名/IP 配置教程</h1>
+            <div class="callout callout-info">
+              <strong>核心结论：</strong>v2rayN 默认若设为「全局」会导致国内流量绕远；在底部状态栏将路由切换为「绕过大陆（Bypass mainland）」并定期在「检查更新」中同步 GeoFiles，即可自动实现国内外分流。
+            </div>
+
+            
+        <h2 id="routing-mode">1. 选择正确的系统代理与路由模式</h2>
+        <ol>
+          <li>底部「系统代理」选择「自动配置系统代理」。</li>
+          <li>右侧「路由」下拉框选择「绕过大陆（V4/全局绕过大陆）」，切勿长期停留在「全局（Global）」。</li>
+          <li>若新域名未被正确分流，点击顶部「检查更新 → 更新 GeoFiles」同步最新 <code>geosite.dat</code> 与 <code>geoip.dat</code>。</li>
+        </ol>
+        <h2 id="custom-rules">2. 添加自定义直连或指定走代理域名</h2>
+        <p>进入「设置 → 路由设置 → 基础规则」，点击新增规则：</p>
+        <ul>
+          <li>需要强制走代理（outboundTag = <code>proxy</code>）：在域名框填入 <code>domain:openai.com</code> 或 <code>geosite:google</code>。</li>
+          <li>需要强制直连（outboundTag = <code>direct</code>）：填入公司内网域名或国内网盘域名，并确保该规则排序位于默认兜底规则之前。</li>
+        </ul>
+        <h2 id="core-select">3. Xray 与 sing-box 内核切换</h2>
+        <p>若订阅中包含 Hysteria2 或 TUIC 节点，需在「设置 → Core 类型设置」中确认对应协议已绑定支持它的内核（如 <code>sing_box</code>），否则测速会提示不支持。</p>
+
+            <hr style="border:none;border-top:1px solid var(--border-color);margin:1.5rem 0">
+            <p class="card-meta">
+              资料说明：本文由 tiziyun.blog 基于公开网络协议规范与常见客户端文档整理，不包含虚构测速结果。如有错漏，欢迎通过 <a href="../../contact/index.html">联系页面</a> 反馈勘误。
+            </p>
+          </article>
+
+          <aside class="article-sidebar">
+            <div class="card">
+              <h3>本文目录</h3>
+              <ul class="toc-list">
+                <li><a href="#routing-mode">1. 选择正确的系统代理与路由模式</a></li>
+                <li><a href="#custom-rules">2. 添加自定义直连或指定走代理域名</a></li>
+                <li><a href="#core-select">3. Xray 与 sing-box 内核切换</a></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>关联推荐与进阶阅读</h3>
+              <ul class="toc-list">
+                <li><a href="../../guides/windows/index.html">基础：Windows 客户端入门</a></li>
+                <li><a href="../../guides/wechat-domestic-bypass/index.html">教程：微信与国内应用直连</a></li>
+                <li><a href="../../glossary/proxy-protocols/index.html">词条：常见代理协议对比</a></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>常用工具入口</h3>
+              <ul class="toc-list">
+                <li><a href="../../ranking/overall/index.html">14 家机场综合排行</a></li>
+                <li><a href="../../ranking/value/index.html">每 GB 性价比计算器</a></li>
+                <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+                <li><a href="../../guides/index.html">全部 30 篇使用教程</a></li>
+                <li><a href="../../blog/index.html">全部 100 篇博客文章</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>梯子云 · tiziyun.blog</h3>
+          <p>面向中文用户的机场节点、VPN 代理协议与客户端配置科普门户。所有数据严格区分已核实资料与待核实状态，不虚构评测体验与测速结果。</p>
+        </div>
+        <div>
+          <h4>核心频道</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">客户端使用教程（30篇）</a></li>
+            <li><a href="../../blog/index.html">博客文章中心（100篇）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>按场景专题</h4>
+          <ul class="footer-links">
+            <li><a href="../../recommend/budget/index.html">低预算机场</a></li>
+            <li><a href="../../recommend/premium/index.html">高端专线机场</a></li>
+            <li><a href="../../recommend/beginner/index.html">新手入门专题</a></li>
+            <li><a href="../../recommend/ai/index.html">AI 服务节点</a></li>
+            <li><a href="../../recommend/streaming/index.html">流媒体解锁专题</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>站点规范与政策</h4>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">网站地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 tiziyun.blog · 基于纯静态 HTML/CSS 构建</span>
+        <span>最后全站核验更新：2026-12-02 · 仅作网络技术科普与选购方法参考</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/search-index.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+
+</body>
+</html>

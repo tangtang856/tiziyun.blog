@@ -171,8 +171,8 @@ ${schemaScripts}
         <a href="${rootPrefix}ranking/overall/index.html"${navClass("ranking")}>机场排行</a>
         <a href="${rootPrefix}review/breezenet/index.html"${navClass("review")}>机场评测</a>
         <a href="${rootPrefix}compare/index.html"${navClass("compare")}>机场对比</a>
-        <a href="${rootPrefix}guides/windows/index.html"${navClass("guides")}>使用教程</a>
-        <a href="${rootPrefix}blog/how-to-choose-airport/index.html"${navClass("blog")}>博客文章</a>
+        <a href="${rootPrefix}guides/index.html"${navClass("guides")}>使用教程</a>
+        <a href="${rootPrefix}blog/index.html"${navClass("blog")}>博客文章</a>
       </nav>
 
       <div class="header-actions">
@@ -214,7 +214,8 @@ ${page.bodyHtml(rootPrefix)}
             <li><a href="${rootPrefix}ranking/overall/index.html">综合排行榜</a></li>
             <li><a href="${rootPrefix}ranking/value/index.html">性价比排行榜</a></li>
             <li><a href="${rootPrefix}compare/index.html">机场横向对比</a></li>
-            <li><a href="${rootPrefix}guides/windows/index.html">客户端使用教程</a></li>
+            <li><a href="${rootPrefix}guides/index.html">客户端使用教程（30篇）</a></li>
+            <li><a href="${rootPrefix}blog/index.html">博客文章中心（100篇）</a></li>
           </ul>
         </div>
         <div>
