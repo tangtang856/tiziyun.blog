@@ -103,9 +103,13 @@ code {
 pre {
   background: var(--bg-dark);
   color: #e2e8f0;
-  padding: 1rem 1.15rem;
+  padding: 0.95rem 1.15rem;
   border-radius: var(--radius-md);
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  line-height: 1.6;
   margin-bottom: 1.25rem;
   border: 1px solid #1e293b;
 }
