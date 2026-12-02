@@ -92,33 +92,46 @@
     });
   }
 
+  function getMonthlyPlan(airport) {
+    if (!airport.plans || airport.plans.length === 0) return null;
+    return (
+      airport.plans.find(function (p) {
+        return p.billingCycle === "monthly";
+      }) || airport.plans[0]
+    );
+  }
+
   function formatPlanPrice(airport) {
+    if (airport.startingBillingNote) {
+      return airport.startingBillingNote;
+    }
     if (typeof airport.startingPrice === "number" && airport.currency) {
-      return airport.currency + " " + airport.startingPrice;
+      return "¥" + airport.startingPrice + "/月";
     }
     return "尚未核实";
   }
 
   function formatPlanTraffic(airport) {
-    var first = airport.plans && airport.plans[0];
-    if (first && first.verified && typeof first.trafficGb === "number") {
-      return first.trafficGb + " GB";
+    var p = getMonthlyPlan(airport);
+    if (p && p.verified && typeof p.trafficGb === "number") {
+      return p.trafficGb + " GB（" + p.name + "）";
     }
     return "尚未核实";
   }
 
   function formatCostPerGb(airport) {
-    var first = airport.plans && airport.plans[0];
+    var p = getMonthlyPlan(airport);
     if (
-      first &&
-      first.verified &&
-      typeof first.price === "number" &&
-      typeof first.trafficGb === "number" &&
-      first.trafficGb > 0
+      p &&
+      p.verified &&
+      typeof p.price === "number" &&
+      typeof p.trafficGb === "number" &&
+      p.trafficGb > 0
     ) {
-      return (first.price / first.trafficGb).toFixed(3) + " " + (first.currency || "CNY") + "/GB";
+      var unit = (p.price / p.trafficGb).toFixed(3);
+      return "约 ¥" + unit + " / GB（1x 基准）";
     }
-    return "尚未核实（未核实套餐不参与自动排序）";
+    return "尚未核实";
   }
 
   function renderTable() {
@@ -144,8 +157,8 @@
           return a.testStatus === "tested"
             ? "已实测"
             : a.testStatus === "official-data"
-              ? "官方公开资料"
-              : "尚未核实（待补充）";
+              ? "公开/参考资费（待站内测速）"
+              : "尚未核实";
         }
       },
       {
@@ -159,11 +172,11 @@
         fn: formatPlanPrice
       },
       {
-        label: "套餐流量",
+        label: "月付基准流量",
         fn: formatPlanTraffic
       },
       {
-        label: "每 GB 成本",
+        label: "每 GB 成本（月付基准）",
         fn: formatCostPerGb
       },
       {
@@ -187,13 +200,13 @@
       {
         label: "AI 支持说明",
         fn: function (a) {
-          return (a.aiSupport || ["尚未核实"]).join("；");
+          return (a.aiSupport || ["尚未核实"]).join("、");
         }
       },
       {
         label: "流媒体支持",
         fn: function (a) {
-          return (a.streamingSupport || ["尚未核实"]).join("；");
+          return (a.streamingSupport || ["尚未核实"]).join("、");
         }
       },
       {
@@ -209,20 +222,26 @@
         }
       },
       {
-        label: "档案与评测",
+        label: "详情与官方入口",
         isHtml: true,
         fn: function (a) {
-          return (
+          var links =
             '<a href="' +
             rootPrefix +
             "airport/" +
             a.slug +
-            '/index.html">查看档案</a> · <a href="' +
+            '/index.html">档案</a> · <a href="' +
             rootPrefix +
             "review/" +
             a.slug +
-            '/index.html">独立评测</a>'
-          );
+            '/index.html">评测</a>';
+          if (a.affiliateUrl) {
+            links +=
+              ' · <a href="' +
+              a.affiliateUrl +
+              '" target="_blank" rel="noopener noreferrer nofollow sponsored"><strong>前往官网 ↗</strong></a>';
+          }
+          return links;
         }
       }
     ];

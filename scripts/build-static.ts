@@ -58,6 +58,14 @@ function main(): void {
   }
   ensureDir(DIST_DIR);
 
+  // Clean previously generated airport/ and review/ folders to avoid stale brand pages
+  for (const staleDir of ["airport", "review"]) {
+    const p = path.join(ROOT_DIR, staleDir);
+    if (fs.existsSync(p)) {
+      fs.rmSync(p, { recursive: true, force: true });
+    }
+  }
+
   const allPages: PageDef[] = [...getCorePages(), ...getEditorialPages()];
 
   // 1. Emit js/airports-data.js from single source of truth src/data/airports.ts

@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 服务（ChatGPT/Claude）机场节点地区与 IP 要求 | tiziyun.blog</title>
-  <meta name="description" content="面向 ChatGPT、Claude、Gemini、Cursor 等 AI 工具的机场节点选择指南：地区限制规则、IP 风控排查与分流规则建议。">
+  <meta name="description" content="面向 ChatGPT、Claude、Gemini、Midjourney 等 AI 工具的机场筛选专题：对比微风网络、隐形人、浪网 WaveNet 等多地区节点方案。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tiziyun.blog/recommend/ai/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="梯子云 tiziyun.blog">
   <meta property="og:title" content="AI 服务（ChatGPT/Claude）机场节点地区与 IP 要求 | tiziyun.blog">
-  <meta property="og:description" content="面向 ChatGPT、Claude、Gemini、Cursor 等 AI 工具的机场节点选择指南：地区限制规则、IP 风控排查与分流规则建议。">
+  <meta property="og:description" content="面向 ChatGPT、Claude、Gemini、Midjourney 等 AI 工具的机场筛选专题：对比微风网络、隐形人、浪网 WaveNet 等多地区节点方案。">
   <meta property="og:url" content="https://tiziyun.blog/recommend/ai/">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AI 服务（ChatGPT/Claude）机场节点地区与 IP 要求 | tiziyun.blog">
-  <meta name="twitter:description" content="面向 ChatGPT、Claude、Gemini、Cursor 等 AI 工具的机场节点选择指南：地区限制规则、IP 风控排查与分流规则建议。">
+  <meta name="twitter:description" content="面向 ChatGPT、Claude、Gemini、Midjourney 等 AI 工具的机场筛选专题：对比微风网络、隐形人、浪网 WaveNet 等多地区节点方案。">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../css/style.css">
   <script type="application/ld+json">
@@ -48,7 +48,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "AI 服务（ChatGPT/Claude）机场节点地区与 IP 要求 | tiziyun.blog",
-  "description": "面向 ChatGPT、Claude、Gemini、Cursor 等 AI 工具的机场节点选择指南：地区限制规则、IP 风控排查与分流规则建议。",
+  "description": "面向 ChatGPT、Claude、Gemini、Midjourney 等 AI 工具的机场筛选专题：对比微风网络、隐形人、浪网 WaveNet 等多地区节点方案。",
   "mainEntityOfPage": "https://tiziyun.blog/recommend/ai/",
   "datePublished": "2026-12-02",
   "dateModified": "2026-12-02",
@@ -80,7 +80,7 @@
         <a href="../../index.html">首页</a>
         <a href="../../recommend/beginner/index.html" class="active">机场推荐</a>
         <a href="../../ranking/overall/index.html">机场排行</a>
-        <a href="../../review/transit-standard/index.html">机场评测</a>
+        <a href="../../review/breezenet/index.html">机场评测</a>
         <a href="../../compare/index.html">机场对比</a>
         <a href="../../guides/windows/index.html">使用教程</a>
         <a href="../../blog/how-to-choose-airport/index.html">博客文章</a>
@@ -113,61 +113,82 @@
         <div class="container">
           <nav class="breadcrumb" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">机场推荐专题</span> <span aria-hidden="true">/</span> <span aria-current="page">AI 服务专用节点专题</span></nav>
           <h1>AI 服务专用节点专题：地区合规、风控与 IP 纯净度说明</h1>
-          <p class="hero-lead">使用海外 AI 服务时，速度并不是唯一瓶颈——IP 所属地区与风控评分往往直接决定能否登录或是否频繁触发验证。由于香港地区多数不被 OpenAI / Anthropic 支持，合理配置分流规则指向美国、日本或新加坡洁净节点尤为关键。</p>
+          <p class="hero-lead">使用海外 AI 服务最常见的问题不是网速慢，而是错用香港节点导致拒绝访问，或共享 IP 风控弹验证。下方筛选出参考资料中明确支持主流 AI 工具及美日新地区的品牌。</p>
 
           <div class="callout callout-info">
-            <h3>本专题核心核查要点</h3>
+            <h3>本专题核查要点</h3>
             <ul>
-              <li>切勿将 ChatGPT、Claude 或 Gemini 路由至香港节点，应固定分流至受支持的美国、日本、新加坡或欧洲地区。</li>
-              <li>避免在短时间内频繁在不同大洲节点间切换同一个 AI 账号，以免触发风控封号。</li>
-              <li>若商家标注「AI 专用高倍率节点」，务必先核实其倍率扣减与实际可用性，当前示例档案状态为尚未核实。</li>
+              <li>在分流规则中将 OpenAI / Anthropic / Gemini 固定指向美国、日本或新加坡节点，避开香港节点。</li>
+              <li>避免同一账号在短时间内频繁跨洲切换出口节点。</li>
+              <li>以下品牌支持列表基于参考资费说明整理，实际登录风控表现仍需结合当下 IP 状态月付测试。</li>
             </ul>
-            <p style="margin-bottom:0"><a class="btn btn-primary" href="../../compare/index.html">打开机场横向对比工具 →</a></p>
+            <p style="margin-bottom:0"><a class="btn btn-primary" href="../../compare/index.html">打开横向对比工具 →</a></p>
           </div>
 
-          <h2>匹配档案模板（来自统一数据库）</h2>
-          <p class="card-meta">注：下列档案当前均标记为「尚未核实」，未录入商业品牌实测前仅用于展示架构评估维度。</p>
+          <h2>匹配品牌列表（共 3 家）</h2>
+          <p class="card-meta">价格与流量提取自参考公开资料（2026-12-02），点击「直达官网」可跳转品牌注册入口。</p>
           <div class="grid grid-2">
             
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-blue">高端专线档案</span>
-          <span class="badge badge-warn">尚未核实</span>
+          <span class="badge badge-blue">高性价比专线</span>
+          <span class="badge badge-blue">参考资费已收录</span>
         </div>
-        <h3 class="card-title"><a href="../../airport/iepl-premium/index.html">IEPL/IPLC 专线型机场（待核实档案 B）</a></h3>
-        <p>用于收录采用跨境专线、主打低抖动、低丢包与高晚高峰稳定性的中高端机场档案。该类型通常定价高于普通中转，具体商家资费与延迟数据尚未核实。</p>
+        <h3 class="card-title"><a href="../../airport/breezenet/index.html">微风网络 Breezenet</a></h3>
+        <p>采用 IEPL/IPLC 专线网络与 VLESS/Shadowsocks/Trojan 多协议支持，入门月付 ¥8 起提供 200GB 流量，兼顾低门槛试用、流媒体与日常 AI 工具需求。</p>
         <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">尚未核实</span></div>
-          <div class="spec-item"><span class="spec-label">套餐流量</span><span class="spec-value">尚未核实</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">跨境专线传输（IEPL / IPLC 架构，具体厂商尚未核实）</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">跨境远程办公、外贸团队与高频 SSH/API 开发人员</span></div>
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥8 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">200 GB/月（¥0.040 / GB）</span></div>
+          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IEPL / IPLC 专线网络</span></div>
+          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">预算较低、希望月付试错的新手用户</span></div>
         </div>
-        <p><strong>主要优点：</strong>专线链路绕开公网拥塞节点，理论上在晚高峰与特殊时期更稳定</p>
-        <p><strong>注意事项：</strong>成本较高，实际每 GB 费用需结合流量倍率重新折算</p>
+        <p><strong>主要优点：</strong>¥8/月低起步门槛即可获得 200GB 月度配额</p>
+        <p><strong>注意事项：</strong>入门版在高峰大促期间部分热门节点可能出现排队或速率波动</p>
         <div class="card-footer">
-          <a href="../../airport/iepl-premium/index.html">查看档案详情</a>
-          <a href="../../review/iepl-premium/index.html">独立评测模板 →</a>
+          <span><a href="../../airport/breezenet/index.html">档案</a> · <a href="../../review/breezenet/index.html">评测</a></span>
+          <a class="btn btn-primary" href="https://edp01.breezenetaff.com/#/?code=h4GlIXwC" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-meta">
-          <span class="badge badge-blue">AI/流媒体专项档案</span>
-          <span class="badge badge-warn">尚未核实</span>
+          <span class="badge badge-blue">全能 IEPL 纯专线</span>
+          <span class="badge badge-blue">参考资费已收录</span>
         </div>
-        <h3 class="card-title"><a href="../../airport/ai-streaming/index.html">AI 与流媒体优化型机场（待核实档案 D）</a></h3>
-        <p>用于记录针对 ChatGPT、Claude、Gemini 等 AI 服务及 Netflix、Disney+ 流媒体进行落地 IP 划分的专项机场档案。具体解锁状态与风控表现尚未核实。</p>
+        <h3 class="card-title"><a href="../../airport/yinxingren/index.html">隐形人</a></h3>
+        <p>采用 IEPL 纯专线与 Shadowsocks/Trojan/Hysteria2 多协议栈，月付 ¥24 起提供 144GB 流量，主力版 ¥48 提供 350GB 流量，支持 5–8 台设备。</p>
         <div class="spec-list">
-          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">尚未核实</span></div>
-          <div class="spec-item"><span class="spec-label">套餐流量</span><span class="spec-value">尚未核实</span></div>
-          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">中转 + 原生/家宽/洁净出口落地（具体厂商尚未核实）</span></div>
-          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">经常使用海外 AI 工具且需要分流隔离地区的开发者与创作者</span></div>
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥24 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">144 GB/月（¥0.167 / GB）</span></div>
+          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">IEPL 纯专线架构</span></div>
+          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">多设备办公、高强度 AI 工具与 4K 流媒体全能需求用户</span></div>
         </div>
-        <p><strong>主要优点：</strong>在节点命名上通常会区分 AI 专用或流媒体落地，便于配置分流规则</p>
-        <p><strong>注意事项：</strong>AI 与流媒体风控动态变化极快，无法凭宣传长期保证</p>
+        <p><strong>主要优点：</strong>IEPL 纯专线搭配 144GB 起步大流量与 5–8 台设备高并发</p>
+        <p><strong>注意事项：</strong>起步价格高于常规公网中转机场</p>
         <div class="card-footer">
-          <a href="../../airport/ai-streaming/index.html">查看档案详情</a>
-          <a href="../../review/ai-streaming/index.html">独立评测模板 →</a>
+          <span><a href="../../airport/yinxingren/index.html">档案</a> · <a href="../../review/yinxingren/index.html">评测</a></span>
+          <a class="btn btn-primary" href="https://varnexa.invisibleaff.com/#/?code=5BkMj6bD" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-blue">高端自研优化专线</span>
+          <span class="badge badge-blue">参考资费已收录</span>
+        </div>
+        <h3 class="card-title"><a href="../../airport/wavenet/index.html">浪网 WaveNet</a></h3>
+        <p>采用 VLESS/Trojan 先进协议与自研客户端优化线路，月付 ¥30 起提供 150GB 流量，旗舰版 ¥58 提供 360GB 流量与最高 8 台设备并发。</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">起步价格</span><span class="spec-value">月付 ¥30 起</span></div>
+          <div class="spec-item"><span class="spec-label">月付流量</span><span class="spec-value">150 GB/月（¥0.200 / GB）</span></div>
+          <div class="spec-item"><span class="spec-label">线路类型</span><span class="spec-value">自研客户端优化线路</span></div>
+          <div class="spec-item"><span class="spec-label">适合人群</span><span class="spec-value">跨境团队、重度 AI 与欧美日跨区办公的进阶用户</span></div>
+        </div>
+        <p><strong>主要优点：</strong>150GB 起步高流量搭配 5–8 台设备并发，覆盖亚欧常用区域</p>
+        <p><strong>注意事项：</strong>¥30/月起步价在榜单中偏高，更适合高要求进阶用户</p>
+        <div class="card-footer">
+          <span><a href="../../airport/wavenet/index.html">档案</a> · <a href="../../review/wavenet/index.html">评测</a></span>
+          <a class="btn btn-primary" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="noopener noreferrer nofollow sponsored">直达官网 ↗</a>
         </div>
       </article>
           </div>

@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VPN节点与机场参数横向对比工具 | tiziyun.blog</title>
-  <meta name="description" content="支持同时选择 2–4 家机场档案进行横向对比：对照起步价格、套餐流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
+  <title>VPN节点与机场参数横向对比工具（14 家品牌）| tiziyun.blog</title>
+  <meta name="description" content="支持从 14 家机场品牌中任选 2–4 家进行横向对比：对照起步价格、月付流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tiziyun.blog/compare/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="梯子云 tiziyun.blog">
-  <meta property="og:title" content="VPN节点与机场参数横向对比工具 | tiziyun.blog">
-  <meta property="og:description" content="支持同时选择 2–4 家机场档案进行横向对比：对照起步价格、套餐流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
+  <meta property="og:title" content="VPN节点与机场参数横向对比工具（14 家品牌）| tiziyun.blog">
+  <meta property="og:description" content="支持从 14 家机场品牌中任选 2–4 家进行横向对比：对照起步价格、月付流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
   <meta property="og:url" content="https://tiziyun.blog/compare/">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VPN节点与机场参数横向对比工具 | tiziyun.blog">
-  <meta name="twitter:description" content="支持同时选择 2–4 家机场档案进行横向对比：对照起步价格、套餐流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
+  <meta name="twitter:title" content="VPN节点与机场参数横向对比工具（14 家品牌）| tiziyun.blog">
+  <meta name="twitter:description" content="支持从 14 家机场品牌中任选 2–4 家进行横向对比：对照起步价格、月付流量、每 GB 成本、节点地区、支持协议、设备限制、AI 与流媒体支持。">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
@@ -54,7 +54,7 @@
         <a href="../index.html">首页</a>
         <a href="../recommend/beginner/index.html">机场推荐</a>
         <a href="../ranking/overall/index.html">机场排行</a>
-        <a href="../review/transit-standard/index.html">机场评测</a>
+        <a href="../review/breezenet/index.html">机场评测</a>
         <a href="../compare/index.html" class="active">机场对比</a>
         <a href="../guides/windows/index.html">使用教程</a>
         <a href="../blog/how-to-choose-airport/index.html">博客文章</a>
@@ -87,19 +87,19 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="面包屑导航"><a href="../index.html">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">机场横向对比工具</span></nav>
         <h1>机场与 VPN 节点横向对比工具：协议、地区与限制对照</h1>
-        <p class="hero-lead">从统一数据库中选择 2–4 个机场档案，动态对照线路、协议、价格与风险要点；移动端可左右滑动表格查看完整列。</p>
+        <p class="hero-lead">从已收录的 14 家机场品牌中任选 2–4 家，动态对照线路、协议、月付价格、流量与官网入口；移动端可左右滑动表格查看完整列。</p>
 
         <div class="card" style="margin-bottom:1.5rem">
           <h2>选择对比项目（2–4 家）</h2>
           <div class="compare-controls">
-            <label class="skip-link" for="compareAddSelect">选择机场档案</label>
+            <label class="skip-link" for="compareAddSelect">选择机场品牌</label>
             <select id="compareAddSelect" class="select-control"></select>
             <button id="compareAddBtn" class="btn btn-primary" type="button">添加到对比</button>
           </div>
           <div id="compareChips" class="compare-controls" aria-live="polite"></div>
 
           <div id="compareEmptyState" class="callout callout-warn" style="display:none">
-            请至少保留 2 家机场档案以生成横向对比表，可从上方下拉框重新添加。
+            请至少保留 2 家机场品牌以生成横向对比表，可从上方下拉框重新添加。
           </div>
 
           <div id="compareTableWrap" class="table-wrap"></div>
@@ -107,7 +107,7 @@
 
         <div class="card">
           <h2>辅助工具：自填套餐每 GB 实际成本换算</h2>
-          <p>如果你手头已有外部机场套餐报价，可直接在下方填入价格、流量与倍率进行折算：</p>
+          <p>若需换算高倍率节点或年付套餐的实际单价，可直接输入下方参数：</p>
           <div class="calc-grid">
             <div class="calc-field">
               <label for="calcPrice">套餐价格（元）</label>
@@ -115,7 +115,7 @@
             </div>
             <div class="calc-field">
               <label for="calcTraffic">标称流量（GB）</label>
-              <input id="calcTraffic" class="input-control" type="number" min="1" step="10" value="100">
+              <input id="calcTraffic" class="input-control" type="number" min="1" step="10" value="120">
             </div>
             <div class="calc-field">
               <label for="calcMultiplier">常用倍率（如 1 / 2）</label>

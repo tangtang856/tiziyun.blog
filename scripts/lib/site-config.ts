@@ -169,7 +169,7 @@ ${schemaScripts}
         <a href="${rootPrefix}index.html"${navClass("home")}>首页</a>
         <a href="${rootPrefix}recommend/beginner/index.html"${navClass("recommend")}>机场推荐</a>
         <a href="${rootPrefix}ranking/overall/index.html"${navClass("ranking")}>机场排行</a>
-        <a href="${rootPrefix}review/transit-standard/index.html"${navClass("review")}>机场评测</a>
+        <a href="${rootPrefix}review/breezenet/index.html"${navClass("review")}>机场评测</a>
         <a href="${rootPrefix}compare/index.html"${navClass("compare")}>机场对比</a>
         <a href="${rootPrefix}guides/windows/index.html"${navClass("guides")}>使用教程</a>
         <a href="${rootPrefix}blog/how-to-choose-airport/index.html"${navClass("blog")}>博客文章</a>
