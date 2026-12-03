@@ -483,8 +483,8 @@ export const AIRPORTS: Airport[] = [
     lineType: "全专线架构（Shadowsocks / Trojan）",
     description:
       "主打全专线网络架构与低功耗 Shadowsocks/Trojan 协议，月付 ¥20 起提供 120GB 流量，旗舰版 ¥42 提供 320GB 流量。",
-    officialUrl: "https://vip02.kuajieaff.com/#/?code=CpJKZicY",
-    affiliateUrl: "https://vip02.kuajieaff.com/#/?code=CpJKZicY",
+    officialUrl: "https://vip02.kuajieaff.com/#/?code=gUdHVaoC",
+    affiliateUrl: "https://vip02.kuajieaff.com/#/?code=gUdHVaoC",
     startingPrice: 20,
     startingBillingNote: "月付 ¥20 起",
     currency: "CNY",
